@@ -13,3 +13,7 @@ Rebuild from the working folder (passation-deck-helmo):
     python3 tools/site.py github-pages
 
 Then copy build/share into <slug>/ and build/presenter into <slug>/speaker/ (rewriting images/ to ../images/).
+
+## Password-protected pages
+
+`chu-brugmann/` is protected: its content (page, slide images, PDF, PPTX) is stored encrypted in `chu-brugmann/data/` and decrypted in the browser once the visitor enters the password. The password is not in this repository. To read or rebuild the content, see `tools/protect.py`; never commit the decrypted source folder.
