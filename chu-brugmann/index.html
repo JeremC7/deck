@@ -180,7 +180,7 @@
     e.preventDefault();
     var btn = form.querySelector('button');
     btn.disabled = true; msg.textContent = '';
-    derive(pw.value.trim()).then(function (k) { key = k; return open(); }).then(function () {
+    derive(pw.value.trim().toLowerCase()).then(function (k) { key = k; return open(); }).then(function () {
       return crypto.subtle.exportKey('raw', key).then(function (raw) { try { sessionStorage.setItem(KEY, toB64(raw)); } catch (err) {} });
     }).catch(function (err) {
       msg.textContent = err.message === 'password' ? 'Mot de passe incorrect.' : 'Le contenu n’a pas pu être chargé. Vérifiez votre connexion et réessayez.';
