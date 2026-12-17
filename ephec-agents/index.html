@@ -313,6 +313,9 @@
   .demo .shot.browser { align-self: start; }
   .demo .shot.browser img { height: 24em; object-fit: cover; object-position: top; }
 
+  #notes { color: var(--cream); }
+  .p-notes { color: var(--cream); }
+
   #progress {
     position: fixed; left: 0;
     bottom: env(safe-area-inset-bottom, 0px);
@@ -1140,6 +1143,7 @@
       <dt>F</dt><dd>full screen</dd>
       <dt>Esc</dt><dd>slide overview</dd>
       <dt>Home · End</dt><dd>first · last slide</dd>
+      <dt>E</dt><dd>edit mode (click a text to change it)</dd>
       <dt>N</dt><dd>speaker notes</dd>
       <dt>P</dt><dd>presenter window</dd>
       <dt>?</dt><dd>this help</dd>
@@ -1341,6 +1345,7 @@
   /* Input */
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && e.target.isContentEditable) return;
     var k = e.key;
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
@@ -1354,6 +1359,7 @@
     else if (k === 'p' || k === 'P') { if (!isPresenter) openPresenter(); }
   });
   stage.addEventListener('click', function (e) {
+    if (document.body.classList.contains('editing')) return;
     if (e.target.closest('button')) return;
     var x = e.clientX / window.innerWidth;
     if (x < 0.25) prev(); else next();
@@ -1361,6 +1367,7 @@
   var tx = null;
   stage.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', function (e) {
+    if (document.body.classList.contains('editing')) { tx = null; return; }
     if (tx === null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
     if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
@@ -1438,5 +1445,127 @@
   }).observe(document.getElementById('stage'), { attributes: true, subtree: true, attributeFilter: ['class'] });
 })();
 </script>
+<style>
+  body.editing [data-step] { opacity: 1 !important; transform: none !important; }
+  body.editing [contenteditable="true"] { outline: 1px dashed rgba(2,132,168,.55); outline-offset: 2px; border-radius: 2px; cursor: text; }
+  body.editing [contenteditable="true"]:hover { outline-color: #0284a8; background: rgba(2,132,168,.06); }
+  body.editing [contenteditable="true"]:focus { outline: 2px solid #f5a100; background: rgba(245,161,0,.08); }
+  body.editing #stage { cursor: default; }
+  #editbar { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    background: #061c27; color: #fff; border-radius: 999px; padding: 8px 10px 8px 16px; font: 700 13px/1.2 "Lato", sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.35); max-width: calc(100vw - 24px); }
+  #editbar .msg { font-weight: 400; opacity: .8; max-width: 300px; }
+  #editbar button { white-space: nowrap; border: 0; border-radius: 999px; padding: 8px 13px; font: 700 13px/1 "Lato", sans-serif; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; }
+  #editbar button:hover { background: rgba(255,255,255,.22); }
+  #editbar button.main { background: #f5a100; color: #111; }
+  #editbar .confirm { display: none; gap: 6px; align-items: center; }
+  #editbar.ask .confirm { display: inline-flex; }
+  #editbar.ask .normal { display: none; }
+  #editbar .normal { display: inline-flex; gap: 6px; align-items: center; }
+  body.editing #notes-body { outline: 1px dashed rgba(245,161,0,.6); outline-offset: 4px; min-height: 2em; }
+</style>
+<div id="editbar" hidden role="toolbar" aria-label="Mode édition">
+  <span class="normal">✏️ Mode édition <span class="msg" id="edit-msg">Clique sur un texte pour le modifier. Enregistré dans ce navigateur.</span>
+    <button type="button" id="edit-copy">Copier mes changements</button>
+    <button type="button" id="edit-reset">Tout annuler</button>
+    <button type="button" class="main" id="edit-done">Terminer (E)</button></span>
+  <span class="confirm">Revenir au texte d'origine sur toutes les slides ?
+    <button type="button" id="edit-reset-yes">Oui, tout annuler</button>
+    <button type="button" class="main" id="edit-reset-no">Non</button></span>
+</div>
+<script>
+{
+  const KEY = 'deck-edits:ephec-agents';
+  const SEL = 'h1,h2,h3,p,li,th,td,figcaption,.h,.tag,.num,.lbl,.kicker,.mm-mark,.spec > div,.flowline span,.chain span,.scale span,.kpi span,.kpi b,.nlkpi b,.nlkpi span,.nls h3,.nls p,.dash-ui .nv,.pill-s,.chatbubble,.url,.out,.ct,.cs,.statement,.statement-sub,.punch,.x,.mm';
+  const slides = [...document.querySelectorAll('.slide')];
+  const items = [];
+  slides.forEach((s, i) => {
+    let k = 0;
+    s.querySelectorAll(SEL).forEach((el) => {
+      if (el.closest('.notes')) return;
+      const parent = el.parentElement && el.parentElement.closest(SEL);
+      if (parent && s.contains(parent)) return;
+      if (!el.textContent.trim()) return;
+      el.dataset.edit = `s${i + 1}-${k++}`;
+      items.push(el);
+    });
+  });
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+  const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
+  const original = {};
+  items.forEach((el) => { original[el.dataset.edit] = el.innerHTML; });
+  slides.forEach((s, i) => { const n = s.querySelector('.notes'); if (n) original[`n${i + 1}`] = n.innerHTML; });
+  let edits = load();
+  for (const [id, html] of Object.entries(edits)) {
+    if (id.startsWith('n')) { const n = slides[Number(id.slice(1)) - 1]?.querySelector('.notes'); if (n) n.innerHTML = html; }
+    else { const el = document.querySelector(`[data-edit="${id}"]`); if (el) el.innerHTML = html; }
+  }
+  const bar = document.getElementById('editbar');
+  const msg = document.getElementById('edit-msg');
+  const notesBody = document.getElementById('notes-body');
+  const notesEl = document.getElementById('notes');
+  let notesWasHidden = true;
+  const curIndex = () => { const m = location.hash.match(/^#\/(\d+)/); return m ? Number(m[1]) - 1 : 0; };
+  function record(id, html) {
+    if (html === original[id]) delete edits[id]; else edits[id] = html;
+    msg.textContent = save(edits) ? `${Object.keys(edits).length} modification(s) enregistrée(s) dans ce navigateur.` : 'Impossible d\'enregistrer dans ce navigateur : copie tes changements avant de quitter.';
+  }
+  document.addEventListener('input', (e) => {
+    const el = e.target.closest && e.target.closest('[data-edit]');
+    if (el) return record(el.dataset.edit, el.innerHTML);
+    if (e.target === notesBody) {
+      const i = curIndex(); const n = slides[i]?.querySelector('.notes');
+      if (n) { n.innerHTML = notesBody.innerHTML; record(`n${i + 1}`, notesBody.innerHTML); }
+    }
+  });
+  document.addEventListener('paste', (e) => {
+    if (!document.body.classList.contains('editing') || !e.target.isContentEditable) return;
+    e.preventDefault();
+    const t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+  function setEditing(on) {
+    document.body.classList.toggle('editing', on);
+    bar.hidden = !on; bar.classList.remove('ask');
+    items.forEach((el) => { if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable'); el.spellcheck = on; });
+    if (notesBody) { if (on) notesBody.setAttribute('contenteditable', 'true'); else notesBody.removeAttribute('contenteditable'); }
+    if (notesEl && document.querySelector('.slide .notes')) { if (on) { notesWasHidden = notesEl.hidden; notesEl.hidden = false; } else if (notesWasHidden) notesEl.hidden = true; }
+    if (!on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && (e.target.isContentEditable || /INPUT|TEXTAREA/.test(e.target.tagName))) {
+      if (e.key === 'Escape') e.target.blur();
+      return;
+    }
+    if (e.key === 'e' || e.key === 'E') { e.preventDefault(); setEditing(!document.body.classList.contains('editing')); }
+  }, true);
+  document.getElementById('edit-done').addEventListener('click', () => setEditing(false));
+  document.getElementById('edit-reset').addEventListener('click', () => bar.classList.add('ask'));
+  document.getElementById('edit-reset-no').addEventListener('click', () => bar.classList.remove('ask'));
+  document.getElementById('edit-reset-yes').addEventListener('click', () => {
+    for (const id of Object.keys(edits)) {
+      if (id.startsWith('n')) { const n = slides[Number(id.slice(1)) - 1]?.querySelector('.notes'); if (n) n.innerHTML = original[id]; }
+      else { const el = document.querySelector(`[data-edit="${id}"]`); if (el) el.innerHTML = original[id]; }
+    }
+    edits = {}; save(edits); bar.classList.remove('ask');
+    msg.textContent = 'Texte d\'origine rétabli.';
+    if (notesBody) { const n = slides[curIndex()]?.querySelector('.notes'); notesBody.innerHTML = n ? n.innerHTML : ''; }
+  });
+  document.getElementById('edit-copy').addEventListener('click', async () => {
+    const lignes = Object.entries(edits).map(([id, html]) => {
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const avant = document.createElement('div'); avant.innerHTML = original[id] ?? '';
+      const slide = id.startsWith('n') ? `slide ${id.slice(1)} (notes)` : `slide ${id.slice(1).split('-')[0]}`;
+      return `- ${slide} [${id}]\n  avant : ${avant.textContent.trim()}\n  après : ${tmp.textContent.trim()}\n  html : ${html}`;
+    });
+    const texte = lignes.length ? `Modifications du deck EPHEC (${lignes.length}) :\n${lignes.join('\n')}` : 'Aucune modification.';
+    try { await navigator.clipboard.writeText(texte); msg.textContent = 'Copié : colle-le dans la conversation pour que je mette à jour la version en ligne.'; }
+    catch (err) { msg.textContent = 'Copie refusée par le navigateur.'; }
+  });
+  const ctl = document.getElementById('controls');
+  if (ctl) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Éditer'; b.setAttribute('aria-label', 'Mode édition'); b.addEventListener('click', (e) => { e.stopPropagation(); setEditing(!document.body.classList.contains('editing')); }); ctl.appendChild(b); }
+}
+</script>
+
 </body>
 </html>
