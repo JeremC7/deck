@@ -299,6 +299,20 @@
 
   .nlflow.cn { grid-template-columns: .9fr 1.1fr; }
 
+  /* Real dashboard captures */
+  .shot.browser .bar { display: flex; align-items: center; gap: .45em; padding: .55em .9em; background: #eef0f2; border-bottom: .1em solid #e1e3e6; }
+  .shot.browser .bar i { width: .75em; height: .75em; border-radius: 50%; background: #d3d6da; }
+  .shot.browser .bar i:nth-child(1) { background: #ff6159; } .shot.browser .bar i:nth-child(2) { background: #ffbd2e; } .shot.browser .bar i:nth-child(3) { background: #28c941; }
+  .shot.browser .bar span { margin-left: 1em; font: 700 .95em/1 var(--body); color: #6b7280; background: #fff; padding: .35em 1em; border-radius: 99em; }
+  .shot.tdc { position: absolute; left: 50%; transform: translateX(-50%); top: 20%; width: 57%; }
+  .valid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2em; align-items: start; }
+  .vlist { display: flex; flex-direction: column; gap: .9em; }
+  .vlist .card { padding: 1em 1.3em; }
+  .vlist .card h3 { font-size: 1.6em; margin-bottom: .3em; }
+  .vlist .card p { font-size: 1.25em; }
+  .demo .shot.browser { align-self: start; }
+  .demo .shot.browser img { height: 24em; object-fit: cover; object-position: top; }
+
   #progress {
     position: fixed; left: 0;
     bottom: env(safe-area-inset-bottom, 0px);
@@ -726,20 +740,12 @@
     <div class="body" style="top:31%">
       <div class="demo">
         <div class="spec">
-          <div>Mission</div><div>Lire mes sources, résumer ce qui compte pour mes clients, proposer trois posts.</div>
+          <div>Mission</div><div>Lire mes sources, noter ce qui compte pour mes clients, proposer un angle d'article.</div>
           <div>Déclencheur</div><div>Chaque lundi à 7 heures.</div>
-          <div>Prises</div><div>Sources web, mon ton (exemples de posts), l'outil de programmation des réseaux.</div>
-          <div>Humain</div><div>Les posts restent en brouillon. Je choisis, je réécris, je publie.</div>
+          <div>Prises</div><div>Sources web, mon ton, les articles déjà publiés. Chaque article est noté sur 5 et reçoit un angle.</div>
+          <div>Humain</div><div>Je lis, j'écarte ou je crée une demande. Rien n'est publié sans moi.</div>
         </div>
-        <div class="live">
-          <div class="lbl">En direct</div>
-          <ol>
-            <li>La synthèse de la semaine</li>
-            <li>Trois idées de posts, dans mon ton</li>
-            <li>Déposées en brouillon, pas publiées</li>
-          </ol>
-          <div class="out">Résultat : une page blanche de moins chaque lundi.</div>
-        </div>
+        <figure class="shot browser"><div class="bar"><i></i><i></i><i></i><span>Veille marketing</span></div><img src="images/tdc-veille-c.jpg" alt="Veille marketing : articles notés sur 5 avec un angle proposé"></figure>
       </div>
     </div>
     <span class="mm-mark">MARKETING MAKERS</span>
@@ -812,11 +818,14 @@
       <p class="kicker">Q2 · où est le gain</p>
       <h2 class="t">Passer de <em>faire</em> à <em>valider</em></h2>
     </div>
-    <div class="body states">
-      <div class="grid g3">
-        <div class="card" data-step="1"><h3><span class="ico" style="background:var(--e-green)">✓</span> Fait</h3><p>Je lis le résumé en 30 secondes. Si le résultat est bon trois semaines de suite, je lui donne un peu plus d'autonomie.</p></div>
-        <div class="card" data-step="2"><h3><span class="ico" style="background:var(--e-orange)">⏸</span> En attente</h3><p>Il a préparé, je valide en deux clics. Chaque correction que je fais devient une règle pour la fois suivante.</p></div>
-        <div class="card" data-step="3"><h3><span class="ico" style="background:var(--e-red)">!</span> Bloqué</h3><p>Un connecteur s'est déconnecté, un accès a expiré. Sans tableau de bord, on ne le voit qu'au moment où il manque quelque chose.</p></div>
+    <div class="body states" style="top:31%">
+      <div class="valid">
+        <div class="vlist">
+          <div class="card" data-step="1"><h3><span class="ico" style="background:var(--e-green)">✓</span> Fait</h3><p>Je lis le résumé. Bon trois semaines de suite : un peu plus d'autonomie.</p></div>
+          <div class="card" data-step="2"><h3><span class="ico" style="background:var(--e-orange)">⏸</span> En attente</h3><p>Il a préparé, je valide : Ouvrir, Fait, Dans 3 jours, Abandonner.</p></div>
+          <div class="card" data-step="3"><h3><span class="ico" style="background:var(--e-red)">!</span> Bloqué</h3><p>Un connecteur décroché remonte en alerte, au lieu de manquer en silence.</p></div>
+        </div>
+        <figure class="shot browser"><div class="bar"><i></i><i></i><i></i><span>Demandes à traiter</span></div><img src="images/tdc-demandes-c.jpg" alt="Demandes à traiter, préparées par les agents, avec les boutons Ouvrir, Fait, Dans 3 jours et Abandonner"></figure>
       </div>
     </div>
     <span class="mm-mark">MARKETING MAKERS</span>
@@ -886,47 +895,30 @@
   </section>
 
   <!-- 26 · Dashboard -->
-  <section class="slide" data-title="Le tableau de bord des agents">
+  <section class="slide" data-title="La tour de contrôle : vue d'ensemble">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head" style="top:5%">
-      <p class="kicker">La trame de fond · un tableau de bord par entreprise</p>
+      <p class="kicker">La trame de fond · agents.marketing-makers.com</p>
       <h2 class="t" style="font-size:3.2em">Chaque matin : qui a tourné, <em>qui attend</em>, qui bloque&nbsp;?</h2>
     </div>
-    <div class="dash-ui">
-      <aside>
-        <div class="brand">Tour de contrôle<small>Agents · PME exemple</small></div>
-        <span class="nv cur">Vue d'ensemble <i>9</i></span>
-        <span class="nv">Marketing <i>3</i></span>
-        <span class="nv">Ventes <i>3</i></span>
-        <span class="nv">Finances <i>2</i></span>
-        <span class="nv">Opérations <i>1</i></span>
-        <span class="nv">Calendrier</span>
-      </aside>
-      <main>
-        <div class="kpis">
-          <div class="kpi ok"><b>9</b><span>agents actifs</span></div>
-          <div class="kpi ok"><b>23</b><span>passages cette semaine</span></div>
-          <div class="kpi wait"><b>3</b><span>attendent ma validation</span></div>
-          <div class="kpi ko"><b>1</b><span>connecteur en panne</span></div>
-        </div>
-        <table class="agents">
-          <thead><tr><th>Agent</th><th>Mission</th><th>Déclencheur</th><th>Dernier passage</th><th>Statut</th></tr></thead>
-          <tbody>
-            <tr><td class="n">Tri des e-mails</td><td class="m">Libelle la boîte commerciale, prépare les réponses</td><td>3×/jour</td><td>09:00</td><td><span class="pill-s wait">6 brouillons à valider</span></td></tr>
-            <tr><td class="n">Préparation RDV</td><td class="m">Fiche client 1 h avant chaque rendez-vous</td><td>Agenda</td><td>10:30</td><td><span class="pill-s ok">Fait</span></td></tr>
-            <tr><td class="n">Relance devis</td><td class="m">Repère les devis sans réponse, rédige la relance</td><td>Jeudi 8h</td><td>Jeu. 08:00</td><td><span class="pill-s wait">4 relances à valider</span></td></tr>
-            <tr><td class="n">Veille secteur</td><td class="m">Résume l'actualité, propose 3 posts</td><td>Lundi 7h</td><td>Lun. 07:00</td><td><span class="pill-s ok">Fait</span></td></tr>
-            <tr><td class="n">Newsletter</td><td class="m">Premier jet à partir des nouvelles de l'équipe</td><td>Le 1er</td><td>01/12</td><td><span class="pill-s wait">En relecture</span></td></tr>
-            <tr class="hl"><td class="n">Factures → compta</td><td class="m">Classe les factures reçues pour le comptable</td><td>À chaque facture</td><td>Hier</td><td><span class="pill-s ko">Connecteur déconnecté</span></td></tr>
-          </tbody>
-        </table>
-      </main>
-    </div>
-    <p class="dash-note">Trame inspirée de mon tableau de bord réel (agents.marketing-makers.com) · données d'exemple</p>
+    <figure class="shot browser tdc" style="width:80%; top:21%"><div class="bar"><i></i><i></i><i></i><span>agents.marketing-makers.com</span></div><img src="images/tdc-apercu-c.jpg" alt="Tour de contrôle : vue d'ensemble, objectifs et activités de la semaine"></figure>
+    <p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 27 · Erreurs -->
+  <!-- 27 · Agents -->
+  <section class="slide" data-title="La tour de contrôle : les agents">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head" style="top:5%">
+      <p class="kicker">Chaque agent a sa fiche</p>
+      <h2 class="t" style="font-size:3.2em">13 agents : une mission, <em>un rythme</em>, un statut</h2>
+    </div>
+    <figure class="shot browser tdc" style="width:62%; top:20%"><div class="bar"><i></i><i></i><i></i><span>agents.marketing-makers.com/#agents</span></div><img src="images/tdc-agents-c.jpg" alt="Liste des agents IA avec entité, déclencheur, sortie et statut"></figure>
+    <p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 28 · Erreurs -->
   <section class="slide" data-title="Les 5 erreurs à éviter">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -946,7 +938,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 28 · Échelle d'autonomie -->
+  <!-- 29 · Échelle d'autonomie -->
   <section class="slide" data-title="Les niveaux d'autonomie">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -965,7 +957,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 29 · chapitre -->
+  <!-- 30 · chapitre -->
   <section class="slide chap" data-title="Q4 · Un avantage concurrentiel ?">
     <img class="tpl" src="images/tpl-titre.jpg" alt="">
     <div class="num">05</div>
@@ -974,7 +966,7 @@
     <div class="illu"><img src="images/il-podium.jpg" alt="" style="object-position:70% 50%"></div>
   </section>
 
-  <!-- 30 · Avantage -->
+  <!-- 31 · Avantage -->
   <section class="slide" data-title="L'outil est le même pour tous">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -996,7 +988,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 31 · Café Numérique -->
+  <!-- 32 · Café Numérique -->
   <section class="slide" data-title="Mon établi, version communauté">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1018,7 +1010,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 32 · Question 90 jours -->
+  <!-- 33 · Question 90 jours -->
   <section class="slide" data-title="La question des 90 jours">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <p class="statement" style="right:30%">Dans 90 jours, qu'est-ce que votre entreprise possédera qu'un concurrent <em>ne peut pas obtenir en ouvrant ChatGPT</em>&nbsp;?</p>
@@ -1027,7 +1019,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 33 · Plan pour demain -->
+  <!-- 34 · Plan pour demain -->
   <section class="slide" data-title="Votre plan pour demain">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1047,7 +1039,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 34 · Récap -->
+  <!-- 35 · Récap -->
   <section class="slide" data-title="Les 4 questions, cochées">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1066,7 +1058,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 35 · Ressource -->
+  <!-- 36 · Ressource -->
   <section class="slide" data-title="L'établi d'un agent · canvas gratuit">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1090,7 +1082,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 36 · Merci MM -->
+  <!-- 37 · Merci MM -->
   <section class="slide mm-slide" data-title="Merci · vos questions">
     <img class="bg" src="images/il-merci.jpg" alt="">
     <div class="shade"></div>
@@ -1104,7 +1096,7 @@
     </div>
   </section>
 
-  <!-- 37 · Clôture EPHEC -->
+  <!-- 38 · Clôture EPHEC -->
   <section class="slide" data-title="EPHEC · ensemble, se réaliser">
     <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
     <div class="ens-box">
@@ -1119,7 +1111,7 @@
 </div>
 
 <div id="progress"></div>
-<div id="counter">01 / 37</div>
+<div id="counter">01 / 38</div>
 <div id="controls">
   <button type="button" data-act="prev" aria-label="Previous slide">‹</button>
   <button type="button" data-act="next" aria-label="Next slide">›</button>
@@ -1134,7 +1126,7 @@
 </aside>
 
 <div id="overview" class="overlay" hidden>
-  <h2>Les Agents IA · EPHEC · 37 slides</h2>
+  <h2>Les Agents IA · EPHEC · 38 slides</h2>
   <div id="ov-grid"></div>
 </div>
 
