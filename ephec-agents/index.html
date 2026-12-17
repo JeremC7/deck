@@ -1,1571 +1,695 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les Agents IA : vos prochains partenaires · EPHEC</title>
-<meta name="description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
-<meta name="claude:search" content="Diaporama de formation sur les agents IA en entreprise, co-brandé EPHEC Formation continue et Marketing Makers. On le parcourt au clavier, slide par slide, avec des illustrations caricaturales, un tableau de bord d’agents, des démos et une grille de méthode. Présentation, slides, webinaire.">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="Les Agents IA : vos prochains partenaires · EPHEC">
-<meta property="og:description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
+<meta name="robots" content="index">
+<meta property="og:title" content="Les Agents IA : vos prochains partenaires">
 <meta property="og:image" content="https://deck.marketing-makers.com/ephec-agents/cover.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap">
+<link rel="stylesheet" href="assets/deck.css">
 <style>
-  :root {
-    --ink: #141414;
-    --ink-2: #4a4a4a;
-    --grey: #d0d0d0;
-    --paper: #ffffff;
-    --e-blue: #0284a8;
-    --e-orange: #f5a100;
-    --e-red: #bd1e2e;
-    --e-green: #077764;
-    --mm-deep: #061c27;
-    --mm-teal: #0b3a48;
-    --mint: #3ee6b0;
-    --mint-soft: rgba(62, 230, 176, .16);
-    /* engine chrome */
-    --coral: #0284a8;
-    --cream: #f4f7f6;
-    --cream-60: rgba(244, 247, 246, .6);
-    --cream-15: rgba(244, 247, 246, .15);
-    --teal-deep: #061c27;
-    --teal: #0b3a48;
-    --teal-glow: #12505f;
-    --ink-92: rgba(6, 28, 39, .94);
-    --display: "Lato", "Segoe UI", Arial, sans-serif;
-    --body: "Lato", "Segoe UI", Arial, sans-serif;
-  }
-  html, body { height: 100%; }
-  body { margin: 0; background: #2b2b2b; color: var(--ink); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
-  [hidden] { display: none !important; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  button { font-family: var(--body); }
-  button:focus-visible, .ov-item:focus-visible { outline: 3px solid var(--e-orange); outline-offset: 2px; }
-
-  #stage { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); background: #2b2b2b; cursor: default; user-select: none; }
-  .slide { position: absolute; overflow: hidden; background: var(--paper); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
-  .slide.active { opacity: 1; visibility: visible; }
-  .slide .notes { display: none; }
-  .slide > .tpl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slide .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  [data-step] { opacity: 0; transform: translateY(.6em); transition: opacity .35s ease, transform .35s ease; }
-  [data-step].on { opacity: 1; transform: none; }
-
-  /* Signature dash, as in the EPHEC grid */
-  .dash { display: inline-block; width: 6.4em; height: 1.1em; transform: skewX(-6deg); background: var(--e-blue); }
-  .dash.o { background: var(--e-orange); } .dash.r { background: var(--e-red); } .dash.g { background: var(--e-green); } .dash.k { background: var(--ink); }
-
-  /* Co-branding marks */
-  .mm-mark { position: absolute; right: 3.2%; bottom: 3.6%; font: 800 1.05em/1 var(--display); letter-spacing: .32em; color: var(--ink); }
-  .mm-mark.light { color: #fff; }
-  .lockup { display: flex; align-items: center; gap: 1.6em; }
-  .lockup img { height: 5.2em; width: auto; display: block; }
-  .lockup .x { font: 300 2em/1 var(--display); opacity: .7; }
-  .lockup .mm { font: 800 1.25em/1 var(--display); letter-spacing: .34em; }
-
-  /* Content layout (EPHEC "Contenu") */
-  .head { position: absolute; left: 6%; right: 6%; top: 6.5%; }
-  .head .dash { margin-bottom: 1.4em; }
-  .kicker { font: 900 1.15em/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--e-blue); margin: 0 0 .9em; }
-  .t { margin: 0; font: 900 4.1em/1.04 var(--display); letter-spacing: -.01em; color: var(--ink); }
-  .t em { font-style: normal; color: var(--e-blue); }
-  .lead { margin: .7em 0 0; font: 400 1.75em/1.35 var(--body); color: var(--ink-2); max-width: 62em; }
-  .body { position: absolute; left: 6%; right: 6%; top: 34%; bottom: 19%; }
-
-  .grid { display: grid; gap: 1.6em; }
-  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); } .g6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
-  .card { background: #fff; border: .12em solid #e4e4e4; border-radius: .5em; padding: 1.5em 1.6em; box-shadow: 0 .5em 1.6em rgba(0,0,0,.06); position: relative; display: flex; flex-direction: column; }
-  .card .dash { width: 3.6em; height: .6em; margin-bottom: 1.1em; }
-  .card h3 { margin: 0 0 .45em; font: 900 1.85em/1.12 var(--display); }
-  .card p { margin: 0; font: 400 1.4em/1.4 var(--body); color: var(--ink-2); }
-  .card .num { font: 900 3.4em/1 var(--display); color: var(--e-blue); margin-bottom: .2em; }
-  .card.dark { background: var(--mm-deep); border-color: var(--mm-deep); color: #fff; box-shadow: 0 0 3em rgba(62,230,176,.18); }
-  .card.dark p { color: rgba(255,255,255,.78); }
-  .card.dark h3 { color: var(--mint); }
-
-  .punch { position: absolute; left: 6%; right: 6%; bottom: 7.5%; font: 900 1.9em/1.25 var(--display); color: var(--ink); }
-  .punch b { color: var(--e-red); }
-
-  /* Illustration panel (Marketing Makers style) */
-  .illu { position: absolute; border-radius: .8em; overflow: hidden; box-shadow: 0 1.2em 3em rgba(6,28,39,.35), 0 0 0 .25em #fff; background: var(--mm-deep); }
-  .illu img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; display: block; }
-
-  /* Chapter heads (EPHEC "Titre") */
-  .chap .num { position: absolute; left: 6%; top: 12%; font: 900 11em/1 var(--display); color: var(--e-blue); letter-spacing: -.03em; }
-  .chap .ct { position: absolute; left: 6%; top: 36%; width: 40%; margin: 0; font: 900 3.9em/1.08 var(--display); color: var(--ink); background: rgba(255,255,255,.88); padding: .15em .2em .2em 0; }
-  .chap .cs { position: absolute; left: 6%; top: 76%; width: 38%; margin: 0; font: 400 1.7em/1.35 var(--body); color: var(--ink-2); background: rgba(255,255,255,.88); }
-  .chap .illu { right: 4%; top: 15%; width: 47%; height: 66%; }
-
-  /* Full-bleed MM slides */
-  .mm-slide { background: var(--mm-deep); color: #fff; }
-  .mm-slide .bg { object-position: 70% 50%; }
-  .mm-slide .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,28,39,.95) 0%, rgba(6,28,39,.85) 34%, rgba(6,28,39,0) 52%); }
-  .cover-txt { position: absolute; left: 6%; top: 13%; width: 36%; }
-  .cover-txt .kicker { color: var(--mint); }
-  .cover-txt h1 { margin: 0; font: 900 4.5em/1.04 var(--display); color: #fff; letter-spacing: -.015em; }
-  .cover-txt h1 span { color: var(--mint); display: block; }
-  .cover-txt .sub { margin: .9em 0 0; font: 400 1.6em/1.4 var(--body); color: rgba(255,255,255,.85); }
-  .cover-meta { position: absolute; left: 6%; bottom: 8%; font: 400 1.45em/1.5 var(--body); color: rgba(255,255,255,.85); }
-  .cover-meta .lockup { margin-top: 1.6em; color: #fff; }
-
-  /* Sous-garde */
-  .sg-box { position: absolute; left: 5%; top: 46%; width: 60%; background: #fff; padding: 1.2em 1.4em 1.4em 0; }
-  .sg-box h1 { margin: 0; font: 900 4.5em/1.04 var(--display); letter-spacing: -.015em; }
-  .sg-box h1 span { display: block; color: var(--e-blue); }
-  .sg-box p { margin: .8em 0 0; font: 400 1.7em/1.4 var(--body); color: var(--ink-2); }
-
-  /* Agenda */
-  .agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2em; height: 100%; }
-  .agenda .step { border-top: .55em solid var(--e-blue); padding-top: 1em; }
-  .agenda .step:nth-child(2) { border-color: var(--e-orange); } .agenda .step:nth-child(3) { border-color: var(--e-red); } .agenda .step:nth-child(4) { border-color: var(--e-green); } .agenda .step:nth-child(5) { border-color: var(--ink); }
-  .agenda .h { font: 900 1.5em/1 var(--display); color: var(--ink-2); letter-spacing: .08em; }
-  .agenda h3 { margin: .45em 0 .4em; font: 900 2em/1.12 var(--display); }
-  .agenda p { margin: 0; font: 400 1.35em/1.4 var(--body); color: var(--ink-2); }
-
-  /* Compare */
-  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2em; align-items: stretch; }
-  .vs .mid { align-self: center; font: 900 2.4em/1 var(--display); color: var(--grey); }
-  .flowline { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1em; }
-  .flowline span { font: 700 1.2em/1 var(--body); padding: .55em .8em; border-radius: 99em; background: #f1f1f1; }
-  .card.dark .flowline span { background: var(--mint-soft); color: var(--mint); }
-
-  /* Formula */
-  .formula { display: flex; align-items: stretch; gap: 1em; }
-  .formula .card { flex: 1; }
-  .formula .op { align-self: center; font: 900 3.2em/1 var(--display); color: var(--grey); }
-  .formula .card .tag { font: 900 1.05em/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--e-blue); margin-bottom: .8em; }
-
-  /* Big statement */
-  .statement { position: absolute; left: 6%; right: 32%; top: 30%; font: 900 4.6em/1.1 var(--display); margin: 0; }
-  .statement em { font-style: normal; color: var(--e-blue); }
-  .statement-sub { position: absolute; left: 6%; right: 34%; top: 70%; font: 400 1.8em/1.4 var(--body); color: var(--ink-2); margin: 0; }
-
-  /* Etabli grid */
-  .etabli { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 1.2em; height: 100%; }
-  .etabli .card { padding: 1.1em 1.4em; }
-  .etabli .card p { font-size: 1.3em; }
-  .etabli .card h3 { font-size: 1.7em; }
-  .etabli .card .q { font: 700 1.25em/1.35 var(--body); color: var(--ink); margin-top: auto; padding-top: .7em; }
-  .etabli .card .ix { position: absolute; right: 1em; top: .8em; font: 900 2.6em/1 var(--display); color: #ececec; }
-  .etabli.blank .card { border-style: dashed; }
-  .etabli.blank .fill { margin-top: auto; height: 2.2em; border-bottom: .12em dashed #c8c8c8; }
-
-  /* Settings list */
-  .settings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1em; height: 100%; }
-  .settings .card { padding: 1.2em 1.3em; }
-  .settings .card h3 { font-size: 1.65em; }
-  .scale { display: flex; flex-direction: column; gap: .35em; margin-top: auto; padding-top: 1em; }
-  .scale span { font: 700 1.15em/1.2 var(--body); padding: .45em .6em; border-radius: .35em; background: #f3f3f3; color: var(--ink-2); }
-  .scale span.on { background: var(--e-blue); color: #fff; }
-
-  /* Dashboard mock (trame agents.marketing-makers.com) */
-  .dash-ui { position: absolute; left: 4%; right: 4%; top: 19%; bottom: 17.5%; background: var(--mm-deep); border-radius: .9em; color: #fff; display: grid; grid-template-columns: 15em 1fr; overflow: hidden; box-shadow: 0 1.2em 3em rgba(6,28,39,.35); font-family: var(--body); }
-  .dash-ui aside { background: #04151e; padding: 1.3em 1.2em; display: flex; flex-direction: column; gap: .5em; }
-  .dash-ui aside .brand { font: 900 1.35em/1.1 var(--display); color: var(--mint); margin-bottom: 1em; }
-  .dash-ui aside .brand small { display: block; font: 700 .62em/1.3 var(--body); letter-spacing: .16em; color: rgba(255,255,255,.5); text-transform: uppercase; margin-top: .4em; }
-  .dash-ui aside .nv { font: 700 1.15em/1 var(--body); color: rgba(255,255,255,.7); padding: .65em .8em; border-radius: .4em; text-decoration: none; display: flex; justify-content: space-between; }
-  .dash-ui aside .nv.cur { background: var(--mint-soft); color: var(--mint); }
-  .dash-ui aside .nv i { font-style: normal; opacity: .7; }
-  .dash-ui main { padding: 1.1em 1.5em; display: flex; flex-direction: column; gap: .8em; min-width: 0; }
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; }
-  .kpi { background: rgba(255,255,255,.05); border: .1em solid rgba(255,255,255,.08); border-radius: .6em; padding: .6em 1em; }
-  .kpi b { display: block; font: 900 2.1em/1 var(--display); }
-  .kpi span { font: 700 1.02em/1.2 var(--body); color: rgba(255,255,255,.6); }
-  .kpi.ok b { color: var(--mint); } .kpi.wait b { color: var(--e-orange); } .kpi.ko b { color: #ff6b6b; }
-  .agents { width: 100%; border-collapse: collapse; font-size: 1.14em; }
-  .agents th { text-align: left; font: 900 .82em/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); padding: 0 .7em .7em; }
-  .agents td { padding: .62em .7em; border-top: .09em solid rgba(255,255,255,.08); color: rgba(255,255,255,.88); white-space: nowrap; }
-  .agents td.n { font-weight: 900; color: #fff; }
-  .agents td.m { white-space: normal; color: rgba(255,255,255,.66); }
-  .pill-s { display: inline-block; font: 900 .85em/1 var(--body); padding: .4em .7em; border-radius: 99em; }
-  .pill-s.ok { background: rgba(62,230,176,.16); color: var(--mint); }
-  .pill-s.wait { background: rgba(245,161,0,.18); color: var(--e-orange); }
-  .pill-s.ko { background: rgba(255,107,107,.18); color: #ff8a8a; }
-  .agents tr.hl td { background: rgba(255,255,255,.05); }
-  .dash-note { position: absolute; left: 19%; bottom: 3.6%; font: 400 1.1em/1.3 var(--body); color: var(--ink-2); }
-
-  /* States */
-  .states .card h3 { display: flex; align-items: center; gap: .5em; }
-  .states .ico { width: 1.6em; height: 1.6em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 900 .9em/1 var(--body); color: #fff; }
-
-  /* Demo cards */
-  .demo { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2em; height: 100%; }
-  .spec > div { padding: .55em 0 !important; }
-  .spec { display: grid; grid-template-columns: 9.5em 1fr; border-top: .12em solid #e4e4e4; }
-  .spec > div { padding: .7em 0; border-bottom: .12em solid #e4e4e4; font: 400 1.38em/1.35 var(--body); }
-  .spec > div:nth-child(odd) { font: 900 1.05em/1.9 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--e-blue); padding-top: .95em; }
-  .demo .live { background: var(--mm-deep); color: #fff; border-radius: .7em; padding: 1.6em 1.8em; display: flex; flex-direction: column; gap: .9em; box-shadow: 0 0 3em rgba(62,230,176,.14); }
-  .demo .live .lbl { font: 900 1em/1 var(--display); letter-spacing: .2em; color: var(--mint); text-transform: uppercase; display: flex; align-items: center; gap: .6em; }
-  .demo .live .lbl::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: #ff5a5a; box-shadow: 0 0 .8em #ff5a5a; }
-  .demo .live ol { margin: 0; padding-left: 1.3em; font: 400 1.38em/1.45 var(--body); color: rgba(255,255,255,.9); }
-  .demo .live ol li { margin-bottom: .35em; }
-  .demo .live .out { margin-top: auto; font: 700 1.25em/1.4 var(--body); color: var(--mint); border-top: .1em solid rgba(255,255,255,.12); padding-top: .9em; }
-
-  /* Proof */
-  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; }
-  .proof .card .num { font-size: 4.6em; }
-  .chain { display: flex; align-items: center; gap: .7em; flex-wrap: wrap; margin-bottom: 2em; }
-  .chain span { font: 700 1.35em/1 var(--body); padding: .7em 1em; border-radius: .4em; background: #f2f2f2; }
-  .chain span.h { background: var(--e-orange); color: #111; }
-  .chain i { font-style: normal; font: 900 1.4em/1 var(--display); color: var(--grey); }
-
-  /* Checklist */
-  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6em 2.4em; }
-  .checks .q { display: flex; gap: 1em; align-items: flex-start; }
-  .checks .q b { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--e-blue); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 1.4em/1 var(--display); }
-  .checks .q div h3 { margin: .1em 0 .3em; font: 900 1.85em/1.15 var(--display); }
-  .checks .q div p { margin: 0; font: 400 1.35em/1.4 var(--body); color: var(--ink-2); }
-
-  /* Autonomy ladder */
-  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; align-items: end; height: 100%; }
-  .ladder .rung { border-radius: .5em .5em 0 0; padding: 1.3em 1.3em; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
-  .ladder .rung .lv { font: 900 1em/1 var(--display); letter-spacing: .18em; opacity: .8; }
-  .ladder .rung h3 { margin: .35em 0 .3em; font: 900 2em/1.1 var(--display); }
-  .ladder .rung p { margin: 0; font: 400 1.3em/1.35 var(--body); opacity: .92; }
-  .ladder .r1 { height: 44%; background: #7aa9b6; } .ladder .r2 { height: 62%; background: var(--e-blue); outline: .3em solid var(--e-orange); outline-offset: .3em; } .ladder .r3 { height: 80%; background: var(--e-green); } .ladder .r4 { height: 100%; background: var(--ink); }
-  .ladder .badge { align-self: flex-start; font: 900 .95em/1 var(--body); background: var(--e-orange); color: #111; padding: .45em .7em; border-radius: 99em; margin-bottom: auto; }
-
-  /* Errors list */
-  .errors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1em; height: 100%; }
-  .errors .card { padding: 1.1em 1.2em; }
-  .errors .card .num { font-size: 2.6em; }
-  .errors .card .num { color: var(--e-red); }
-  .errors .card h3 { font-size: 1.6em; }
-  .errors .card p { font-size: 1.25em; }
-  .errors .card .fix { margin-top: auto; padding-top: .8em; font: 700 1.2em/1.35 var(--body); color: var(--e-green); }
-
-  /* Yes / not yet */
-  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; height: 100%; }
-  .yn ul { margin: 0; padding: 0; list-style: none; }
-  .yn li { font: 400 1.6em/1.35 var(--body); padding: .5em 0; border-bottom: .08em solid #ececec; display: flex; gap: .6em; }
-  .yn li b { flex: none; font-weight: 900; }
-  .yn .y li b { color: var(--e-green); } .yn .n li b { color: var(--e-red); }
-
-  /* Plan */
-  .plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; }
-  .plan .card .num { font-size: 4.2em; }
-  .tools { margin-top: 2em; font: 400 1.45em/1.45 var(--body); color: var(--ink-2); }
-  .tools b { color: var(--ink); }
-
-  /* Resource */
-  .res { display: grid; grid-template-columns: 1fr 22em; gap: 3em; align-items: center; height: 100%; }
-  .res .qr { background: #fff; border: .12em solid #e4e4e4; border-radius: .7em; padding: 1.4em; box-shadow: 0 .5em 1.6em rgba(0,0,0,.06); }
-  .res .qr img { width: 100%; display: block; }
-  .res .qr p { margin: .8em 0 0; text-align: center; font: 700 1.1em/1.3 var(--body); color: var(--ink-2); }
-  .res ul { margin: 1.2em 0 0; padding-left: 1.2em; font: 400 1.6em/1.5 var(--body); }
-  .res .url { font: 900 1.7em/1.2 var(--display); color: var(--e-blue); margin-top: 1em; }
-
-  /* Ask */
-  .ask { position: absolute; left: 6%; right: 6%; top: 30%; }
-  .ask h2 { margin: 0; font: 900 5em/1.06 var(--display); max-width: 15em; }
-  .ask h2 em { font-style: normal; color: var(--e-blue); }
-  .ask p { font: 400 1.9em/1.4 var(--body); color: var(--ink-2); margin: 1em 0 0; max-width: 40em; }
-  .chatbubble { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.4em; background: var(--e-orange); color: #111; font: 900 1.6em/1 var(--display); padding: .7em 1.1em; border-radius: 1em 1em 1em .2em; }
-
-  /* Ensemble closing */
-  .ens-box { position: absolute; left: 5%; top: 50%; width: 46%; background: #fff; padding: 1em 1.4em 1.2em 0; }
-  .ens-box h1 { margin: 0; font: 900 5.6em/1 var(--display); }
-  .ens-box p { margin: .7em 0 0; font: 400 1.6em/1.5 var(--body); color: var(--ink-2); }
-  .ens-box p b { color: var(--ink); }
-
-  /* Who */
-  .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; }
-  .who .card h3 { font-size: 1.7em; }
-
-  #notes .cue, .p-notes .cue { color: var(--e-orange); font-weight: 900; }
-  .ov-item { background-size: cover !important; background-position: center !important; }
-
-  /* Newsletter case */
-  .nlflow { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.4em; align-items: start; }
-  .nlsteps { display: flex; flex-direction: column; gap: .7em; }
-  .nls { display: flex; gap: 1em; align-items: center; padding: .55em .9em; border-radius: .5em; background: #f5f5f5; }
-  .nls b { flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--e-blue); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 1.25em/1 var(--display); }
-  .nls h3 { margin: 0; font: 900 1.5em/1.15 var(--display); }
-  .nls p { margin: .15em 0 0; font: 400 1.25em/1.35 var(--body); color: var(--ink-2); }
-  .nls.h { background: #fff4dc; } .nls.h b { background: var(--e-orange); color: #111; }
-  .shot { margin: 0; border-radius: .6em; overflow: hidden; border: .12em solid #e4e4e4; box-shadow: 0 .8em 2em rgba(0,0,0,.1); background: #fff; }
-  .shot img { width: 100%; display: block; }
-  .nlstats { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2.2em; align-items: start; }
-  .nlkpi { display: flex; flex-direction: column; gap: 1em; }
-  .nlkpi div { display: flex; align-items: baseline; gap: .7em; border-bottom: .1em solid #ececec; padding-bottom: .5em; }
-  .nlkpi b { font: 900 3.3em/1 var(--display); color: var(--e-blue); min-width: 3.1em; }
-  .nlkpi span { font: 700 1.35em/1.3 var(--body); }
-  .nlkpi i { font-style: normal; font-weight: 400; color: var(--ink-2); font-size: .9em; }
-
-  .nlflow.cn { grid-template-columns: .9fr 1.1fr; }
-
-  /* Real dashboard captures */
-  .shot.browser .bar { display: flex; align-items: center; gap: .45em; padding: .55em .9em; background: #eef0f2; border-bottom: .1em solid #e1e3e6; }
-  .shot.browser .bar i { width: .75em; height: .75em; border-radius: 50%; background: #d3d6da; }
-  .shot.browser .bar i:nth-child(1) { background: #ff6159; } .shot.browser .bar i:nth-child(2) { background: #ffbd2e; } .shot.browser .bar i:nth-child(3) { background: #28c941; }
-  .shot.browser .bar span { margin-left: 1em; font: 700 .95em/1 var(--body); color: #6b7280; background: #fff; padding: .35em 1em; border-radius: 99em; }
-  .shot.tdc { position: absolute; left: 50%; transform: translateX(-50%); top: 20%; width: 57%; }
-  .valid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2em; align-items: start; }
-  .vlist { display: flex; flex-direction: column; gap: .9em; }
-  .vlist .card { padding: 1em 1.3em; }
-  .vlist .card h3 { font-size: 1.6em; margin-bottom: .3em; }
-  .vlist .card p { font-size: 1.25em; }
-  .demo .shot.browser { align-self: start; }
-  .demo .shot.browser img { height: 24em; object-fit: cover; object-position: top; }
-
-  #notes { color: var(--cream); }
-  .p-notes { color: var(--cream); }
-
-  #progress {
-    position: fixed; left: 0;
-    bottom: env(safe-area-inset-bottom, 0px);
-    height: 3px; width: 0;
-    background: var(--coral);
-    transition: width .35s ease;
-    z-index: 5;
-  }
-  #counter {
-    position: fixed; right: 16px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    font: 700 13px/1 var(--body);
-    letter-spacing: .08em;
-    font-variant-numeric: tabular-nums;
-    color: var(--cream);
-    opacity: .55;
-    z-index: 5;
-  }
-  #controls {
-    position: fixed; left: 16px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    display: flex; gap: 6px;
-    opacity: 0;
-    transition: opacity .3s ease;
-    z-index: 6;
-  }
-  body.show-controls #controls, #controls:focus-within { opacity: 1; }
-  @media (hover: none) { #controls { opacity: .9; } }
-  #controls button, .pill {
-    background: rgba(7, 48, 58, .55);
-    color: var(--cream);
-    border: 1px solid var(--cream-15);
-    border-radius: 999px;
-    padding: 7px 13px;
-    font: 700 13px/1 var(--body);
-    cursor: pointer;
-    backdrop-filter: blur(8px);
-  }
-  #controls button:hover { background: rgba(7, 48, 58, .85); }
-
-  /* Notes drawer */
-  #notes {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    max-height: 38vh;
-    overflow: auto;
-    background: var(--ink-92);
-    border-top: 3px solid var(--coral);
-    padding: 16px 24px calc(20px + env(safe-area-inset-bottom, 0px));
-    font: 500 17px/1.55 var(--body);
-    backdrop-filter: blur(10px);
-    z-index: 8;
-  }
-  #notes h2 { margin: 0 0 6px; font: 800 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--coral); }
-  #notes p { margin: 0 0 .7em; max-width: 68ch; }
-
-  /* Overlays */
-  .overlay {
-    position: fixed; inset: 0;
-    background: rgba(6, 38, 46, .96);
-    overflow: auto;
-    z-index: 9;
-    padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px));
-    box-sizing: border-box;
-  }
-  .overlay h2 { margin: 0 0 16px; font: 800 14px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
-  #ov-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-    gap: 12px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .ov-item {
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 8px;
-    background: radial-gradient(ellipse 70% 90% at 45% 50%, var(--teal-glow) 0%, var(--teal) 45%, var(--teal-deep) 100%);
-    color: var(--cream);
-    text-align: left;
-    padding: 12px 14px;
-    display: flex; flex-direction: column; justify-content: space-between;
-    cursor: pointer;
-    font: 800 clamp(17px, 1.7vw, 24px)/1.05 var(--display);
-    letter-spacing: -.02em;
-  }
-  .ov-item .n { font: 700 11px/1 var(--body); letter-spacing: .1em; opacity: .6; }
-  .ov-item.current { box-shadow: 0 0 0 3px var(--coral); }
-  .ov-item .c { color: var(--coral); }
-  #help .card {
-    max-width: 520px; margin: 0 auto;
-    background: var(--ink-92);
-    border-radius: 12px;
-    padding: 22px 26px;
-  }
-  #help dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; font: 500 15px/1.4 var(--body); }
-  #help dt { font-weight: 800; color: var(--coral); white-space: nowrap; }
-  #help dd { margin: 0; }
-  #help p { font: 500 14px/1.5 var(--body); opacity: .8; }
-
-  /* Presenter window */
-  body.presenter { overflow: auto; background: var(--ink); }
-  body.presenter #stage, body.presenter #progress, body.presenter #counter, body.presenter #controls { display: none; }
-  #presenter {
-    min-height: 100%;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 18px;
-    padding: 18px 24px calc(18px + env(safe-area-inset-bottom, 0px));
-    box-sizing: border-box;
-  }
-  .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 700 14px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
-  #p-timer { font-variant-numeric: tabular-nums; cursor: pointer; font-size: 22px; letter-spacing: .04em; text-transform: none; }
-  .p-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; min-height: 0; }
-  .p-now .lbl, .p-next .lbl { font: 800 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); margin-bottom: 8px; }
-  .p-now .big { font: 800 clamp(34px, 6vw, 84px)/.95 var(--display); letter-spacing: -.03em; margin: 0 0 14px; }
-  .p-now .big .c { color: var(--coral); }
-  .p-now .step { font: 700 15px/1.4 var(--body); opacity: .85; }
-  .p-next { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--cream-15); }
-  .p-next .nx { font: 800 clamp(20px, 2.6vw, 34px)/1.1 var(--display); letter-spacing: -.02em; opacity: .75; }
-  .p-notes { overflow: auto; font: 500 clamp(17px, 1.55vw, 23px)/1.55 var(--body); padding-right: 6px; }
-  .p-notes p { margin: 0 0 .8em; }
-  .p-bottom { display: flex; gap: 10px; align-items: center; }
-  .p-bottom .pill { font-size: 15px; padding: 10px 18px; }
-  @media (max-width: 760px) {
-    .p-main { grid-template-columns: 1fr; }
-    #notes { font-size: 15px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .slide, [data-step], #progress, #controls { transition: none; }
-  }
-
-  /* 16 years, 3 lessons */
-  
-</style>
-</head>
+html,body{margin:0;height:100%;background:#061c27;overflow:hidden;font-family:Lato,Arial,sans-serif}
+#stage{position:fixed;left:0;right:0;top:0;bottom:56px;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#deck>section{position:absolute!important;left:0;top:0;display:none}
+#deck>section.on{display:block}
+#ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:9}
+#ui button,#ui a{font:700 14px/1 Lato,Arial,sans-serif;color:#f4f7f6;background:rgba(244,247,246,.12);border:1px solid rgba(244,247,246,.25);border-radius:99px;padding:9px 14px;cursor:pointer;text-decoration:none}
+#ui button:hover,#ui a:hover{background:rgba(62,230,176,.25)}
+#ui a.pdf{background:#3ee6b0;color:#061c27;border-color:#3ee6b0}
+#count{color:rgba(244,247,246,.7);font:700 14px/1 Lato,Arial,sans-serif;min-width:64px;text-align:center}
+#notes{position:fixed;left:0;right:0;bottom:0;height:34vh;box-sizing:border-box;padding:18px 28px 60px;color:#f4f7f6;background:#0b3a48;font:400 20px/1.5 Lato,Arial,sans-serif;overflow:auto;white-space:pre-wrap;display:none}
+@media print{#ui,#notes{display:none}}
+</style></head>
 <body>
-<div id="stage" aria-live="polite">
-  <!-- 01 · Garde EPHEC -->
-  <section class="slide" data-title="EPHEC Formation continue">
-    <img class="tpl" src="images/tpl-garde.jpg" alt="EPHEC, École de formation continue">
-  </section>
-
-  <!-- 02 · Sous-garde EPHEC -->
-  <section class="slide" data-title="Les Agents IA : vos prochains partenaires !">
-    <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
-    <div class="sg-box">
-      <h1>Les Agents IA :<span>vos prochains partenaires&nbsp;!</span></h1>
-      <p>Jeudi 17 décembre 2026 · 12h00 à 13h00 · en ligne<br>Jérémy Corman · Marketing Makers</p>
-    </div>
-  </section>
-
-  <!-- 03 · Cover co-brandée -->
-  <section class="slide mm-slide" data-title="Cover · Vos prochains partenaires">
-    <img class="bg" src="images/il-cover.jpg" alt="">
-    <div class="shade"></div>
-    <div class="cover-txt">
-      <p class="kicker">Session pratique · 60 minutes</p>
-      <h1>Les Agents IA<span>vos prochains partenaires</span></h1>
-      <p class="sub">Ce qu'on peut déjà leur confier aujourd'hui, comment les régler, et comment les garder sous contrôle.</p>
-    </div>
-    <div class="cover-meta">
-      Jérémy Corman<br>EPHEC Formation continue · 17 décembre 2026
-      <div class="lockup"><img src="images/ephec-logo-white.png" alt="EPHEC Formation continue"><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
-    </div>
-  </section>
-
-  <!-- 04 · Qui suis-je -->
-  <section class="slide" data-title="Qui vous parle">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Qui vous parle</p>
-      <h2 class="t">Jérémy Corman : <em>j'apprends en faisant</em></h2>
-    </div>
-    <div class="body" style="top:36%">
-      <div class="who grid">
-        <div class="card" data-step="1"><span class="dash"></span><h3>Marketing Makers</h3><p>Formations et accompagnement IA pour les PME, les indépendants et les équipes.</p></div>
-        <div class="card" data-step="1"><span class="dash o"></span><h3>Airplan</h3><p>Un SaaS pour les architectes en Wallonie : plus de 8&nbsp;000 dossiers de permis traités.</p></div>
-        <div class="card" data-step="1"><span class="dash r"></span><h3>Café Numérique Liège</h3><p>Une communauté locale pour parler numérique, simplement.</p></div>
-        <div class="card" data-step="1"><span class="dash g"></span><h3>Ex-coach Google</h3><p>Atelier Digital de Google. Aujourd'hui, mes propres agents tournent chaque jour dans mes entreprises.</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 05 · Programme -->
-  <section class="slide" data-title="Les 4 questions de la session">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash o"></span>
-      <p class="kicker">Au programme · démonstrations et paramètres</p>
-      <h2 class="t">Quatre questions, <em>en 60 minutes</em></h2>
-    </div>
-    <div class="body" style="top:34%">
-      <div class="agenda">
-        <div class="step"><div class="h">12h05</div><h3>Comment ça marche</h3><p>Un agent, ce qu'il contient, et les principaux paramètres.</p></div>
-        <div class="step"><div class="h">12h15 · Q1</div><h3>Quels processus déléguer rapidement&nbsp;?</h3><p>La grille, puis les démos live.</p></div>
-        <div class="step"><div class="h">12h35 · Q2</div><h3>Quels gains réellement possibles&nbsp;?</h3><p>Aujourd'hui, pas dans cinq ans.</p></div>
-        <div class="step"><div class="h">12h42 · Q3</div><h3>Quels pièges éviter&nbsp;?</h3><p>Avant de déployer, et comment piloter.</p></div>
-        <div class="step"><div class="h">12h50 · Q4</div><h3>Un vrai avantage concurrentiel&nbsp;?</h3><p>Puis vos questions jusqu'à 13h.</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 06 · Question chat -->
-  <section class="slide" data-title="Question dans le chat">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="ask">
-      <span class="dash r"></span>
-      <h2>Quelle tâche répétitive vous coûte <em>une heure par semaine</em>&nbsp;?</h2>
-      <p>Écrivez-la en une ligne. On en choisira une pour construire un agent en direct, à la fin des démos.</p>
-      <div class="chatbubble">💬 Dans le chat, maintenant</div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 07 · Chapitre 1 -->
-  <section class="slide chap" data-title="01 · Comment fonctionne un agent IA">
-    <img class="tpl" src="images/tpl-titre.jpg" alt="">
-    <div class="num">01</div>
-    <h2 class="ct">Comment fonctionne un agent IA</h2>
-    <p class="cs">On ne le prend pas en main. On le recrute, on le forme, on l'évalue.</p>
-    <div class="illu"><img src="images/il-agent.jpg" alt=""></div>
-  </section>
-
-  <!-- 08 · Chat vs agent -->
-  <section class="slide" data-title="Assistant ou agent ?">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">La différence</p>
-      <h2 class="t">Le chat répond. <em>L'agent agit.</em></h2>
-    </div>
-    <div class="body">
-      <div class="vs">
-        <div class="card" data-step="1">
-          <span class="dash k"></span>
-          <h3>L'assistant (le chat)</h3>
-          <p>Vous posez une question, il répond. Vous copiez, vous collez, vous envoyez. <b>C'est vous qui faites la boucle.</b></p>
-          <div class="flowline"><span>Vous</span><span>→ question</span><span>→ réponse</span><span>→ vous refaites</span></div>
-        </div>
-        <div class="mid">vs</div>
-        <div class="card dark" data-step="2">
-          <span class="dash g"></span>
-          <h3>L'agent</h3>
-          <p>Vous lui donnez une mission. Il enchaîne les étapes avec vos outils (mail, agenda, CRM, fichiers) et revient avec un résultat, ou une question. <b>C'est lui qui fait la boucle.</b></p>
-          <div class="flowline"><span>Mission</span><span>→ outils</span><span>→ actions</span><span>→ contrôle</span><span>→ résultat</span></div>
-        </div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 09 · Anatomie -->
-  <section class="slide" data-title="Ce qu'il y a dans un agent">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash o"></span>
-      <p class="kicker">L'anatomie</p>
-      <h2 class="t">Quatre pièces <em>font un agent</em></h2>
-    </div>
-    <div class="body">
-      <div class="formula">
-        <div class="card" data-step="1"><div class="tag">Contexte</div><h3>Ce qu'il sait</h3><p>Votre entreprise, vos clients, votre ton, vos règles.</p></div>
-        <div class="op">+</div>
-        <div class="card" data-step="2"><div class="tag">Procédures</div><h3>Comment on fait ici</h3><p>Les étapes écrites, comme une fiche pour un nouveau collègue.</p></div>
-        <div class="op">+</div>
-        <div class="card" data-step="3"><div class="tag">Prises</div><h3>Ce qu'il peut toucher</h3><p>Les connecteurs : mail, agenda, CRM, drive, Slack…</p></div>
-        <div class="op">+</div>
-        <div class="card" data-step="4"><div class="tag">Poste</div><h3>Où et quand il travaille</h3><p>L'outil qui l'héberge et le déclencheur : une heure, un évènement.</p></div>
-        <div class="op">=</div>
-        <div class="card dark" data-step="5"><h3>Un agent</h3><p>Plusieurs agents qui se passent le travail : une boucle.</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 10 · Test du stagiaire -->
-  <section class="slide" data-title="Le test du stagiaire brillant">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <p class="statement">Si vous ne pouvez pas l'expliquer à <em>un stagiaire brillant</em> en cinq minutes, un agent ne le fera pas mieux.</p>
-    <p class="statement-sub">Un agent est un partenaire de travail : il a besoin d'un job clair, de règles et d'un retour sur son travail.</p>
-    <div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img src="images/il-agent.jpg" alt="" style="object-position:78% 50%"></div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 11 · L'établi -->
-  <section class="slide" data-title="L'établi d'un agent : 6 cases">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash g"></span>
-      <p class="kicker">La méthode · l'établi d'un agent</p>
-      <h2 class="t">Six cases pour <em>briefer un agent</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="etabli">
-        <div class="card" data-step="1"><span class="ix">1</span><span class="dash"></span><h3>Mission</h3><p>Le job, en une phrase.</p><div class="q">« Trier les mails entrants de la boîte commerciale. »</div></div>
-        <div class="card" data-step="1"><span class="ix">2</span><span class="dash o"></span><h3>Résultat</h3><p>À quoi ressemble « bien fait ».</p><div class="q">Chaque mail libellé, un brouillon pour ceux qui demandent une réponse.</div></div>
-        <div class="card" data-step="1"><span class="ix">3</span><span class="dash r"></span><h3>Déclencheur</h3><p>Quand il se met au travail.</p><div class="q">Trois fois par jour, en semaine.</div></div>
-        <div class="card" data-step="2"><span class="ix">4</span><span class="dash g"></span><h3>Établi</h3><p>Ses outils et ses accès.</p><div class="q">Gmail en lecture et brouillons, le CRM en lecture.</div></div>
-        <div class="card" data-step="2"><span class="ix">5</span><span class="dash k"></span><h3>Humain</h3><p>Où vous gardez la main.</p><div class="q">Rien ne part sans ma validation.</div></div>
-        <div class="card" data-step="2"><span class="ix">6</span><span class="dash"></span><h3>Boucle</h3><p>Ce qu'il apprend d'un passage à l'autre.</p><div class="q">Mes corrections deviennent des règles.</div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 12 · Les réglages -->
-  <section class="slide" data-title="Les 5 réglages à comprendre">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash r"></span>
-      <p class="kicker">Les paramètres</p>
-      <h2 class="t">Cinq réglages <em>qui changent tout</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="settings">
-        <div class="card" data-step="1"><span class="dash"></span><h3>Le modèle</h3><p>Rapide pour trier, « qui réfléchit » pour analyser.</p><div class="scale"><span>Rapide</span><span class="on">Raisonnement</span></div></div>
-        <div class="card" data-step="2"><span class="dash o"></span><h3>Les accès</h3><p>Ce qu'il peut lire, et ce qu'il peut modifier.</p><div class="scale"><span class="on">Lecture</span><span>Brouillon</span><span>Écriture</span></div></div>
-        <div class="card" data-step="3"><span class="dash r"></span><h3>L'autonomie</h3><p>Jusqu'où il va sans vous demander.</p><div class="scale"><span>Suggère</span><span class="on">Prépare</span><span>Agit</span></div></div>
-        <div class="card" data-step="4"><span class="dash g"></span><h3>Le déclencheur</h3><p>Quand il se lance.</p><div class="scale"><span>À la demande</span><span class="on">Horaire</span><span>Évènement</span></div></div>
-        <div class="card" data-step="5"><span class="dash k"></span><h3>La mémoire</h3><p>Ce qu'il garde d'une fois à l'autre.</p><div class="scale"><span>Rien</span><span class="on">Règles et historique</span></div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 13 · chapitre -->
-  <section class="slide chap" data-title="Q1 · Quels processus déléguer rapidement ?">
-    <img class="tpl" src="images/tpl-titre.jpg" alt="">
-    <div class="num">02</div>
-    <h2 class="ct">Quels processus déléguer rapidement&nbsp;?</h2>
-    <p class="cs">Une grille de quatre questions, puis des agents qui tournent pour de vrai.</p>
-    <div class="illu"><img src="images/il-etabli.jpg" alt="" style="object-position:72% 50%"></div>
-  </section>
-
-  <!-- 14 · Grille -->
-  <section class="slide" data-title="Repérer une tâche à confier">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Q1 · la grille</p>
-      <h2 class="t">Quatre oui, <em>et c'est une candidate</em></h2>
-    </div>
-    <div class="body" style="top:37%">
-      <div class="checks">
-        <div class="q" data-step="1"><b>1</b><div><h3>Elle revient chaque semaine</h3><p>Fréquente et répétitive : le temps gagné se cumule.</p></div></div>
-        <div class="q" data-step="2"><b>2</b><div><h3>Ses règles s'expliquent en 5 minutes</h3><p>Le test du stagiaire brillant.</p></div></div>
-        <div class="q" data-step="3"><b>3</b><div><h3>Les données sont accessibles</h3><p>Dans un mail, un agenda, un CRM, un dossier partagé.</p></div></div>
-        <div class="q" data-step="4"><b>4</b><div><h3>Une erreur se rattrape</h3><p>Un brouillon raté, ça se corrige. Un virement, non.</p></div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 15 · Démo 1 -->
-  <section class="slide" data-title="Démo 1 · Le tri des e-mails">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Démo 1</p>
-      <h2 class="t">Le tri des e-mails, <em>par boîte</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="demo">
-        <div class="spec">
-          <div>Mission</div><div>Libeller chaque e-mail et préparer un brouillon quand une réponse est nécessaire.</div>
-          <div>Déclencheur</div><div>Trois fois par jour, en semaine.</div>
-          <div>Prises</div><div>La boîte mail, un mini CRM construit à partir des 90 derniers jours.</div>
-          <div>Humain</div><div>Brouillons uniquement. Rien ne part sans moi.</div>
-        </div>
-        <div class="live">
-          <div class="lbl">En direct</div>
-          <ol>
-            <li>Les libellés posés ce matin</li>
-            <li>Un brouillon prêt, avec le contexte du client</li>
-            <li>Je corrige une phrase : elle devient une règle</li>
-          </ol>
-          <div class="out">Résultat : je ne trie plus, je relis.</div>
-        </div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 16 · Démo 2 -->
-  <section class="slide" data-title="Démo 2 · La préparation de rendez-vous">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash o"></span>
-      <p class="kicker">Démo 2</p>
-      <h2 class="t">La fiche <em>avant chaque rendez-vous</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="demo">
-        <div class="spec">
-          <div>Mission</div><div>Préparer une fiche d'une page sur la personne et l'entreprise que je vais rencontrer.</div>
-          <div>Déclencheur</div><div>Un rendez-vous dans l'agenda, une heure avant.</div>
-          <div>Prises</div><div>Agenda, historique des e-mails, CRM, site web de l'entreprise.</div>
-          <div>Humain</div><div>Je lis, je pose les questions. L'agent ne contacte personne.</div>
-        </div>
-        <div class="live">
-          <div class="lbl">En direct</div>
-          <ol>
-            <li>Qui est-ce, que fait l'entreprise</li>
-            <li>Nos derniers échanges, en trois lignes</li>
-            <li>Trois questions à poser pendant le rendez-vous</li>
-          </ol>
-          <div class="out">Résultat : 20 minutes de préparation, faites avant que j'y pense.</div>
-        </div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 17 · Démo 3 -->
-  <section class="slide" data-title="Démo 3 · Veille et contenus">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash r"></span>
-      <p class="kicker">Démo 3 · si on a le temps</p>
-      <h2 class="t">La veille <em>qui devient du contenu</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="demo">
-        <div class="spec">
-          <div>Mission</div><div>Lire mes sources, noter ce qui compte pour mes clients, proposer un angle d'article.</div>
-          <div>Déclencheur</div><div>Chaque lundi à 7 heures.</div>
-          <div>Prises</div><div>Sources web, mon ton, les articles déjà publiés. Chaque article est noté sur 5 et reçoit un angle.</div>
-          <div>Humain</div><div>Je lis, j'écarte ou je crée une demande. Rien n'est publié sans moi.</div>
-        </div>
-        <figure class="shot browser"><div class="bar"><i></i><i></i><i></i><span>Veille marketing</span></div><img src="images/tdc-veille-c.jpg" alt="Veille marketing : articles notés sur 5 avec un angle proposé"></figure>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 18 · Démo 4 avec le public -->
-  <section class="slide" data-title="Démo 4 · On construit le vôtre">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash k"></span>
-      <p class="kicker">Démo 4 · avec vous</p>
-      <h2 class="t">Votre tâche du chat, <em>sur l'établi</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="etabli blank">
-        <div class="card"><span class="ix">1</span><h3>Mission</h3><div class="fill"></div></div>
-        <div class="card"><span class="ix">2</span><h3>Résultat</h3><div class="fill"></div></div>
-        <div class="card"><span class="ix">3</span><h3>Déclencheur</h3><div class="fill"></div></div>
-        <div class="card"><span class="ix">4</span><h3>Établi</h3><div class="fill"></div></div>
-        <div class="card"><span class="ix">5</span><h3>Humain</h3><div class="fill"></div></div>
-        <div class="card"><span class="ix">6</span><h3>Boucle</h3><div class="fill"></div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 19 · chapitre -->
-  <section class="slide chap" data-title="Q2 · Quels gains réellement possibles ?">
-    <img class="tpl" src="images/tpl-titre.jpg" alt="">
-    <div class="num">03</div>
-    <h2 class="ct">Quels gains réellement possibles aujourd'hui&nbsp;?</h2>
-    <p class="cs">Pas de promesse sur le futur du travail : ce qui fonctionne déjà.</p>
-    <div class="illu"><img src="images/il-gain.jpg" alt="" style="object-position:70% 50%"></div>
-  </section>
-
-  <!-- 20 · Ce qui marche aujourd'hui -->
-  <section class="slide" data-title="Aujourd'hui, et pas encore">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash g"></span>
-      <p class="kicker">Q2 · ce qui fonctionne vraiment aujourd'hui</p>
-      <h2 class="t">Préparer, <em>oui</em>. Décider seul, <em>pas encore</em>.</h2>
-    </div>
-    <div class="body" style="top:32%">
-      <div class="yn">
-        <ul class="y" data-step="1">
-          <li><b>✓</b> Trier, classer, libeller</li>
-          <li><b>✓</b> Résumer, comparer, extraire</li>
-          <li><b>✓</b> Préparer une réunion, un dossier</li>
-          <li><b>✓</b> Relancer, rappeler, suivre</li>
-          <li><b>✓</b> Rédiger un premier jet</li>
-        </ul>
-        <ul class="n" data-step="2">
-          <li><b>✗</b> Décider à votre place</li>
-          <li><b>✗</b> Négocier, gérer un conflit</li>
-          <li><b>✗</b> Traiter l'exception qu'on n'a jamais écrite</li>
-          <li><b>✗</b> Tout ce qui ne se rattrape pas</li>
-          <li><b>✗</b> Remplacer la relation client</li>
-        </ul>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 21 · Les 3 états -->
-  <section class="slide" data-title="Fait, en attente, bloqué">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Q2 · où est le gain</p>
-      <h2 class="t">Passer de <em>faire</em> à <em>valider</em></h2>
-    </div>
-    <div class="body states" style="top:31%">
-      <div class="valid">
-        <div class="vlist">
-          <div class="card" data-step="1"><h3><span class="ico" style="background:var(--e-green)">✓</span> Fait</h3><p>Je lis le résumé. Bon trois semaines de suite : un peu plus d'autonomie.</p></div>
-          <div class="card" data-step="2"><h3><span class="ico" style="background:var(--e-orange)">⏸</span> En attente</h3><p>Il a préparé, je valide : Ouvrir, Fait, Dans 3 jours, Abandonner.</p></div>
-          <div class="card" data-step="3"><h3><span class="ico" style="background:var(--e-red)">!</span> Bloqué</h3><p>Un connecteur décroché remonte en alerte, au lieu de manquer en silence.</p></div>
-        </div>
-        <figure class="shot browser"><div class="bar"><i></i><i></i><i></i><span>Demandes à traiter</span></div><img src="images/tdc-demandes-c.jpg" alt="Demandes à traiter, préparées par les agents, avec les boutons Ouvrir, Fait, Dans 3 jours et Abandonner"></figure>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 22 · Newsletter : la chaîne -->
-  <section class="slide" data-title="La newsletter Airplan : 5 étapes, 2 humains">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash g"></span>
-      <p class="kicker">Q2 · un cas réel · newsletter Airplan, août 2026</p>
-      <h2 class="t">Cinq étapes, <em>deux humains</em>, une mémoire</h2>
-    </div>
-    <div class="body" style="top:32%">
-      <div class="nlflow">
-        <div class="nlsteps">
-          <div class="nls" data-step="1"><b>1</b><div><h3>Curation</h3><p>Claude parcourt Slack, le changelog et LinkedIn.</p></div></div>
-          <div class="nls" data-step="2"><b>2</b><div><h3>Rédaction</h3><p>Claude écrit, en vérifiant qu'on n'a pas déjà traité ces sujets.</p></div></div>
-          <div class="nls h" data-step="3"><b>3</b><div><h3>Relecture</h3><p>Adeline et Fred relisent. Les humains sont dans la boucle.</p></div></div>
-          <div class="nls" data-step="4"><b>4</b><div><h3>Illustration</h3><p>ChatGPT fait l'image.</p></div></div>
-          <div class="nls" data-step="5"><b>5</b><div><h3>Montage dans Brevo</h3><p>Claude monte la campagne. J'appuie sur « envoyer ».</p></div></div>
-        </div>
-        <figure class="shot"><img src="images/nl-slack.jpg" alt="Échange Slack : Top la NL, et les cinq étapes de la newsletter"></figure>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 23 · Newsletter : les chiffres -->
-  <section class="slide" data-title="Les chiffres, une semaine après">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Q2 · les chiffres, une semaine après (Brevo)</p>
-      <h2 class="t">L'édition IA <em>face aux précédentes</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="nlstats">
-        <figure class="shot"><img src="images/nl-brevo.jpg" alt="Statistiques Brevo des newsletters Airplan d'avril à août 2026"></figure>
-        <div class="nlkpi">
-          <div data-step="1"><b>53,33 %</b><span>d'ouvertures<br><i>avant : 48,77 à 51,33 %</i></span></div>
-          <div data-step="2"><b>11,04 %</b><span>de clics<br><i>avant : 2,22 à 3,66 %</i></span></div>
-          <div data-step="3"><b>0</b><span>désinscrit<br><i>avant : 1 à 6</i></span></div>
-        </div>
-      </div>
-    </div>
-    <p class="punch" data-step="4" style="bottom:9.5%; left:19%">Ce n'est pas magique : la mémoire et la relecture humaine sont dans la boucle. <b>C'est la boucle qui produit le chiffre.</b></p>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 24 · chapitre -->
-  <section class="slide chap" data-title="Q3 · Quels pièges éviter ?">
-    <img class="tpl" src="images/tpl-titre.jpg" alt="">
-    <div class="num">04</div>
-    <h2 class="ct">Quels pièges éviter avant de déployer&nbsp;?</h2>
-    <p class="cs">Avant de vouloir automatiser toute son entreprise 😅</p>
-    <div class="illu"><img src="images/il-oops.jpg" alt="" style="object-position:58% 50%"></div>
-  </section>
-
-  <!-- 25 · Tour de contrôle -->
-  <section class="slide" data-title="Piège n°1 : piloter à l'aveugle">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <p class="statement">Un agent qu'on ne voit pas travailler est un agent <em>qu'on n'ose pas laisser travailler</em>.</p>
-    <p class="statement-sub">D'où la tour de contrôle : un tableau de bord qui montre, chaque matin, ce que vos agents ont fait.</p>
-    <div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img src="images/il-tour.jpg" alt="" style="object-position:64% 50%"></div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 26 · Dashboard -->
-  <section class="slide" data-title="La tour de contrôle : vue d'ensemble">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head" style="top:5%">
-      <p class="kicker">La trame de fond · agents.marketing-makers.com</p>
-      <h2 class="t" style="font-size:3.2em">Chaque matin : qui a tourné, <em>qui attend</em>, qui bloque&nbsp;?</h2>
-    </div>
-    <figure class="shot browser tdc" style="width:80%; top:21%"><div class="bar"><i></i><i></i><i></i><span>agents.marketing-makers.com</span></div><img src="images/tdc-apercu-c.jpg" alt="Tour de contrôle : vue d'ensemble, objectifs et activités de la semaine"></figure>
-    <p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 27 · Agents -->
-  <section class="slide" data-title="La tour de contrôle : les agents">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head" style="top:5%">
-      <p class="kicker">Chaque agent a sa fiche</p>
-      <h2 class="t" style="font-size:3.2em">13 agents : une mission, <em>un rythme</em>, un statut</h2>
-    </div>
-    <figure class="shot browser tdc" style="width:62%; top:20%"><div class="bar"><i></i><i></i><i></i><span>agents.marketing-makers.com/#agents</span></div><img src="images/tdc-agents-c.jpg" alt="Liste des agents IA avec entité, déclencheur, sortie et statut"></figure>
-    <p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 28 · Erreurs -->
-  <section class="slide" data-title="Les 5 erreurs à éviter">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash r"></span>
-      <p class="kicker">Q3 · les pièges</p>
-      <h2 class="t">Cinq façons de <em>rater son premier agent</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="errors">
-        <div class="card" data-step="1"><div class="num">1</div><h3>Automatiser un processus flou</h3><p>Semez flou, vous récolterez du flou multiplié.</p><div class="fix">→ Écrivez d'abord la procédure.</div></div>
-        <div class="card" data-step="2"><div class="num">2</div><h3>Donner les clés trop tôt</h3><p>Envoi, suppression, paiement dès le premier jour.</p><div class="fix">→ Lecture et brouillons d'abord.</div></div>
-        <div class="card" data-step="3"><div class="num">3</div><h3>Travailler sans tableau de bord</h3><p>Un agent en panne qu'on découvre trois semaines plus tard.</p><div class="fix">→ Une tour de contrôle, même simple.</div></div>
-        <div class="card" data-step="4"><div class="num">4</div><h3>Brancher n'importe quelles données</h3><p>Données clients, RH, santé : RGPD et confidentialité.</p><div class="fix">→ Le minimum d'accès nécessaire.</div></div>
-        <div class="card" data-step="5"><div class="num">5</div><h3>Tout automatiser d'un coup 😅</h3><p>Dix agents lancés, zéro qui marche vraiment.</p><div class="fix">→ Une boucle à la fois.</div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 29 · Échelle d'autonomie -->
-  <section class="slide" data-title="Les niveaux d'autonomie">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash o"></span>
-      <p class="kicker">L'autonomie se mérite</p>
-      <h2 class="t">Commencez <em>au niveau 2</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="ladder">
-        <div class="rung r1"><span class="lv">NIVEAU 1</span><h3>Il suggère</h3><p>Il vous dit quoi faire.</p></div>
-        <div class="rung r2"><span class="badge">Point de départ</span><span class="lv">NIVEAU 2</span><h3>Il prépare</h3><p>Brouillons, fiches, propositions. Vous validez.</p></div>
-        <div class="rung r3"><span class="lv">NIVEAU 3</span><h3>Il agit après validation</h3><p>Un clic de votre part, et il exécute.</p></div>
-        <div class="rung r4"><span class="lv">NIVEAU 4</span><h3>Il agit et rend compte</h3><p>Réservé aux tâches sûres, après des semaines sans faute.</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 30 · chapitre -->
-  <section class="slide chap" data-title="Q4 · Un avantage concurrentiel ?">
-    <img class="tpl" src="images/tpl-titre.jpg" alt="">
-    <div class="num">05</div>
-    <h2 class="ct">Faire de l'IA un avantage concurrentiel</h2>
-    <p class="cs">Si tout le monde a le même outil, où se fait la différence&nbsp;?</p>
-    <div class="illu"><img src="images/il-podium.jpg" alt="" style="object-position:70% 50%"></div>
-  </section>
-
-  <!-- 31 · Avantage -->
-  <section class="slide" data-title="L'outil est le même pour tous">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash g"></span>
-      <p class="kicker">L'avantage concurrentiel</p>
-      <h2 class="t">Tout le monde a le même outil. <em>Pas le même établi.</em></h2>
-    </div>
-    <div class="body">
-      <div class="formula">
-        <div class="card" data-step="1"><div class="tag">Votre contexte</div><h3>Ce que vous seul savez</h3><p>Vos clients, votre historique, votre ton, vos règles maison.</p></div>
-        <div class="op">+</div>
-        <div class="card" data-step="2"><div class="tag">Vos procédures</div><h3>Votre façon de faire</h3><p>Écrite une fois, appliquée à chaque passage, par chaque agent.</p></div>
-        <div class="op">+</div>
-        <div class="card" data-step="3"><div class="tag">Votre boucle</div><h3>Ce que vous corrigez</h3><p>Chaque correction devient une règle. L'agent s'améliore chez vous, pas chez le voisin.</p></div>
-        <div class="op">=</div>
-        <div class="card dark" data-step="4"><h3>Un actif</h3><p>Ce qu'un concurrent ne peut pas copier en ouvrant le même outil.</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 32 · Café Numérique -->
-  <section class="slide" data-title="Mon établi, version communauté">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash r"></span>
-      <p class="kicker">Q4 · un exemple réel · Café Numérique Liège</p>
-      <h2 class="t">Mon établi, <em>version communauté</em></h2>
-    </div>
-    <div class="body" style="top:31%">
-      <div class="nlflow cn">
-        <div class="nlsteps">
-          <div class="nls" data-step="1"><b>1</b><div><h3>Programmation participative</h3><p>La communauté propose et soutient les thèmes.</p></div></div>
-          <div class="nls" data-step="2"><b>2</b><div><h3>Speakers et newsletter</h3><p>Les agents cherchent des speakers et préparent la newsletter.</p></div></div>
-          <div class="nls" data-step="3"><b>3</b><div><h3>Check-in et statistiques</h3><p>L'accueil sur smartphone, les chiffres LinkedIn au même endroit.</p></div></div>
-          <div class="nls h" data-step="4"><b>4</b><div><h3>Un actif qui reste</h3><p>Construit sans développeur. Un bénévole de moins à chaque étape.</p></div></div>
-        </div>
-        <figure class="shot"><img src="images/cn-admin.jpg" alt="Administration du Café Numérique : statistiques LinkedIn"></figure>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 33 · Question 90 jours -->
-  <section class="slide" data-title="La question des 90 jours">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <p class="statement" style="right:30%">Dans 90 jours, qu'est-ce que votre entreprise possédera qu'un concurrent <em>ne peut pas obtenir en ouvrant ChatGPT</em>&nbsp;?</p>
-    <p class="statement-sub">Chaque agent doit laisser un actif : une procédure écrite, une base de contexte, des règles apprises.</p>
-    <div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img src="images/il-podium.jpg" alt="" style="object-position:70% 50%"></div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 34 · Plan pour demain -->
-  <section class="slide" data-title="Votre plan pour demain">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">Dès demain</p>
-      <h2 class="t">Un agent, <em>pas dix</em></h2>
-    </div>
-    <div class="body" style="top:33%">
-      <div class="plan">
-        <div class="card" data-step="1"><div class="num">1</div><h3>tâche</h3><p>Celle du chat, passée dans la grille des quatre oui.</p></div>
-        <div class="card" data-step="2"><div class="num">1</div><h3>établi rempli</h3><p>Les six cases, avant d'ouvrir un outil.</p></div>
-        <div class="card" data-step="3"><div class="num">2</div><h3>semaines en brouillon</h3><p>Niveau 2 : il prépare, vous corrigez, il apprend.</p></div>
-        <div class="card" data-step="4"><div class="num">1</div><h3>revue</h3><p>On garde, on ajuste, ou on arrête.</p></div>
-      </div>
-      <p class="tools" data-step="5">Dans l'outil que vous avez déjà : <b>Microsoft Copilot</b>, <b>ChatGPT</b>, <b>Claude</b> ou <b>Gemini</b> savent tous, aujourd'hui, se brancher à vos outils et travailler à heure fixe.</p>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 35 · Récap -->
-  <section class="slide" data-title="Les 4 questions, cochées">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash"></span>
-      <p class="kicker">La promesse tenue</p>
-      <h2 class="t">Quatre questions, <em>quatre réponses</em></h2>
-    </div>
-    <div class="body" style="top:33%">
-      <div class="checks">
-        <div class="q" data-step="1"><b>✓</b><div><h3>Quels processus déléguer rapidement&nbsp;?</h3><p>Ceux qui ont leurs quatre oui : fréquents, explicables, accessibles, rattrapables.</p></div></div>
-        <div class="q" data-step="2"><b>✓</b><div><h3>Quels gains réellement possibles&nbsp;?</h3><p>Le temps de préparation : trier, résumer, préparer, relancer. Vous passez de faire à valider.</p></div></div>
-        <div class="q" data-step="3"><b>✓</b><div><h3>Quels pièges éviter&nbsp;?</h3><p>Processus flou, clés données trop tôt, pas de tableau de bord, tout d'un coup.</p></div></div>
-        <div class="q" data-step="4"><b>✓</b><div><h3>Un vrai avantage concurrentiel&nbsp;?</h3><p>Oui, si chaque agent laisse un actif que l'outil seul ne donne pas.</p></div></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 36 · Ressource -->
-  <section class="slide" data-title="L'établi d'un agent · canvas gratuit">
-    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
-    <div class="head">
-      <span class="dash o"></span>
-      <p class="kicker">À emporter</p>
-      <h2 class="t">L'établi d'un agent, <em>en canvas gratuit</em></h2>
-    </div>
-    <div class="body" style="top:30%">
-      <div class="res">
-        <div>
-          <ul>
-            <li>Les six cases pour briefer un agent, en format A3</li>
-            <li>Un exemple rempli : la newsletter Airplan</li>
-            <li>À imprimer, à remplir en équipe</li>
-          </ul>
-          <div class="url">marketing-makers.com/fr/etabli-agent</div>
-        </div>
-        <div class="qr"><img src="images/qr-etabli.svg" alt="QR code vers marketing-makers.com/fr/etabli-agent"><p>Scannez avec votre téléphone</p></div>
-      </div>
-    </div>
-    <span class="mm-mark">MARKETING MAKERS</span>
-  </section>
-
-  <!-- 37 · Merci MM -->
-  <section class="slide mm-slide" data-title="Merci · vos questions">
-    <img class="bg" src="images/il-merci.jpg" alt="">
-    <div class="shade"></div>
-    <div class="cover-txt" style="top:20%">
-      <p class="kicker">Vos questions</p>
-      <h1>Merci&nbsp;!<span>À vous la parole.</span></h1>
-      <p class="sub">jeremy@marketing-makers.com<br>marketing-makers.com · LinkedIn : Jérémy Corman</p>
-    </div>
-    <div class="cover-meta">
-      <div class="lockup"><img src="images/ephec-logo-white.png" alt="EPHEC Formation continue"><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
-    </div>
-  </section>
-
-  <!-- 38 · Clôture EPHEC -->
-  <section class="slide" data-title="EPHEC · ensemble, se réaliser">
-    <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
-    <div class="ens-box">
-      <h1>Merci&nbsp;!</h1>
-      <p><b>EPHEC Formation continue</b> · Les Agents IA : vos prochains partenaires<br>Slides : deck.marketing-makers.com/ephec-agents</p>
-    </div>
-  </section>
-
+<div id="stage"><div id="deck">
+<section class="mm-slide" id="s03">
+<img alt="" class="bg" src="assets/img/db9c8aa93664a04b9ee95c0f1cd54b39.jpg"/>
+<div class="shade"></div>
+<div class="snow"><div class="flake" style="left:308px;top:808px;width:10px;height:10px;opacity:0.45;animation-duration:24s;animation-delay:-1.2s"></div><div class="flake" style="left:1193px;top:118px;width:10px;height:10px;opacity:0.45;animation-duration:22s;animation-delay:-4.7s"></div><div class="flake" style="left:856px;top:143px;width:12px;height:12px;opacity:0.9;animation-duration:17s;animation-delay:-1.5s"></div><div class="flake" style="left:1693px;top:253px;width:6px;height:6px;opacity:0.45;animation-duration:17s;animation-delay:-10.7s"></div><div class="flake" style="left:1199px;top:812px;width:14px;height:14px;opacity:0.45;animation-duration:14s;animation-delay:-13.7s"></div><div class="flake" style="left:1758px;top:272px;width:14px;height:14px;opacity:0.45;animation-duration:18s;animation-delay:-7.5s"></div><div class="flake" style="left:631px;top:370px;width:14px;height:14px;opacity:0.6;animation-duration:15s;animation-delay:-8.7s"></div><div class="flake" style="left:199px;top:128px;width:10px;height:10px;opacity:0.6;animation-duration:23s;animation-delay:-1.4s"></div><div class="flake" style="left:1393px;top:875px;width:12px;height:12px;opacity:0.9;animation-duration:19s;animation-delay:-8.8s"></div><div class="flake" style="left:613px;top:508px;width:10px;height:10px;opacity:0.6;animation-duration:16s;animation-delay:-11.2s"></div><div class="flake" style="left:1176px;top:614px;width:6px;height:6px;opacity:0.75;animation-duration:22s;animation-delay:-10.9s"></div><div class="flake" style="left:919px;top:589px;width:18px;height:18px;opacity:0.45;animation-duration:23s;animation-delay:-22.5s"></div><div class="flake" style="left:856px;top:337px;width:14px;height:14px;opacity:0.9;animation-duration:19s;animation-delay:-2.9s"></div><div class="flake" style="left:80px;top:158px;width:12px;height:12px;opacity:0.75;animation-duration:22s;animation-delay:-12.6s"></div><div class="flake" style="left:1423px;top:717px;width:10px;height:10px;opacity:0.9;animation-duration:23s;animation-delay:-11.4s"></div><div class="flake" style="left:1720px;top:191px;width:6px;height:6px;opacity:0.45;animation-duration:18s;animation-delay:-8.5s"></div><div class="flake" style="left:1497px;top:634px;width:6px;height:6px;opacity:0.9;animation-duration:24s;animation-delay:-13.9s"></div><div class="flake" style="left:1467px;top:790px;width:10px;height:10px;opacity:0.9;animation-duration:24s;animation-delay:-8.3s"></div><div class="flake" style="left:344px;top:239px;width:10px;height:10px;opacity:0.75;animation-duration:21s;animation-delay:-1.2s"></div><div class="flake" style="left:1512px;top:507px;width:8px;height:8px;opacity:0.9;animation-duration:20s;animation-delay:-7.8s"></div><div class="flake" style="left:340px;top:919px;width:6px;height:6px;opacity:0.6;animation-duration:20s;animation-delay:-11.0s"></div><div class="flake" style="left:1769px;top:570px;width:12px;height:12px;opacity:0.9;animation-duration:20s;animation-delay:-19.7s"></div></div>
+<div class="snow"><div class="flake" style="left:309px;top:169px;width:8px;height:8px;opacity:0.6;animation-duration:16s;animation-delay:-2.4s"></div><div class="flake" style="left:993px;top:373px;width:6px;height:6px;opacity:0.6;animation-duration:18s;animation-delay:-5.1s"></div><div class="flake" style="left:1094px;top:756px;width:12px;height:12px;opacity:0.6;animation-duration:23s;animation-delay:-13.0s"></div><div class="flake" style="left:1759px;top:1055px;width:18px;height:18px;opacity:0.45;animation-duration:23s;animation-delay:-15.1s"></div><div class="flake" style="left:1842px;top:803px;width:12px;height:12px;opacity:0.45;animation-duration:20s;animation-delay:-8.0s"></div><div class="flake" style="left:1299px;top:820px;width:12px;height:12px;opacity:0.6;animation-duration:14s;animation-delay:-2.7s"></div><div class="flake" style="left:332px;top:225px;width:12px;height:12px;opacity:0.45;animation-duration:19s;animation-delay:-11.4s"></div><div class="flake" style="left:1160px;top:309px;width:6px;height:6px;opacity:0.75;animation-duration:22s;animation-delay:-2.2s"></div><div class="flake" style="left:52px;top:144px;width:14px;height:14px;opacity:0.6;animation-duration:17s;animation-delay:-10.4s"></div><div class="flake" style="left:516px;top:711px;width:18px;height:18px;opacity:0.45;animation-duration:23s;animation-delay:-8.4s"></div><div class="flake" style="left:1738px;top:999px;width:6px;height:6px;opacity:0.75;animation-duration:21s;animation-delay:-10.1s"></div><div class="flake" style="left:295px;top:209px;width:6px;height:6px;opacity:0.9;animation-duration:19s;animation-delay:-14.1s"></div><div class="flake" style="left:330px;top:1057px;width:18px;height:18px;opacity:0.75;animation-duration:14s;animation-delay:-2.9s"></div><div class="flake" style="left:1413px;top:55px;width:8px;height:8px;opacity:0.45;animation-duration:22s;animation-delay:-6.6s"></div><div class="flake" style="left:1731px;top:534px;width:18px;height:18px;opacity:0.6;animation-duration:22s;animation-delay:-8.1s"></div><div class="flake" style="left:1580px;top:456px;width:10px;height:10px;opacity:0.75;animation-duration:22s;animation-delay:-11.9s"></div><div class="flake" style="left:456px;top:399px;width:18px;height:18px;opacity:0.6;animation-duration:17s;animation-delay:-13.9s"></div><div class="flake" style="left:1060px;top:1009px;width:8px;height:8px;opacity:0.45;animation-duration:19s;animation-delay:-13.9s"></div><div class="flake" style="left:967px;top:530px;width:10px;height:10px;opacity:0.75;animation-duration:17s;animation-delay:-11.8s"></div><div class="flake" style="left:1655px;top:715px;width:12px;height:12px;opacity:0.45;animation-duration:19s;animation-delay:-1.5s"></div><div class="flake" style="left:962px;top:402px;width:8px;height:8px;opacity:0.45;animation-duration:19s;animation-delay:-3.9s"></div><div class="flake" style="left:1862px;top:704px;width:12px;height:12px;opacity:0.45;animation-duration:24s;animation-delay:-2.0s"></div></div>
+<div class="cover-txt">
+<p class="kicker">Session pratique · 60 minutes</p>
+<h1>Les Agents IA<span>vos prochains partenaires</span></h1>
+<p class="sub">Ce qu’on peut déjà leur confier aujourd’hui, comment les régler, et comment les garder sous contrôle.</p>
 </div>
-
-
+<div class="cover-meta">
+      Jérémy Corman<br/>EPHEC Formation continue · 17 décembre 2026
+      <div class="lockup"><img alt="EPHEC Formation continue" src="assets/img/7584fc511e35b394dc005d760a1a4721.png"/><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
 </div>
-
-<div id="progress"></div>
-<div id="counter">01 / 38</div>
-<div id="controls">
-  <button type="button" data-act="prev" aria-label="Previous slide">‹</button>
-  <button type="button" data-act="next" aria-label="Next slide">›</button>
-  <button type="button" data-act="fullscreen" aria-label="Full screen">⛶</button>
-  <button type="button" data-act="overview">Slides</button>
-  <button type="button" data-act="help" aria-label="Help">?</button>
+<aside>« Vos prochains partenaires » : pas des robots de science-fiction, des collaborateurs de proximité qui prennent en charge une tâche précise, dans vos outils.</aside></section>
+<section id="s04">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Qui vous parle</p>
+<h2 class="t">Jérémy Corman : <span class="em">j’apprends en faisant</span></h2>
 </div>
-
-<aside id="notes" hidden>
-  <h2 id="notes-title">Notes</h2>
-  <div id="notes-body"></div>
-</aside>
-
-<div id="overview" class="overlay" hidden>
-  <h2>Les Agents IA · EPHEC · 38 slides</h2>
-  <div id="ov-grid"></div>
+<div class="body" style="top:36%">
+<div class="who grid">
+<div class="card fragment" data-fragment-index="1"><div class="dash"></div><h3>Marketing Makers</h3><p>Formations et accompagnement IA pour les PME, les indépendants et les équipes.</p></div>
+<div class="card fragment" data-fragment-index="1"><div class="dash o"></div><h3>Airplan</h3><p>Un SaaS pour les architectes en Wallonie : plus de 10&nbsp;000 dossiers de permis traités.</p></div>
+<div class="card fragment" data-fragment-index="1"><div class="dash r"></div><h3>Café Numérique Liège</h3><p>Une communauté locale pour parler numérique, simplement.</p></div>
+<div class="card fragment" data-fragment-index="1"><div class="dash g"></div><h3>Ex-coach Google</h3><p>Atelier Digital de Google. Aujourd’hui, mes propres agents tournent chaque jour dans mes entreprises.</p></div>
 </div>
-
-<div id="help" class="overlay" hidden>
-  <div class="card">
-    <h2>Shortcuts</h2>
-    <dl>
-      <dt>→ · space</dt><dd>next step or slide</dd>
-      <dt>←</dt><dd>previous step or slide</dd>
-      <dt>click</dt><dd>right side of the screen: next, left side: previous</dd>
-      <dt>F</dt><dd>full screen</dd>
-      <dt>Esc</dt><dd>slide overview</dd>
-      <dt>Home · End</dt><dd>first · last slide</dd>
-      <dt>E</dt><dd>edit mode (click a text to change it)</dd>
-      <dt>N</dt><dd>speaker notes</dd>
-      <dt>P</dt><dd>presenter window</dd>
-      <dt>?</dt><dd>this help</dd>
-    </dl>
-    <p>Every slide has its own address: add #/7 to the URL to open slide 7.</p>
-  </div>
 </div>
-
-<div id="presenter" hidden>
-  <div class="p-top">
-    <span id="p-count">Slide 1 / 16</span>
-    <span id="p-timer" title="Click to reset">00:00</span>
-  </div>
-  <div class="p-main">
-    <div>
-      <div class="p-now">
-        <div class="lbl">Now</div>
-        <div class="big" id="p-title"></div>
-        <div class="step" id="p-step"></div>
-      </div>
-      <div class="p-next">
-        <div class="lbl">Next click</div>
-        <div class="nx" id="p-next"></div>
-      </div>
-    </div>
-    <div class="p-notes" id="p-notes"></div>
-  </div>
-  <div class="p-bottom">
-    <button type="button" class="pill" data-act="prev">‹ Previous</button>
-    <button type="button" class="pill" data-act="next">Next ›</button>
-    <button type="button" class="pill" data-act="timer">Timer: start / pause</button>
-  </div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Tout ce que je vais montrer tourne chez moi, pour de vrai. Je ne vends pas d’outil : je vous montre ce que j’utilise, ce qui marche et ce qui casse.</aside></section>
+<section id="s05">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">Au programme · démonstrations et paramètres</p>
+<h2 class="t">Agenda</h2>
 </div>
+<div class="body" style="top:34%">
+<div class="agenda">
+<div class="step"><h3>Comment ça marche</h3><p>Un agent, ce qu’il contient, et les principaux paramètres.</p></div>
+<div class="step"><h3>Quels processus déléguer rapidement ?</h3><p>La grille, puis les démos live.</p></div>
+<div class="step"><h3>Quels gains réellement possibles ?</h3><p>Aujourd’hui, pas dans cinq ans.</p></div>
+<div class="step"><h3>Quels pièges éviter ?</h3><p>Avant de déployer, et comment piloter.</p></div>
+<div class="step"><h3>Un vrai avantage concurrentiel ?</h3><p>Puis vos questions jusqu’à 13h.</p></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Ce sont les quatre questions annoncées par l’EPHEC. On y répond dans l’ordre, et on les coche à la fin.
+Je tiens le timing. Si on prend du retard, je raccourcis la démo 3, pas vos questions.</aside></section>
+<section id="s06">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="ask" style="width:1690px">
+<div class="dash r"></div>
+<h2 style="width:1450px">Quelle tâche répétitive vous coûte <span class="em">une heure par semaine</span> ?</h2>
+<p style="width:1300px">Écrivez-la en une ligne. On en choisira une pour construire un agent en direct, à la fin des démos.</p>
+<div class="chatbubble">💬 Dans le chat, maintenant</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Interaction : laisser 30 secondes. Lire 2 ou 3 réponses à voix haute. Noter la plus « agentisable » pour la démo 4.
+Exemples typiques : relancer les devis, trier les mails, préparer les réunions, compiler un reporting, répondre aux mêmes questions.</aside></section>
+<section class="chap" id="s07">
+<img alt="" class="tpl" src="assets/img/e850880e3c33a639bbd78e19cc7db466.jpg"/>
+<div class="num">01</div>
+<h2 class="ct">Comment fonctionne un agent IA</h2>
+<p class="cs">On ne le prend pas en main. On le recrute, on le forme, on l’évalue.</p>
+<div class="illu"><img alt="" src="assets/img/a49f720c076e9659269c1b3c161b4bdc.jpg" style="width:902px;height:713px;object-fit:cover"/></div>
+<aside>Premier chapitre : poser les mots, en 10 minutes maximum.</aside></section>
+<section id="s08">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">La différence</p>
+<h2 class="t">Le chat répond. <span class="em">L’agent agit.</span></h2>
+</div>
+<div class="body">
+<div class="vs">
+<div class="card fragment" data-fragment-index="1">
+<div class="dash k"></div>
+<h3>L’assistant (le chat)</h3>
+<p>Vous posez une question, il répond. Vous copiez, vous collez, vous envoyez. <b>C’est vous qui faites la boucle.</b></p>
+<div class="flowline"><span>Vous</span><span>→ question</span><span>→ réponse</span><span>→ vous refaites</span></div>
+</div>
+<div class="mid">vs</div>
+<div class="card dark fragment" data-fragment-index="2">
+<div class="dash g"></div>
+<h3>L’agent</h3>
+<p>Vous lui donnez une mission. Il enchaîne les étapes avec vos outils (mail, agenda, CRM, fichiers) et revient avec un résultat, ou une question. <b>C’est lui qui fait la boucle.</b></p>
+<div class="flowline"><span>Mission</span><span>→ outils</span><span>→ actions</span><span>→ contrôle</span><span>→ résultat</span></div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Le point clé : dans un chat, l’humain fait la boucle. Avec un agent, la boucle est déléguée, et l’humain contrôle.
+Image : passer de l’outil que j’ouvre au collègue qui travaille pendant que je fais autre chose.</aside></section>
+<section id="s09">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">L’anatomie</p>
+<h2 class="t">Quatre pièces <span class="em">font un agent</span></h2>
+</div>
+<div class="body">
+<div class="formula">
+<div class="card fragment" data-fragment-index="1"><div class="tag">Contexte</div><h3>Ce qu’il sait</h3><p>Votre entreprise, vos clients, votre ton, vos règles.</p></div>
+<div class="op">+</div>
+<div class="card fragment" data-fragment-index="2"><div class="tag">Procédures</div><h3>Comment on fait ici</h3><p>Les étapes écrites, comme une fiche pour un nouveau collègue.</p></div>
+<div class="op">+</div>
+<div class="card fragment" data-fragment-index="3"><div class="tag">Prises</div><h3>Ce qu’il peut toucher</h3><p>Les connecteurs : mail, agenda, CRM, drive, Slack…</p></div>
+<div class="op">+</div>
+<div class="card fragment" data-fragment-index="4"><div class="tag">Poste</div><h3>Où et quand il travaille</h3><p>L’outil qui l’héberge et le déclencheur : une heure, un évènement.</p></div>
+<div class="op">=</div>
+<div class="card dark fragment" data-fragment-index="5"><h3>Un agent</h3><p>Plusieurs agents qui se passent le travail : une boucle.</p></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Pas de jargon technique : contexte, procédures, prises, poste. Côté outils, ça s’appelle mémoire, skills, connecteurs MCP, tâches planifiées. Mais le principe est le même partout.</aside></section>
+<section id="s10">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<p class="statement">Si vous ne pouvez pas l’expliquer à <span class="em">un stagiaire brillant</span> en cinq minutes, un agent ne le fera pas mieux.</p>
+<p class="statement-sub">Un agent est un partenaire de travail : il a besoin d’un job clair, de règles et d’un retour sur son travail.</p>
+<div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img alt="" src="assets/img/8465cd77053cf782c15481c87b98f5be.jpg" style="width:461px;height:670px;object-fit:cover"/></div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>C’est le test que j’utilise avant chaque projet. Si la tâche est floue pour un humain, elle sera floue pour l’IA, et multipliée.</aside></section>
+<section id="s11">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash g"></div>
+<p class="kicker">La méthode · l’établi d’un agent</p>
+<h2 class="t">Six cases pour <span class="em">briefer un agent</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="etabli">
+<div class="card fragment" data-fragment-index="1"><span class="ix">1</span><div class="dash"></div><h3>Mission</h3><p>Le job, en une phrase.</p><div class="q">« Trier les mails entrants de la boîte commerciale. »</div></div>
+<div class="card fragment" data-fragment-index="1"><span class="ix">2</span><div class="dash o"></div><h3>Résultat</h3><p>À quoi ressemble « bien fait ».</p><div class="q">Chaque mail libellé, un brouillon pour ceux qui demandent une réponse.</div></div>
+<div class="card fragment" data-fragment-index="1"><span class="ix">3</span><div class="dash r"></div><h3>Déclencheur</h3><p>Quand il se met au travail.</p><div class="q">Trois fois par jour, en semaine.</div></div>
+<div class="card fragment" data-fragment-index="2"><span class="ix">4</span><div class="dash g"></div><h3>Établi</h3><p>Ses outils et ses accès.</p><div class="q">Gmail en lecture et brouillons, le CRM en lecture.</div></div>
+<div class="card fragment" data-fragment-index="2"><span class="ix">5</span><div class="dash k"></div><h3>Humain</h3><p>Où vous gardez la main.</p><div class="q">Rien ne part sans ma validation.</div></div>
+<div class="card fragment" data-fragment-index="2"><span class="ix">6</span><div class="dash"></div><h3>Boucle</h3><p>Ce qu’il apprend d’un passage à l’autre.</p><div class="q">Mes corrections deviennent des règles.</div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>C’est le canvas gratuit que je vous partage à la fin (QR code). Si vous savez remplir ces six cases, vous savez briefer un agent, ou briefer celui qui vous le construira.</aside></section>
+<section id="s12">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash r"></div>
+<p class="kicker">Les paramètres</p>
+<h2 class="t">Cinq réglages <span class="em">qui changent tout</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="settings">
+<div class="card fragment" data-fragment-index="1"><div class="dash"></div><h3>Le modèle</h3><p>Rapide pour trier, « qui réfléchit » pour analyser.</p><div class="scale"><span>Rapide</span><span class="on">Raisonnement</span></div></div>
+<div class="card fragment" data-fragment-index="2"><div class="dash o"></div><h3>Les accès</h3><p>Ce qu’il peut lire, et ce qu’il peut modifier.</p><div class="scale"><span class="on">Lecture</span><span>Brouillon</span><span>Écriture</span></div></div>
+<div class="card fragment" data-fragment-index="3"><div class="dash r"></div><h3>L’autonomie</h3><p>Jusqu’où il va sans vous demander.</p><div class="scale"><span>Suggère</span><span class="on">Prépare</span><span>Agit</span></div></div>
+<div class="card fragment" data-fragment-index="4"><div class="dash g"></div><h3>Le déclencheur</h3><p>Quand il se lance.</p><div class="scale"><span>À la demande</span><span class="on">Horaire</span><span>Évènement</span></div></div>
+<div class="card fragment" data-fragment-index="5"><div class="dash k"></div><h3>La mémoire</h3><p>Ce qu’il garde d’une fois à l’autre.</p><div class="scale"><span>Rien</span><span class="on">Règles et historique</span></div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>En bleu, mes réglages par défaut pour un premier agent : lecture seule ou brouillon, il prépare, il tourne à heure fixe, il garde mes corrections.
+Le modèle : la charade sur « rhinocéros » est un bon test maison pour sentir la différence entre petits et grands modèles.</aside></section>
+<section class="chap" id="s13">
+<img alt="" class="tpl" src="assets/img/e850880e3c33a639bbd78e19cc7db466.jpg"/>
+<div class="num">02</div>
+<h2 class="ct">Quels processus déléguer rapidement ?</h2>
+<p class="cs">Une grille de quatre questions, puis des agents qui tournent pour de vrai.</p>
+<div class="illu"><img alt="" src="assets/img/31e05723ada2b58d8e521b9db2938831.jpg" style="width:902px;height:713px;object-fit:cover"/></div>
+<aside>Check : partage d’écran prêt, onglets ouverts, notifications coupées.</aside></section>
+<section id="s14">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Q1 · la grille</p>
+<h2 class="t">Comment décider si je dois créer un agent ?</h2>
+</div>
+<div class="body" style="top:37%">
+<div class="checks">
+<div class="q fragment" data-fragment-index="1"><b>1</b><div><h3>Elle revient chaque semaine ?</h3><p>Fréquente et répétitive : le temps gagné se cumule.</p></div></div>
+<div class="q fragment" data-fragment-index="2"><b>2</b><div><h3>Ses règles sont claires/compréhensible</h3><p>Le test du stagiaire brillant.</p></div></div>
+<div class="q fragment" data-fragment-index="3"><b>3</b><div><h3>Les données sont accessibles</h3><p>Dans un mail, un agenda, un CRM, un dossier partagé.</p></div></div>
+<div class="q fragment" data-fragment-index="4"><b>4</b><div><h3>Une erreur se rattrape</h3><p>Un brouillon raté, ça se corrige. Un virement, non.</p></div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Passer la tâche proposée dans le chat dans la grille : a-t-elle ses quatre oui ? Si oui, c’est elle qu’on construit en démo 4.</aside></section>
+<section id="s15">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Démo 1</p>
+<h2 class="t">Le tri des e-mails, <span class="em">par boîte</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Mission</div><div>Libeller chaque e-mail et préparer un brouillon quand une réponse est nécessaire.</div>
+<div>Déclencheur</div><div>Trois fois par jour, en semaine.</div>
+<div>Prises</div><div>La boîte mail, un mini CRM construit à partir des 90 derniers jours.</div>
+<div>Humain</div><div>Brouillons uniquement. Rien ne part sans moi.</div>
+</div>
+<div class="live">
+<div class="lbl">En direct</div>
+<ol>
+<li>Les libellés posés ce matin</li>
+<li>Un brouillon prêt, avec le contexte du client</li>
+<li>Je corrige une phrase : elle devient une règle</li>
+</ol>
+<div class="out">Résultat : je ne trie plus, je relis.</div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Démo : montrer les libellés et un brouillon. Flouter ou choisir un mail non sensible.
+Un agent par entité, chacun avec son contexte : la boîte Airplan, la boîte Marketing Makers, la boîte Café Numérique.</aside></section>
+<section id="a15">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">À vous · après la démo 1</p>
+<h2 class="t">Triez votre boîte, <span class="em">sans rien envoyer</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Outil</div><div>Copilot dans Outlook, Gemini dans Gmail, ou ChatGPT et Claude avec 20 e-mails collés.</div><div>Mission</div><div>Classer et préparer les réponses.</div><div>Garde-fou</div><div>Des brouillons, rien ne part.</div><div>Quand</div><div>10 minutes, cette semaine.</div>
+</div>
+<div class="live">
+<div class="lbl">À copier</div>
+<p style="font-size:26px;line-height:1.45;color:rgba(255,255,255,.92);margin:0">« Voici mes 20 derniers e-mails. Classe chacun en : à répondre, à lire, à archiver. Pour ceux à répondre, écris un brouillon court dans mon ton. N’envoie rien. »</p>
+<div class="out">Gardez la meilleure règle : c’est la première ligne de votre établi.</div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Inviter à le faire cette semaine, pas pendant la session. Rappeler : ne pas coller de données sensibles dans un outil non validé par l’entreprise.</aside></section>
 
+<section id="s16">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">Démo 2</p>
+<h2 class="t">La fiche <span class="em">avant chaque rendez-vous</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Mission</div><div>Préparer une fiche d’une page sur la personne et l’entreprise que je vais rencontrer.</div>
+<div>Déclencheur</div><div>Un rendez-vous dans l’agenda, une heure avant.</div>
+<div>Prises</div><div>Agenda, historique des e-mails, CRM, site web de l’entreprise.</div>
+<div>Humain</div><div>Je lis, je pose les questions. L’agent ne contacte personne.</div>
+</div>
+<div class="live">
+<div class="lbl">En direct</div>
+<ol>
+<li>Qui est-ce, que fait l’entreprise</li>
+<li>Nos derniers échanges, en trois lignes</li>
+<li>Trois questions à poser pendant le rendez-vous</li>
+</ol>
+<div class="out">Résultat : 20 minutes de préparation, faites avant que j’y pense.</div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Démo : lancer la préparation sur un rendez-vous fictif ou public (une entreprise connue de la région).</aside></section>
+<section id="a16">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">À vous · après la démo 2</p>
+<h2 class="t">La fiche avant <span class="em">votre prochain rendez-vous</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Outil</div><div>ChatGPT, Claude, Copilot ou Gemini, avec la recherche web.</div><div>Mission</div><div>Une fiche d’une page sur la personne et l’entreprise.</div><div>Prises</div><div>Leur site, LinkedIn, vos derniers échanges collés.</div><div>Humain</div><div>Vous vérifiez chaque fait avant le rendez-vous.</div>
+</div>
+<div class="live">
+<div class="lbl">À copier</div>
+<p style="font-size:26px;line-height:1.45;color:rgba(255,255,255,.92);margin:0">« Je rencontre [nom], [fonction] chez [entreprise], demain. À partir de leur site et de nos échanges ci-dessous, fais une fiche d’une page : qui ils sont, nos échanges en trois lignes, trois questions à poser. Cite tes sources. »</p>
+<div class="out">Étape suivante : la programmer une heure avant chaque rendez-vous.</div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Choisir un vrai rendez-vous de la semaine prochaine. Insister sur la vérification des sources.</aside></section>
 
+<section id="s17">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash r"></div>
+<p class="kicker">Démo 3 · si on a le temps</p>
+<h2 class="t">La veille <span class="em">qui devient du contenu</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Mission</div><div>Lire mes sources, noter ce qui compte pour mes clients, proposer un angle d’article.</div>
+<div>Déclencheur</div><div>Chaque lundi à 7 heures.</div>
+<div>Prises</div><div>Sources web, mon ton, les articles déjà publiés. Chaque article est noté sur 5 et reçoit un angle.</div>
+<div>Humain</div><div>Je lis, j’écarte ou je crée une demande. Rien n’est publié sans moi.</div>
+</div>
+<div class="shot browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Veille marketing</span></div><img alt="Veille marketing : articles notés sur 5 avec un angle proposé" src="assets/img/aee6dcd5e5ecd356ebd454d89424fbf5.jpg" style="width:806px;height:461px;object-fit:cover;object-position:top"/></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Optionnelle : si on est en retard (après 12h30), sauter cette démo et passer directement à la démo 4. Le cas newsletter du chapitre Q2 couvre le même principe.</aside></section>
+<section id="a17">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash r"></div>
+<p class="kicker">À vous · après la démo 3</p>
+<h2 class="t">Votre veille, <span class="em">notée et transformée</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="demo">
+<div class="spec">
+<div>Outil</div><div>Une tâche planifiée : ChatGPT, Claude, Copilot ou Gemini.</div><div>Mission</div><div>Lire trois sources, noter, proposer un angle.</div><div>Déclencheur</div><div>Chaque lundi à 7 heures.</div><div>Humain</div><div>Vous choisissez l’angle. Rien n’est publié sans vous.</div>
+</div>
+<div class="live">
+<div class="lbl">À copier</div>
+<p style="font-size:26px;line-height:1.45;color:rgba(255,255,255,.92);margin:0">« Chaque lundi à 7 h, lis ces trois sources : [liens]. Garde les cinq articles les plus utiles pour [mon public]. Note-les sur 5 et propose pour chacun un angle de post en une phrase. »</p>
+<div class="out">Résultat : un quart d’heure de lecture au lieu d’une heure.</div>
+</div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Si la démo 3 a été sautée faute de temps, montrer quand même cette slide : c’est l’agent le plus facile à lancer seul.</aside></section>
+
+<section id="s18">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash k"></div>
+<p class="kicker">Démo 4 · avec vous</p>
+<h2 class="t">Votre tâche du chat, <span class="em">sur l’établi</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="etabli blank">
+<div class="card"><span class="ix">1</span><h3>Mission</h3><div class="fill"></div></div>
+<div class="card"><span class="ix">2</span><h3>Résultat</h3><div class="fill"></div></div>
+<div class="card"><span class="ix">3</span><h3>Déclencheur</h3><div class="fill"></div></div>
+<div class="card"><span class="ix">4</span><h3>Établi</h3><div class="fill"></div></div>
+<div class="card"><span class="ix">5</span><h3>Humain</h3><div class="fill"></div></div>
+<div class="card"><span class="ix">6</span><h3>Boucle</h3><div class="fill"></div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Live : reprendre la tâche notée au début. Remplir les six cases à voix haute avec la personne (via le chat), puis lancer l’agent dans l’outil et montrer le premier résultat.
+Si aucune tâche exploitable : « relancer les devis sans réponse depuis 10 jours ».</aside></section>
+<section class="chap" id="s19">
+<img alt="" class="tpl" src="assets/img/e850880e3c33a639bbd78e19cc7db466.jpg"/>
+<div class="num">03</div>
+<h2 class="ct">Quels gains réellement possibles aujourd’hui ?</h2>
+<p class="cs">Pas de promesse sur le futur du travail : ce qui fonctionne déjà.</p>
+<div class="illu"><img alt="" src="assets/img/447348824d00a05f0c06e4b5c56d6600.jpg" style="width:902px;height:713px;object-fit:cover"/></div>
+<aside>On redescend sur terre : où se trouve le gain, concrètement.</aside></section>
+<section id="s20">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash g"></div>
+<p class="kicker">Q2 · ce qui fonctionne vraiment aujourd’hui</p>
+<h2 class="t">Préparer, <span class="em">oui</span>. Décider seul, <span class="em">pas encore</span>.</h2>
+</div>
+<div class="body" style="top:32%">
+<div class="yn">
+<ul class="y fragment" data-fragment-index="1">
+<li><b>✓</b> Trier, classer, libeller</li>
+<li><b>✓</b> Résumer, comparer, extraire</li>
+<li><b>✓</b> Préparer une réunion, un dossier</li>
+<li><b>✓</b> Relancer, rappeler, suivre</li>
+<li><b>✓</b> Rédiger un premier jet</li>
+</ul>
+<ul class="n fragment" data-fragment-index="2">
+<li><b>✗</b> Décider à votre place</li>
+<li><b>✗</b> Négocier, gérer un conflit</li>
+<li><b>✗</b> Traiter l’exception qu’on n’a jamais écrite</li>
+<li><b>✗</b> Tout ce qui ne se rattrape pas</li>
+<li><b>✗</b> Remplacer la relation client</li>
+</ul>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>La colonne de gauche représente déjà plusieurs heures par semaine dans la plupart des PME.</aside></section>
+<section id="s21">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Q2 · où est le gain</p>
+<h2 class="t">Passer de <span class="em">faire</span> à <span class="em">valider</span></h2>
+</div>
+<div class="body states" style="top:31%">
+<div class="valid">
+<div class="vlist">
+<div class="card fragment" data-fragment-index="1"><h3><span class="ico" style="background:var(--e-green)">✓</span> Fait</h3><p>Je lis le résumé. Bon trois semaines de suite : un peu plus d’autonomie.</p></div>
+<div class="card fragment" data-fragment-index="2"><h3><span class="ico" style="background:var(--e-orange)">⏸</span> En attente</h3><p>Il a préparé, je valide : Ouvrir, Fait, Dans 3 jours, Abandonner.</p></div>
+<div class="card fragment" data-fragment-index="3"><h3><span class="ico" style="background:var(--e-red)">!</span> Bloqué</h3><p>Un connecteur décroché remonte en alerte, au lieu de manquer en silence.</p></div>
+</div>
+<div class="shot browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>Demandes à traiter</span></div><img alt="Demandes à traiter, préparées par les agents, avec les boutons Ouvrir, Fait, Dans 3 jours et Abandonner" src="assets/img/a92fee17642c974955e3422159c0694b.jpg" style="width:1074px;height:445px;object-fit:contain"/></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Capture réelle en mode démo. Chaque demande vient d’un agent : la newsletter à relire, un post LinkedIn à valider, un suivi client prêt dans Gmail. Le badge « Réversible » dit qu’une erreur se rattrape.
+Chaque correction que je fais devient une règle pour la fois suivante.</aside></section>
+<section id="s22">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash g"></div>
+<p class="kicker">Q2 · un cas réel · newsletter Airplan, août 2026</p>
+<h2 class="t">Cinq étapes, <span class="em">deux humains</span>, une mémoire</h2>
+</div>
+<div class="body" style="top:32%">
+<div class="nlflow">
+<div class="nlsteps">
+<div class="nls fragment" data-fragment-index="1"><b>1</b><div><h3>Curation</h3><p>Claude parcourt Slack, le changelog et LinkedIn.</p></div></div>
+<div class="nls fragment" data-fragment-index="2"><b>2</b><div><h3>Rédaction</h3><p>Claude écrit, en vérifiant qu’on n’a pas déjà traité ces sujets.</p></div></div>
+<div class="nls h fragment" data-fragment-index="3"><b>3</b><div><h3>Relecture</h3><p>Adeline et Fred relisent. Les humains sont dans la boucle.</p></div></div>
+<div class="nls fragment" data-fragment-index="4"><b>4</b><div><h3>Illustration</h3><p>ChatGPT fait l’image.</p></div></div>
+<div class="nls fragment" data-fragment-index="5"><b>5</b><div><h3>Montage dans Brevo</h3><p>Claude monte la campagne. J’appuie sur « envoyer ».</p></div></div>
+</div>
+<div class="shot"><img alt="Échange Slack : Top la NL, et les cinq étapes de la newsletter" src="assets/img/73afe3c74f56fa2d539b426d9bc56c4f.jpg" style="width:699px;height:525px;object-fit:contain"/></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>La première newsletter Airplan faite de A à Z par l’IA, en août 2026. Le message Slack est la vraie réaction d’Adeline, et ma réponse qui détaille la chaîne.
+Point clé : deux humains en relecture, et une mémoire des éditions passées pour ne pas se répéter.</aside></section>
+<section id="s23">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Q2 · les chiffres, une semaine après (Brevo)</p>
+<h2 class="t">L’édition IA <span class="em">face aux précédentes</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="nlstats">
+<div class="shot"><img alt="Statistiques Brevo des newsletters Airplan d'avril à août 2026" src="assets/img/fdd3a9b0745983a2e26213062b4dbae0.jpg" style="width:1002px;height:495px;object-fit:contain"/></div>
+<div class="nlkpi">
+<div class="fragment" data-fragment-index="1"><b>53,33 %</b><span>d’ouvertures<br/><span class="dot">avant : 48,77 à 51,33 %</span></span></div>
+<div class="fragment" data-fragment-index="2"><b>11,04 %</b><span>de clics<br/><span class="dot">avant : 2,22 à 3,66 %</span></span></div>
+<div class="fragment" data-fragment-index="3"><b>0</b><span>désinscrit<br/><span class="dot">avant : 1 à 6</span></span></div>
+</div>
+</div>
+</div>
+<p class="punch fragment" data-fragment-index="4" style="bottom:9.5%; left:19%; width:75%">Ce n’est pas magique : la mémoire et la relecture humaine sont dans la boucle. <b>C’est la boucle qui produit le chiffre.</b></p>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Capture Brevo réelle : août 2026 (édition IA) contre juin, mai et avril. Environ 1 350 destinataires à chaque fois.
+Les clics sont multipliés par trois. On n’automatise pas un coup de génie, on automatise une répétition.
+Objection fréquente : « j’aurais été plus vite seul ». Vrai la première fois. La boucle rend la deuxième plus rapide, et la dixième invisible.</aside></section>
+<section class="chap" id="s24">
+<img alt="" class="tpl" src="assets/img/e850880e3c33a639bbd78e19cc7db466.jpg"/>
+<div class="num">04</div>
+<h2 class="ct">Quels pièges éviter avant de déployer ?</h2>
+<p class="cs">Avant de vouloir automatiser toute son entreprise 😅</p>
+<div class="illu"><img alt="" src="assets/img/4bc42f4db36f9c1ce6e1d337b2498b6f.jpg" style="width:902px;height:713px;object-fit:cover"/></div>
+<aside>J’ai fait toutes ces erreurs. Vous n’êtes pas obligés.</aside></section>
+<section id="s25">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<p class="statement">Un agent qu’on ne voit pas travailler est un agent <span class="em">qu’on n’ose pas laisser travailler</span>.</p>
+<p class="statement-sub">D’où la tour de contrôle : un tableau de bord qui montre, chaque matin, ce que vos agents ont fait.</p>
+<div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img alt="" src="assets/img/e29b7028ae6dbf0c3bf7c54eb7a9d3d0.jpg" style="width:461px;height:670px;object-fit:cover"/></div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Premier piège, et le plus fréquent : lancer des agents sans rien pour les suivre. Je vous montre la trame de mon propre tableau de bord.</aside></section>
+<section id="s26">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head" style="top:5%">
+<p class="kicker">La trame de fond · agents.marketing-makers.com</p>
+<h2 class="t" style="font-size:3.2em">Chaque matin : qui a tourné, <span class="em">qui attend</span>, qui bloque ?</h2>
+</div>
+<div class="shot browser tdc" style="width:70%; top:21%; left:15%"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>agents.marketing-makers.com</span></div><img alt="Tour de contrôle : vue d'ensemble, objectifs et activités de la semaine" src="assets/img/e7e60e3d0dfc94bfcad300cab04ef631.jpg" style="width:1340px;height:533px;object-fit:contain"/></div>
+<p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Démo : basculer sur agents.marketing-makers.com, mode démo activé (menu du profil, en bas à gauche). Vérifier le badge « Mode démo » en haut avant de partager l’écran.
+Quatre compteurs : priorités en cours, agents actifs, demandes à traiter, alertes de connexion. Puis les objectifs et les activités de la semaine, mis à jour par un agent chaque lundi.
+Construit en no-code (Base44). Au début, un tableur partagé fait déjà le job.</aside></section>
+<section id="s27">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head" style="top:5%">
+<p class="kicker">Chaque agent a sa fiche</p>
+<h2 class="t" style="font-size:3.2em">19 agents : une mission, <span class="em">un rythme</span>, un statut</h2>
+</div>
+<div class="shot browser tdc" style="width:62%; top:20%; left:19%"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>agents.marketing-makers.com/#agents</span></div><img alt="Liste des agents IA avec entité, déclencheur, sortie et statut" src="assets/img/53632c267b1806a7de3ed0f8748911fc.jpg" style="width:1190px;height:526px;object-fit:contain"/></div>
+<p class="dash-note">Capture réelle en mode démo : noms et chiffres modifiés</p>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Pour chaque agent : l’entité (Airplan, Marketing Makers, Café Numérique), le déclencheur (« lundi 7h12 », « à la demande »), ce qu’il produit (brouillon Brevo, brouillons Gmail…) et son statut : manuel, en pause, actif, premier passage à venir.
+Certains ont besoin que mon Mac soit allumé : c’est indiqué. Le premier, les factures Stripe, est mon tout premier « agent ».</aside></section>
+<section id="s28">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash r"></div>
+<p class="kicker">Q3 · les pièges</p>
+<h2 class="t">Cinq façons de <span class="em">rater son premier agent</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="errors">
+<div class="card fragment" data-fragment-index="1"><div class="num">1</div><h3>Automatiser un processus flou</h3><p>Semez flou, vous récolterez du flou multiplié.</p><div class="fix">→ Écrivez d’abord la procédure.</div></div>
+<div class="card fragment" data-fragment-index="2"><div class="num">2</div><h3>Donner les clés trop tôt</h3><p>Envoi, suppression, paiement dès le premier jour.</p><div class="fix">→ Lecture et brouillons d’abord.</div></div>
+<div class="card fragment" data-fragment-index="3"><div class="num">3</div><h3>Travailler sans tableau de bord</h3><p>Un agent en panne qu’on découvre trois semaines plus tard.</p><div class="fix">→ Une tour de contrôle, même simple.</div></div>
+<div class="card fragment" data-fragment-index="4"><div class="num">4</div><h3>Brancher n’importe quelles données</h3><p>Données clients, RH, santé : RGPD et confidentialité.</p><div class="fix">→ Le minimum d’accès nécessaire.</div></div>
+<div class="card fragment" data-fragment-index="5"><div class="num">5</div><h3>Tout automatiser d’un coup 😅</h3><p>Dix agents lancés, zéro qui marche vraiment.</p><div class="fix">→ Une boucle à la fois.</div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>J’ai fait les cinq. La 5 surtout : c’est l’illustration du chapitre.</aside></section>
+<section id="s29">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">L’autonomie se mérite</p>
+<h2 class="t">Commencez <span class="em">au niveau 2</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="ladder">
+<div class="rung r1"><span class="lv">NIVEAU 1</span><h3>Il suggère</h3><p>Il vous dit quoi faire.</p></div>
+<div class="rung r2"><span class="badge">Point de départ</span><span class="lv">NIVEAU 2</span><h3>Il prépare</h3><p>Brouillons, fiches, propositions. Vous validez.</p></div>
+<div class="rung r3"><span class="lv">NIVEAU 3</span><h3>Il agit après validation</h3><p>Un clic de votre part, et il exécute.</p></div>
+<div class="rung r4"><span class="lv">NIVEAU 4</span><h3>Il agit et rend compte</h3><p>Réservé aux tâches sûres, après des semaines sans faute.</p></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>On monte d’un niveau quand l’agent a fait ses preuves, pas parce que l’outil le permet.</aside></section>
+<section class="chap" id="s30">
+<img alt="" class="tpl" src="assets/img/e850880e3c33a639bbd78e19cc7db466.jpg"/>
+<div class="num">05</div>
+<h2 class="ct">Faire de l’IA un avantage concurrentiel</h2>
+<p class="cs">Si tout le monde a le même outil, où se fait la différence ?</p>
+<div class="illu"><img alt="" src="assets/img/7132c4b80433a0b3d140dd7fd61a81d2.jpg" style="width:902px;height:713px;object-fit:cover"/></div>
+<aside>Dernière question, 5 minutes, puis vos questions.</aside></section>
+<section id="s31">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash g"></div>
+<p class="kicker">L’avantage concurrentiel</p>
+<h2 class="t">Tout le monde a le même outil. <span class="em">Pas le même établi.</span></h2>
+</div>
+<div class="body">
+<div class="formula">
+<div class="card fragment" data-fragment-index="1"><div class="tag">Votre contexte</div><h3>Ce que vous seul savez</h3><p>Vos clients, votre historique, votre ton, vos règles maison.</p></div>
+<div class="op">+</div>
+<div class="card fragment" data-fragment-index="2"><div class="tag">Vos procédures</div><h3>Votre façon de faire</h3><p>Écrite une fois, appliquée à chaque passage, par chaque agent.</p></div>
+<div class="op">+</div>
+<div class="card fragment" data-fragment-index="3"><div class="tag">Votre boucle</div><h3>Ce que vous corrigez</h3><p>Chaque correction devient une règle. L’agent s’améliore chez vous, pas chez le voisin.</p></div>
+<div class="op">=</div>
+<div class="card dark fragment" data-fragment-index="4"><h3>Un actif</h3><p>Ce qu’un concurrent ne peut pas copier en ouvrant le même outil.</p></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Le modèle d’IA est une commodité : votre concurrent a le même. Ce qui fait la différence, c’est ce que vous mettez sur l’établi, et la boucle qui l’enrichit semaine après semaine.</aside></section>
+<section id="s32">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash r"></div>
+<p class="kicker">Q4 · un exemple réel · Café Numérique Liège</p>
+<h2 class="t">Mon établi, <span class="em">version communauté</span></h2>
+</div>
+<div class="body" style="top:31%">
+<div class="nlflow cn">
+<div class="nlsteps">
+<div class="nls fragment" data-fragment-index="1"><b>1</b><div><h3>Programmation participative</h3><p>La communauté propose et soutient les thèmes.</p></div></div>
+<div class="nls fragment" data-fragment-index="2"><b>2</b><div><h3>Speakers et newsletter</h3><p>Les agents cherchent des speakers et préparent la newsletter.</p></div></div>
+<div class="nls fragment" data-fragment-index="3"><b>3</b><div><h3>Check-in et statistiques</h3><p>L’accueil sur smartphone, les chiffres LinkedIn au même endroit.</p></div></div>
+<div class="nls h fragment" data-fragment-index="4"><b>4</b><div><h3>Un actif qui reste</h3><p>Construit sans développeur. Un bénévole de moins à chaque étape.</p></div></div>
+</div>
+<div class="shot"><img alt="Administration du Café Numérique : statistiques LinkedIn" src="assets/img/8a006b6762d183043ab3ebfb486e7f21.jpg" style="width:904px;height:389px;object-fit:contain"/></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Démo (2 min max) : cafenumerique.org/AdminEvents. Montrer seulement Événements, Thématiques et Analytics. Ne pas ouvrir Inscriptions, Dons ni Check-in : noms et e-mails à l’écran.
+Le message : l’outil d’IA est le même pour tous, mais cet établi-là, avec son historique et ses procédures, n’existe que chez nous.
+Ne pas entrer dans le « comment on le construit » : c’est le sujet de la session du 21 janvier sur le low code (Xavier Gérard). Faire le lien : « si vous voulez construire le vôtre, rendez-vous le 21 janvier ».</aside></section>
+<section id="s33">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<p class="statement" style="right:30%">Dans 90 jours, qu’est-ce que votre entreprise possédera qu’un concurrent <span class="em">ne peut pas obtenir en ouvrant ChatGPT</span> ?</p>
+<p class="statement-sub">Chaque agent doit laisser un actif : une procédure écrite, une base de contexte, des règles apprises.</p>
+<div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img alt="" src="assets/img/dbd2df5b0eda0b9442c639a01af5f377.jpg" style="width:461px;height:670px;object-fit:cover"/></div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Laisser la question en suspens 5 secondes. C’est la question à rapporter au bureau.</aside></section>
+<section id="s34">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">Dès demain</p>
+<h2 class="t">Un agent, <span class="em">pas dix</span></h2>
+</div>
+<div class="body" style="top:33%">
+<div class="plan">
+<div class="card fragment" data-fragment-index="1"><div class="num">1</div><h3>tâche</h3><p>Celle du chat, passée dans la grille des quatre oui.</p></div>
+<div class="card fragment" data-fragment-index="2"><div class="num">1</div><h3>établi rempli</h3><p>Les six cases, avant d’ouvrir un outil.</p></div>
+<div class="card fragment" data-fragment-index="3"><div class="num">2</div><h3>semaines en brouillon</h3><p>Niveau 2 : il prépare, vous corrigez, il apprend.</p></div>
+<div class="card fragment" data-fragment-index="4"><div class="num">1</div><h3>revue</h3><p>On garde, on ajuste, ou on arrête.</p></div>
+</div>
+<p class="tools fragment" data-fragment-index="5">Dans l’outil que vous avez déjà : <span style="color:#141414"><b>ChatGPT</b></span>, <span style="color:#141414"><b>Claude,</b></span> <span style="color:#141414"><b>Gemini, Grok,...</b></span> savent tous, aujourd’hui, se brancher à vos outils et travailler à heure fixe.</p>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Le message final : commencer petit, mais commencer. Le premier agent sert surtout à apprendre à briefer.</aside></section>
+<section id="s35">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash"></div>
+<p class="kicker">La promesse tenue</p>
+<h2 class="t">Quatre questions, <span class="em">quatre réponses</span></h2>
+</div>
+<div class="body" style="top:33%">
+<div class="checks">
+<div class="q fragment" data-fragment-index="1"><b>✓</b><div><h3>Quels processus déléguer rapidement ?</h3><p>Ceux qui ont leurs quatre oui : fréquents, explicables, accessibles, rattrapables.</p></div></div>
+<div class="q fragment" data-fragment-index="2"><b>✓</b><div><h3>Quels gains réellement possibles ?</h3><p>Le temps de préparation : trier, résumer, préparer, relancer. Vous passez de faire à valider.</p></div></div>
+<div class="q fragment" data-fragment-index="3"><b>✓</b><div><h3>Quels pièges éviter ?</h3><p>Processus flou, clés données trop tôt, pas de tableau de bord, tout d’un coup.</p></div></div>
+<div class="q fragment" data-fragment-index="4"><b>✓</b><div><h3>Un vrai avantage concurrentiel ?</h3><p>Oui, si chaque agent laisse un actif que l’outil seul ne donne pas.</p></div></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Reprendre les quatre questions annoncées par l’EPHEC, une phrase chacune.</aside></section>
+<section id="s36">
+<img alt="" class="tpl" src="assets/img/cf9fe2a2daadd1d37d1d578abc38fd3d.jpg"/>
+<div class="head">
+<div class="dash o"></div>
+<p class="kicker">À emporter</p>
+<h2 class="t">L’établi d’un agent, <span class="em">en canvas gratuit</span></h2>
+</div>
+<div class="body" style="top:30%">
+<div class="res">
+<div>
+<ul>
+<li>Les six cases pour briefer un agent, en format A3</li>
+<li>Un exemple rempli : la newsletter Airplan</li>
+<li>À imprimer, à remplir en équipe</li>
+</ul>
+<div class="url">marketing-makers.com/fr/etabli-agent</div>
+</div>
+<div class="qr"><img alt="QR code vers marketing-makers.com/fr/etabli-agent" src="assets/img/908299dcbb74a08af02e9b2c8686b6af.png"/><p>Scannez avec votre téléphone</p></div>
+</div>
+</div>
+<span class="mm-mark">MARKETING MAKERS</span>
+<aside>Coller le lien dans le chat : https://marketing-makers.com/fr/etabli-agent/</aside></section>
+<section class="mm-slide" id="s37">
+<img alt="" class="bg" src="assets/img/0d73759a3004fc017705a2cdce861a77.jpg"/>
+<div class="shade"></div>
+<div class="cover-txt" style="top:20%">
+<p class="kicker">Vos questions</p>
+<h1>Merci !<span>À vous la parole.</span></h1>
+<p class="sub">jeremy@marketing-makers.com<br/>marketing-makers.com · LinkedIn : Jérémy Corman</p>
+</div>
+<div class="cover-meta">
+<div class="lockup"><img alt="EPHEC Formation continue" src="assets/img/7584fc511e35b394dc005d760a1a4721.png"/><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
+</div>
+<aside>Questions jusqu’à 12h58. Rappeler que les slides sont en ligne sur deck.marketing-makers.com.</aside></section>
+<section id="s38">
+<img alt="" class="tpl" src="assets/img/244eec3b00dedffb02083e3fdd0bfb84.jpg"/>
+<div class="ens-box">
+<h1>Merci !</h1>
+<p><b>EPHEC Formation continue</b> · Les Agents IA : vos prochains partenaires<br/>Slides : deck.marketing-makers.com/ephec-agents</p>
+</div>
+<aside>Fin. Remercier l’EPHEC et les participants.</aside></section>
+</div></div>
+<div id="notes"></div>
+<div id="ui"><button id="prev" aria-label="Slide précédente">‹</button><span id="count"></span><button id="next" aria-label="Slide suivante">›</button><button id="fs" aria-label="Plein écran">⛶</button><a class="pdf" href="ephec-agents-ia.pdf" download>Télécharger le PDF</a></div>
 <script>
-(function () {
-  'use strict';
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-  var n = slides.length;
-  var stage = document.getElementById('stage');
-  var progress = document.getElementById('progress');
-  var counter = document.getElementById('counter');
-  var notesEl = document.getElementById('notes');
-  var notesTitle = document.getElementById('notes-title');
-  var notesBody = document.getElementById('notes-body');
-  var overview = document.getElementById('overview');
-  var help = document.getElementById('help');
-  var presenterEl = document.getElementById('presenter');
-  var isPresenter = /[?&]presenter=1/.test(location.search);
-  var cur = 0, step = 0;
-
-  function maxStep(i) {
-    var m = 0;
-    slides[i].querySelectorAll('[data-step]').forEach(function (el) {
-      m = Math.max(m, parseInt(el.getAttribute('data-step'), 10) || 0);
-    });
-    return m;
-  }
-  function titleHtml(i) {
-    var t = slides[i].querySelector('.title');
-    return t ? t.innerHTML.replace(/<span class="(\w)">/g, function (m, c) { return c === 'c' ? '<span class="c">' : '<span>'; }).replace(/<\/span>/g, '</span> ') : slides[i].getAttribute('data-title');
-  }
-  function titleText(i) { return slides[i].getAttribute('data-title'); }
-  function notesHtml(i) { var nb = slides[i].querySelector('.notes'); return nb ? nb.innerHTML : ''; }
-
-  /* Channel between deck and presenter window */
-  var bc = null;
-  try { bc = new BroadcastChannel('mm-ephec-agents'); } catch (e) { bc = null; }
-  function send(msg) {
-    if (bc) { bc.postMessage(msg); return; }
-    try { localStorage.setItem('mm-deck-msg', JSON.stringify(Object.assign({ t: Date.now() }, msg))); } catch (e) {}
-  }
-  function listen(fn) {
-    if (bc) { bc.onmessage = function (e) { fn(e.data); }; return; }
-    window.addEventListener('storage', function (e) {
-      if (e.key === 'mm-deck-msg' && e.newValue) { try { fn(JSON.parse(e.newValue)); } catch (err) {} }
-    });
-  }
-
-  /* Layout: letterboxed 16:9 slide, 1em = 1% of slide width */
-  function layout() {
-    var W = stage.clientWidth, H = stage.clientHeight;
-    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
-    var left = (W - w) / 2, top = (H - h) / 2;
-    slides.forEach(function (s) {
-      s.style.width = w + 'px'; s.style.height = h + 'px';
-      s.style.left = left + 'px'; s.style.top = top + 'px';
-      s.style.fontSize = (w / 100) + 'px';
-    });
-    fitTitles(w / 100);
-  }
-  function fitTitles(unit) {
-    slides.forEach(function (s) {
-      var t = s.querySelector('.title');
-      if (!t) return;
-      var center = s.classList.contains('center'), photo = s.classList.contains('has-photo');
-      var size = center ? 26 : (photo ? 11 : 14), maxW = (center ? 88 : (photo ? 46 : 62)) * unit;
-      t.style.fontSize = (size * unit) + 'px';
-      var guard = 0;
-      while (t.scrollWidth > maxW && size > 5 && guard++ < 40) {
-        size -= 0.5;
-        t.style.fontSize = (size * unit) + 'px';
-      }
-    });
-  }
-
-  function applySteps(i) {
-    slides[i].querySelectorAll('[data-step]').forEach(function (el) {
-      var k = parseInt(el.getAttribute('data-step'), 10) || 0;
-      var out = parseInt(el.getAttribute('data-step-out'), 10) || 0;
-      el.classList.toggle('on', k <= step && !(out && step >= out));
-      el.classList.toggle('off', !!out && step >= out);
-    });
-  }
-  function pad(x) { return (x < 10 ? '0' : '') + x; }
-
-  function render() {
-    slides.forEach(function (s, k) {
-      var on = k === cur;
-      s.classList.toggle('active', on);
-      s.setAttribute('aria-hidden', on ? 'false' : 'true');
-    });
-    applySteps(cur);
-    progress.style.width = (n > 1 ? (cur / (n - 1)) * 100 : 100) + '%';
-    counter.textContent = pad(cur + 1) + ' / ' + pad(n);
-    notesTitle.textContent = 'Notes · ' + pad(cur + 1) + ' · ' + titleText(cur);
-    notesBody.innerHTML = notesHtml(cur);
-    var want = '#/' + (cur + 1);
-    if (location.hash !== want) { try { history.replaceState(null, '', want); } catch (e) { try { location.hash = want; } catch (e2) {} } }
-    var items = overview.querySelectorAll('.ov-item');
-    items.forEach(function (b, k) { b.classList.toggle('current', k === cur); });
-    if (isPresenter) renderPresenter();
-  }
-
-  function goTo(i, s, silent) {
-    cur = Math.max(0, Math.min(n - 1, i));
-    step = Math.max(0, Math.min(maxStep(cur), s || 0));
-    render();
-    if (!silent) send({ type: 'state', i: cur, s: step });
-  }
-  function next() {
-    if (step < maxStep(cur)) goTo(cur, step + 1);
-    else if (cur < n - 1) goTo(cur + 1, 0);
-  }
-  function prev() {
-    if (step > 0) goTo(cur, step - 1);
-    else if (cur > 0) goTo(cur - 1, maxStep(cur - 1));
-  }
-
-  function toggleFullscreen() {
-    var d = document;
-    if (!d.fullscreenElement) { (d.documentElement.requestFullscreen || function () {}).call(d.documentElement); }
-    else if (d.exitFullscreen) { d.exitFullscreen(); }
-  }
-  function toggle(el) { el.hidden = !el.hidden; }
-  function closeOverlays() { overview.hidden = true; help.hidden = true; }
-  function openPresenter() {
-    var url = location.pathname + '?presenter=1' + '#/' + (cur + 1);
-    var w = window.open(url, 'mm-presenter', 'width=1100,height=720');
-    if (!w) { help.hidden = false; }
-  }
-
-  /* Overview grid */
-  var grid = document.getElementById('ov-grid');
-  slides.forEach(function (s, k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'ov-item';
-    b.innerHTML = '<span class="n">' + pad(k + 1) + '</span><span>' + titleHtml(k) + '</span>';
-    var bg = s.querySelector('.bg');
-    if (bg) b.style.backgroundImage = 'linear-gradient(rgba(7,48,58,.35), rgba(7,48,58,.6)), url("' + bg.getAttribute('src') + '")';
-    b.addEventListener('click', function () { closeOverlays(); goTo(k, 0); });
-    grid.appendChild(b);
-  });
-
-  /* Presenter view */
-  var timerStart = null, timerElapsed = 0, timerTick = null;
-  function fmt(ms) { var s = Math.floor(ms / 1000); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
-  function timerToggle() {
-    if (timerStart) { timerElapsed += Date.now() - timerStart; timerStart = null; clearInterval(timerTick); timerTick = null; }
-    else { timerStart = Date.now(); timerTick = setInterval(drawTimer, 500); }
-    drawTimer();
-  }
-  function timerReset() { timerElapsed = 0; if (timerStart) timerStart = Date.now(); drawTimer(); }
-  function drawTimer() {
-    var t = timerElapsed + (timerStart ? Date.now() - timerStart : 0);
-    document.getElementById('p-timer').textContent = fmt(t);
-  }
-  function renderPresenter() {
-    document.getElementById('p-count').textContent = 'Slide ' + (cur + 1) + ' / ' + n;
-    document.getElementById('p-title').innerHTML = titleHtml(cur);
-    var ms = maxStep(cur);
-    document.getElementById('p-step').textContent = ms ? 'Step ' + step + ' / ' + ms + (step < ms ? ' · click to reveal more' : ' · everything shown') : 'No steps on this slide';
-    var nx = step < ms ? 'Reveal step ' + (step + 1) + ' / ' + ms : (cur < n - 1 ? 'Slide ' + (cur + 2) + ' · ' + titleText(cur + 1) : 'End of deck');
-    document.getElementById('p-next').textContent = nx;
-    document.getElementById('p-notes').innerHTML = notesHtml(cur);
-  }
-
-  /* Input */
-  document.addEventListener('keydown', function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target && e.target.isContentEditable) return;
-    var k = e.key;
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
-    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
-    else if (k === 'Home') { goTo(0, 0); }
-    else if (k === 'End') { goTo(n - 1, maxStep(n - 1)); }
-    else if (k === 'f' || k === 'F') { toggleFullscreen(); }
-    else if (k === 'Escape') { help.hidden = true; toggle(overview); }
-    else if (k === '?' || k === 'h' || k === 'H') { overview.hidden = true; toggle(help); }
-    else if (k === 't' || k === 'T') { if (isPresenter) timerToggle(); }
-    else if (k === 'n' || k === 'N') { notesEl.hidden = !notesEl.hidden; }
-    else if (k === 'p' || k === 'P') { if (!isPresenter) openPresenter(); }
-  });
-  stage.addEventListener('click', function (e) {
-    if (document.body.classList.contains('editing')) return;
-    if (e.target.closest('button')) return;
-    var x = e.clientX / window.innerWidth;
-    if (x < 0.25) prev(); else next();
-  });
-  var tx = null;
-  stage.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
-  stage.addEventListener('touchend', function (e) {
-    if (document.body.classList.contains('editing')) { tx = null; return; }
-    if (tx === null) return;
-    var dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
-  }, { passive: true });
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-act]');
-    if (!b) return;
-    var a = b.getAttribute('data-act');
-    if (a === 'prev') prev();
-    else if (a === 'next') next();
-    else if (a === 'fullscreen') toggleFullscreen();
-    else if (a === 'overview') { help.hidden = true; toggle(overview); }
-    else if (a === 'help') { overview.hidden = true; toggle(help); }
-    else if (a === 'timer') timerToggle();
-  });
-  document.getElementById('p-timer').addEventListener('click', timerReset);
-  var hideTimer = null;
-  document.addEventListener('mousemove', function () {
-    document.body.classList.add('show-controls');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () { document.body.classList.remove('show-controls'); }, 2500);
-  });
-  window.addEventListener('hashchange', function () {
-    var m = location.hash.match(/^#\/(\d+)/);
-    if (m) { var i = parseInt(m[1], 10) - 1; if (i !== cur) goTo(i, 0); }
-  });
-  window.addEventListener('resize', layout);
-
-  /* Sync */
-  listen(function (m) {
-    if (!m || !m.type) return;
-    if (isPresenter) { if (m.type === 'state') goTo(m.i, m.s, true); }
-    else {
-      if (m.type === 'goto') goTo(m.i, m.s, true);
-      if (m.type === 'hello') send({ type: 'state', i: cur, s: step });
-    }
-  });
-  if (isPresenter) {
-    document.body.classList.add('presenter');
-    presenterEl.hidden = false;
-    var _goTo = goTo;
-    goTo = function (i, s, silent) { _goTo(i, s, true); if (!silent) send({ type: 'goto', i: cur, s: step }); };
-    send({ type: 'hello' });
-    timerToggle();
-  }
-
-  /* Boot */
-  var m0 = location.hash.match(/^#\/(\d+)/);
-  layout();
-  goTo(m0 ? parseInt(m0[1], 10) - 1 : 0, 0, true);
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
-  window.addEventListener('load', layout);
-})();
+const S=[...document.querySelectorAll('#deck>section')],N=[];let i=0;
+const deck=document.getElementById('deck'),stage=document.getElementById('stage');
+function fit(){const r=stage.getBoundingClientRect();const k=Math.min(r.width/1920,r.height/1080)*0.98;deck.style.transform='scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.getElementById('count').textContent=(i+1)+' / '+S.length;if(location.hash!=='#/'+(i+1))history.replaceState(null,'','#/'+(i+1));const nt=document.getElementById('notes');if(nt)nt.textContent=N[i]||'';}
+function fromHash(){const m=location.hash.match(/#\/(\d+)/);go(m?parseInt(m[1])-1:0);}
+addEventListener('resize',fit);addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F')full();});
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+document.getElementById('fs').onclick=full;
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
+stage.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=stage.getBoundingClientRect();go(i+(e.clientX>r.left+r.width/3?1:-1))});
+fit();fromHash();
 </script>
-
-<script>
-/* Vidéos : un clic dessus ne change pas de slide ; elles se mettent en pause quand on quitte la slide. */
-(function () {
-  document.querySelectorAll('.slide .vid').forEach(function (v) {
-    ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function (ev) {
-      v.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
-    });
-    v.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (e.offsetY < v.clientHeight - 48) { e.preventDefault(); if (v.paused) v.play(); else v.pause(); }
-    });
-  });
-  document.querySelectorAll('.slide .lien').forEach(function (a) {
-    ['click', 'touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function (ev) {
-      a.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
-    });
-  });
-  new MutationObserver(function () {
-    document.querySelectorAll('.slide:not(.active) .vid').forEach(function (v) { if (!v.paused) v.pause(); });
-  }).observe(document.getElementById('stage'), { attributes: true, subtree: true, attributeFilter: ['class'] });
-})();
-</script>
-<style>
-  body.editing [data-step] { opacity: 1 !important; transform: none !important; }
-  body.editing [contenteditable="true"] { outline: 1px dashed rgba(2,132,168,.55); outline-offset: 2px; border-radius: 2px; cursor: text; }
-  body.editing [contenteditable="true"]:hover { outline-color: #0284a8; background: rgba(2,132,168,.06); }
-  body.editing [contenteditable="true"]:focus { outline: 2px solid #f5a100; background: rgba(245,161,0,.08); }
-  body.editing #stage { cursor: default; }
-  #editbar { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
-    background: #061c27; color: #fff; border-radius: 999px; padding: 8px 10px 8px 16px; font: 700 13px/1.2 "Lato", sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.35); max-width: calc(100vw - 24px); }
-  #editbar .msg { font-weight: 400; opacity: .8; max-width: 300px; }
-  #editbar button { white-space: nowrap; border: 0; border-radius: 999px; padding: 8px 13px; font: 700 13px/1 "Lato", sans-serif; cursor: pointer; background: rgba(255,255,255,.12); color: #fff; }
-  #editbar button:hover { background: rgba(255,255,255,.22); }
-  #editbar button.main { background: #f5a100; color: #111; }
-  #editbar .confirm { display: none; gap: 6px; align-items: center; }
-  #editbar.ask .confirm { display: inline-flex; }
-  #editbar.ask .normal { display: none; }
-  #editbar .normal { display: inline-flex; gap: 6px; align-items: center; }
-  body.editing #notes-body { outline: 1px dashed rgba(245,161,0,.6); outline-offset: 4px; min-height: 2em; }
-</style>
-<div id="editbar" hidden role="toolbar" aria-label="Mode édition">
-  <span class="normal">✏️ Mode édition <span class="msg" id="edit-msg">Clique sur un texte pour le modifier. Enregistré dans ce navigateur.</span>
-    <button type="button" id="edit-copy">Copier mes changements</button>
-    <button type="button" id="edit-reset">Tout annuler</button>
-    <button type="button" class="main" id="edit-done">Terminer (E)</button></span>
-  <span class="confirm">Revenir au texte d'origine sur toutes les slides ?
-    <button type="button" id="edit-reset-yes">Oui, tout annuler</button>
-    <button type="button" class="main" id="edit-reset-no">Non</button></span>
-</div>
-<script>
-{
-  const KEY = 'deck-edits:ephec-agents';
-  const SEL = 'h1,h2,h3,p,li,th,td,figcaption,.h,.tag,.num,.lbl,.kicker,.mm-mark,.spec > div,.flowline span,.chain span,.scale span,.kpi span,.kpi b,.nlkpi b,.nlkpi span,.nls h3,.nls p,.dash-ui .nv,.pill-s,.chatbubble,.url,.out,.ct,.cs,.statement,.statement-sub,.punch,.x,.mm';
-  const slides = [...document.querySelectorAll('.slide')];
-  const items = [];
-  slides.forEach((s, i) => {
-    let k = 0;
-    s.querySelectorAll(SEL).forEach((el) => {
-      if (el.closest('.notes')) return;
-      const parent = el.parentElement && el.parentElement.closest(SEL);
-      if (parent && s.contains(parent)) return;
-      if (!el.textContent.trim()) return;
-      el.dataset.edit = `s${i + 1}-${k++}`;
-      items.push(el);
-    });
-  });
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
-  const save = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
-  const original = {};
-  items.forEach((el) => { original[el.dataset.edit] = el.innerHTML; });
-  slides.forEach((s, i) => { const n = s.querySelector('.notes'); if (n) original[`n${i + 1}`] = n.innerHTML; });
-  let edits = load();
-  for (const [id, html] of Object.entries(edits)) {
-    if (id.startsWith('n')) { const n = slides[Number(id.slice(1)) - 1]?.querySelector('.notes'); if (n) n.innerHTML = html; }
-    else { const el = document.querySelector(`[data-edit="${id}"]`); if (el) el.innerHTML = html; }
-  }
-  const bar = document.getElementById('editbar');
-  const msg = document.getElementById('edit-msg');
-  const notesBody = document.getElementById('notes-body');
-  const notesEl = document.getElementById('notes');
-  let notesWasHidden = true;
-  const curIndex = () => { const m = location.hash.match(/^#\/(\d+)/); return m ? Number(m[1]) - 1 : 0; };
-  function record(id, html) {
-    if (html === original[id]) delete edits[id]; else edits[id] = html;
-    msg.textContent = save(edits) ? `${Object.keys(edits).length} modification(s) enregistrée(s) dans ce navigateur.` : 'Impossible d\'enregistrer dans ce navigateur : copie tes changements avant de quitter.';
-  }
-  document.addEventListener('input', (e) => {
-    const el = e.target.closest && e.target.closest('[data-edit]');
-    if (el) return record(el.dataset.edit, el.innerHTML);
-    if (e.target === notesBody) {
-      const i = curIndex(); const n = slides[i]?.querySelector('.notes');
-      if (n) { n.innerHTML = notesBody.innerHTML; record(`n${i + 1}`, notesBody.innerHTML); }
-    }
-  });
-  document.addEventListener('paste', (e) => {
-    if (!document.body.classList.contains('editing') || !e.target.isContentEditable) return;
-    e.preventDefault();
-    const t = (e.clipboardData || window.clipboardData).getData('text/plain');
-    document.execCommand('insertText', false, t);
-  });
-  function setEditing(on) {
-    document.body.classList.toggle('editing', on);
-    bar.hidden = !on; bar.classList.remove('ask');
-    items.forEach((el) => { if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable'); el.spellcheck = on; });
-    if (notesBody) { if (on) notesBody.setAttribute('contenteditable', 'true'); else notesBody.removeAttribute('contenteditable'); }
-    if (notesEl && document.querySelector('.slide .notes')) { if (on) { notesWasHidden = notesEl.hidden; notesEl.hidden = false; } else if (notesWasHidden) notesEl.hidden = true; }
-    if (!on && document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.target && (e.target.isContentEditable || /INPUT|TEXTAREA/.test(e.target.tagName))) {
-      if (e.key === 'Escape') e.target.blur();
-      return;
-    }
-    if (e.key === 'e' || e.key === 'E') { e.preventDefault(); setEditing(!document.body.classList.contains('editing')); }
-  }, true);
-  document.getElementById('edit-done').addEventListener('click', () => setEditing(false));
-  document.getElementById('edit-reset').addEventListener('click', () => bar.classList.add('ask'));
-  document.getElementById('edit-reset-no').addEventListener('click', () => bar.classList.remove('ask'));
-  document.getElementById('edit-reset-yes').addEventListener('click', () => {
-    for (const id of Object.keys(edits)) {
-      if (id.startsWith('n')) { const n = slides[Number(id.slice(1)) - 1]?.querySelector('.notes'); if (n) n.innerHTML = original[id]; }
-      else { const el = document.querySelector(`[data-edit="${id}"]`); if (el) el.innerHTML = original[id]; }
-    }
-    edits = {}; save(edits); bar.classList.remove('ask');
-    msg.textContent = 'Texte d\'origine rétabli.';
-    if (notesBody) { const n = slides[curIndex()]?.querySelector('.notes'); notesBody.innerHTML = n ? n.innerHTML : ''; }
-  });
-  document.getElementById('edit-copy').addEventListener('click', async () => {
-    const lignes = Object.entries(edits).map(([id, html]) => {
-      const tmp = document.createElement('div'); tmp.innerHTML = html;
-      const avant = document.createElement('div'); avant.innerHTML = original[id] ?? '';
-      const slide = id.startsWith('n') ? `slide ${id.slice(1)} (notes)` : `slide ${id.slice(1).split('-')[0]}`;
-      return `- ${slide} [${id}]\n  avant : ${avant.textContent.trim()}\n  après : ${tmp.textContent.trim()}\n  html : ${html}`;
-    });
-    const texte = lignes.length ? `Modifications du deck EPHEC (${lignes.length}) :\n${lignes.join('\n')}` : 'Aucune modification.';
-    try { await navigator.clipboard.writeText(texte); msg.textContent = 'Copié : colle-le dans la conversation pour que je mette à jour la version en ligne.'; }
-    catch (err) { msg.textContent = 'Copie refusée par le navigateur.'; }
-  });
-  const ctl = document.getElementById('controls');
-  if (ctl) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Éditer'; b.setAttribute('aria-label', 'Mode édition'); b.addEventListener('click', (e) => { e.stopPropagation(); setEditing(!document.body.classList.contains('editing')); }); ctl.appendChild(b); }
-}
-</script>
-
-</body>
-</html>
+</body></html>
