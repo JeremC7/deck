@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Agents IA : vos collaborateurs de proximité · EPHEC</title>
+<meta name="description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
+<meta name="claude:search" content="Diaporama de formation sur les agents IA en entreprise, co-brandé EPHEC Formation continue et Marketing Makers. On le parcourt au clavier, slide par slide, avec des illustrations caricaturales, un tableau de bord d’agents, des démos et une grille de méthode. Présentation, slides, webinaire.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Les Agents IA : vos collaborateurs de proximité · EPHEC">
+<meta property="og:description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
+<meta property="og:image" content="https://deck.marketing-makers.com/ephec-agents/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap">
+<style>
+  :root {
+    --ink: #141414;
+    --ink-2: #4a4a4a;
+    --grey: #d0d0d0;
+    --paper: #ffffff;
+    --e-blue: #0284a8;
+    --e-orange: #f5a100;
+    --e-red: #bd1e2e;
+    --e-green: #077764;
+    --mm-deep: #061c27;
+    --mm-teal: #0b3a48;
+    --mint: #3ee6b0;
+    --mint-soft: rgba(62, 230, 176, .16);
+    /* engine chrome */
+    --coral: #0284a8;
+    --cream: #f4f7f6;
+    --cream-60: rgba(244, 247, 246, .6);
+    --cream-15: rgba(244, 247, 246, .15);
+    --teal-deep: #061c27;
+    --teal: #0b3a48;
+    --teal-glow: #12505f;
+    --ink-92: rgba(6, 28, 39, .94);
+    --display: "Lato", "Segoe UI", Arial, sans-serif;
+    --body: "Lato", "Segoe UI", Arial, sans-serif;
+  }
+  html, body { height: 100%; }
+  body { margin: 0; background: #2b2b2b; color: var(--ink); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  button { font-family: var(--body); }
+  button:focus-visible, .ov-item:focus-visible { outline: 3px solid var(--e-orange); outline-offset: 2px; }
+
+  #stage { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); background: #2b2b2b; cursor: default; user-select: none; }
+  .slide { position: absolute; overflow: hidden; background: var(--paper); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s ease; }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide .notes { display: none; }
+  .slide > .tpl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  [data-step] { opacity: 0; transform: translateY(.6em); transition: opacity .35s ease, transform .35s ease; }
+  [data-step].on { opacity: 1; transform: none; }
+
+  /* Signature dash, as in the EPHEC grid */
+  .dash { display: inline-block; width: 6.4em; height: 1.1em; transform: skewX(-6deg); background: var(--e-blue); }
+  .dash.o { background: var(--e-orange); } .dash.r { background: var(--e-red); } .dash.g { background: var(--e-green); } .dash.k { background: var(--ink); }
+
+  /* Co-branding marks */
+  .mm-mark { position: absolute; right: 3.2%; bottom: 3.6%; font: 800 1.05em/1 var(--display); letter-spacing: .32em; color: var(--ink); }
+  .mm-mark.light { color: #fff; }
+  .lockup { display: flex; align-items: center; gap: 1.6em; }
+  .lockup img { height: 5.2em; width: auto; display: block; }
+  .lockup .x { font: 300 2em/1 var(--display); opacity: .7; }
+  .lockup .mm { font: 800 1.25em/1 var(--display); letter-spacing: .34em; }
+
+  /* Content layout (EPHEC "Contenu") */
+  .head { position: absolute; left: 6%; right: 6%; top: 6.5%; }
+  .head .dash { margin-bottom: 1.4em; }
+  .kicker { font: 900 1.15em/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--e-blue); margin: 0 0 .9em; }
+  .t { margin: 0; font: 900 4.1em/1.04 var(--display); letter-spacing: -.01em; color: var(--ink); }
+  .t em { font-style: normal; color: var(--e-blue); }
+  .lead { margin: .7em 0 0; font: 400 1.75em/1.35 var(--body); color: var(--ink-2); max-width: 62em; }
+  .body { position: absolute; left: 6%; right: 6%; top: 34%; bottom: 19%; }
+
+  .grid { display: grid; gap: 1.6em; }
+  .g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); } .g6 { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+  .card { background: #fff; border: .12em solid #e4e4e4; border-radius: .5em; padding: 1.5em 1.6em; box-shadow: 0 .5em 1.6em rgba(0,0,0,.06); position: relative; display: flex; flex-direction: column; }
+  .card .dash { width: 3.6em; height: .6em; margin-bottom: 1.1em; }
+  .card h3 { margin: 0 0 .45em; font: 900 1.85em/1.12 var(--display); }
+  .card p { margin: 0; font: 400 1.4em/1.4 var(--body); color: var(--ink-2); }
+  .card .num { font: 900 3.4em/1 var(--display); color: var(--e-blue); margin-bottom: .2em; }
+  .card.dark { background: var(--mm-deep); border-color: var(--mm-deep); color: #fff; box-shadow: 0 0 3em rgba(62,230,176,.18); }
+  .card.dark p { color: rgba(255,255,255,.78); }
+  .card.dark h3 { color: var(--mint); }
+
+  .punch { position: absolute; left: 6%; right: 6%; bottom: 7.5%; font: 900 1.9em/1.25 var(--display); color: var(--ink); }
+  .punch b { color: var(--e-red); }
+
+  /* Illustration panel (Marketing Makers style) */
+  .illu { position: absolute; border-radius: .8em; overflow: hidden; box-shadow: 0 1.2em 3em rgba(6,28,39,.35), 0 0 0 .25em #fff; background: var(--mm-deep); }
+  .illu img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; display: block; }
+
+  /* Chapter heads (EPHEC "Titre") */
+  .chap .num { position: absolute; left: 6%; top: 12%; font: 900 11em/1 var(--display); color: var(--e-blue); letter-spacing: -.03em; }
+  .chap .ct { position: absolute; left: 6%; top: 42%; width: 40%; margin: 0; font: 900 4.6em/1.05 var(--display); color: var(--ink); background: rgba(255,255,255,.88); padding: .15em .2em .2em 0; }
+  .chap .cs { position: absolute; left: 6%; top: 76%; width: 38%; margin: 0; font: 400 1.7em/1.35 var(--body); color: var(--ink-2); background: rgba(255,255,255,.88); }
+  .chap .illu { right: 4%; top: 15%; width: 47%; height: 66%; }
+
+  /* Full-bleed MM slides */
+  .mm-slide { background: var(--mm-deep); color: #fff; }
+  .mm-slide .bg { object-position: 70% 50%; }
+  .mm-slide .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,28,39,.95) 0%, rgba(6,28,39,.85) 34%, rgba(6,28,39,0) 52%); }
+  .cover-txt { position: absolute; left: 6%; top: 13%; width: 36%; }
+  .cover-txt .kicker { color: var(--mint); }
+  .cover-txt h1 { margin: 0; font: 900 4.5em/1.04 var(--display); color: #fff; letter-spacing: -.015em; }
+  .cover-txt h1 span { color: var(--mint); display: block; }
+  .cover-txt .sub { margin: .9em 0 0; font: 400 1.6em/1.4 var(--body); color: rgba(255,255,255,.85); }
+  .cover-meta { position: absolute; left: 6%; bottom: 8%; font: 400 1.45em/1.5 var(--body); color: rgba(255,255,255,.85); }
+  .cover-meta .lockup { margin-top: 1.6em; color: #fff; }
+
+  /* Sous-garde */
+  .sg-box { position: absolute; left: 5%; top: 46%; width: 56%; background: #fff; padding: 1.2em 1.4em 1.4em 0; }
+  .sg-box h1 { margin: 0; font: 900 4.8em/1.02 var(--display); letter-spacing: -.015em; }
+  .sg-box h1 span { display: block; color: var(--e-blue); }
+  .sg-box p { margin: .8em 0 0; font: 400 1.7em/1.4 var(--body); color: var(--ink-2); }
+
+  /* Agenda */
+  .agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2em; height: 100%; }
+  .agenda .step { border-top: .55em solid var(--e-blue); padding-top: 1em; }
+  .agenda .step:nth-child(2) { border-color: var(--e-orange); } .agenda .step:nth-child(3) { border-color: var(--e-red); } .agenda .step:nth-child(4) { border-color: var(--e-green); } .agenda .step:nth-child(5) { border-color: var(--ink); }
+  .agenda .h { font: 900 1.5em/1 var(--display); color: var(--ink-2); letter-spacing: .08em; }
+  .agenda h3 { margin: .45em 0 .4em; font: 900 2em/1.12 var(--display); }
+  .agenda p { margin: 0; font: 400 1.35em/1.4 var(--body); color: var(--ink-2); }
+
+  /* Compare */
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2em; align-items: stretch; }
+  .vs .mid { align-self: center; font: 900 2.4em/1 var(--display); color: var(--grey); }
+  .flowline { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1em; }
+  .flowline span { font: 700 1.2em/1 var(--body); padding: .55em .8em; border-radius: 99em; background: #f1f1f1; }
+  .card.dark .flowline span { background: var(--mint-soft); color: var(--mint); }
+
+  /* Formula */
+  .formula { display: flex; align-items: stretch; gap: 1em; }
+  .formula .card { flex: 1; }
+  .formula .op { align-self: center; font: 900 3.2em/1 var(--display); color: var(--grey); }
+  .formula .card .tag { font: 900 1.05em/1 var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--e-blue); margin-bottom: .8em; }
+
+  /* Big statement */
+  .statement { position: absolute; left: 6%; right: 32%; top: 30%; font: 900 4.6em/1.1 var(--display); margin: 0; }
+  .statement em { font-style: normal; color: var(--e-blue); }
+  .statement-sub { position: absolute; left: 6%; right: 34%; top: 70%; font: 400 1.8em/1.4 var(--body); color: var(--ink-2); margin: 0; }
+
+  /* Etabli grid */
+  .etabli { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 1.2em; height: 100%; }
+  .etabli .card { padding: 1.1em 1.4em; }
+  .etabli .card p { font-size: 1.3em; }
+  .etabli .card h3 { font-size: 1.7em; }
+  .etabli .card .q { font: 700 1.25em/1.35 var(--body); color: var(--ink); margin-top: auto; padding-top: .7em; }
+  .etabli .card .ix { position: absolute; right: 1em; top: .8em; font: 900 2.6em/1 var(--display); color: #ececec; }
+  .etabli.blank .card { border-style: dashed; }
+  .etabli.blank .fill { margin-top: auto; height: 2.2em; border-bottom: .12em dashed #c8c8c8; }
+
+  /* Settings list */
+  .settings { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1em; height: 100%; }
+  .settings .card { padding: 1.2em 1.3em; }
+  .settings .card h3 { font-size: 1.65em; }
+  .scale { display: flex; flex-direction: column; gap: .35em; margin-top: auto; padding-top: 1em; }
+  .scale span { font: 700 1.15em/1.2 var(--body); padding: .45em .6em; border-radius: .35em; background: #f3f3f3; color: var(--ink-2); }
+  .scale span.on { background: var(--e-blue); color: #fff; }
+
+  /* Dashboard mock (trame agents.marketing-makers.com) */
+  .dash-ui { position: absolute; left: 4%; right: 4%; top: 19%; bottom: 17.5%; background: var(--mm-deep); border-radius: .9em; color: #fff; display: grid; grid-template-columns: 15em 1fr; overflow: hidden; box-shadow: 0 1.2em 3em rgba(6,28,39,.35); font-family: var(--body); }
+  .dash-ui aside { background: #04151e; padding: 1.3em 1.2em; display: flex; flex-direction: column; gap: .5em; }
+  .dash-ui aside .brand { font: 900 1.35em/1.1 var(--display); color: var(--mint); margin-bottom: 1em; }
+  .dash-ui aside .brand small { display: block; font: 700 .62em/1.3 var(--body); letter-spacing: .16em; color: rgba(255,255,255,.5); text-transform: uppercase; margin-top: .4em; }
+  .dash-ui aside a { font: 700 1.15em/1 var(--body); color: rgba(255,255,255,.7); padding: .65em .8em; border-radius: .4em; text-decoration: none; display: flex; justify-content: space-between; }
+  .dash-ui aside a.cur { background: var(--mint-soft); color: var(--mint); }
+  .dash-ui aside a i { font-style: normal; opacity: .7; }
+  .dash-ui main { padding: 1.1em 1.5em; display: flex; flex-direction: column; gap: .8em; min-width: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; }
+  .kpi { background: rgba(255,255,255,.05); border: .1em solid rgba(255,255,255,.08); border-radius: .6em; padding: .6em 1em; }
+  .kpi b { display: block; font: 900 2.1em/1 var(--display); }
+  .kpi span { font: 700 1.02em/1.2 var(--body); color: rgba(255,255,255,.6); }
+  .kpi.ok b { color: var(--mint); } .kpi.wait b { color: var(--e-orange); } .kpi.ko b { color: #ff6b6b; }
+  .agents { width: 100%; border-collapse: collapse; font-size: 1.14em; }
+  .agents th { text-align: left; font: 900 .82em/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); padding: 0 .7em .7em; }
+  .agents td { padding: .62em .7em; border-top: .09em solid rgba(255,255,255,.08); color: rgba(255,255,255,.88); white-space: nowrap; }
+  .agents td.n { font-weight: 900; color: #fff; }
+  .agents td.m { white-space: normal; color: rgba(255,255,255,.66); }
+  .pill-s { display: inline-block; font: 900 .85em/1 var(--body); padding: .4em .7em; border-radius: 99em; }
+  .pill-s.ok { background: rgba(62,230,176,.16); color: var(--mint); }
+  .pill-s.wait { background: rgba(245,161,0,.18); color: var(--e-orange); }
+  .pill-s.ko { background: rgba(255,107,107,.18); color: #ff8a8a; }
+  .agents tr.hl td { background: rgba(255,255,255,.05); }
+  .dash-note { position: absolute; left: 19%; bottom: 3.6%; font: 400 1.1em/1.3 var(--body); color: var(--ink-2); }
+
+  /* States */
+  .states .card h3 { display: flex; align-items: center; gap: .5em; }
+  .states .ico { width: 1.6em; height: 1.6em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 900 .9em/1 var(--body); color: #fff; }
+
+  /* Demo cards */
+  .demo { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2em; height: 100%; }
+  .spec > div { padding: .55em 0 !important; }
+  .spec { display: grid; grid-template-columns: 9.5em 1fr; border-top: .12em solid #e4e4e4; }
+  .spec > div { padding: .7em 0; border-bottom: .12em solid #e4e4e4; font: 400 1.38em/1.35 var(--body); }
+  .spec > div:nth-child(odd) { font: 900 1.05em/1.9 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--e-blue); padding-top: .95em; }
+  .demo .live { background: var(--mm-deep); color: #fff; border-radius: .7em; padding: 1.6em 1.8em; display: flex; flex-direction: column; gap: .9em; box-shadow: 0 0 3em rgba(62,230,176,.14); }
+  .demo .live .lbl { font: 900 1em/1 var(--display); letter-spacing: .2em; color: var(--mint); text-transform: uppercase; display: flex; align-items: center; gap: .6em; }
+  .demo .live .lbl::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: #ff5a5a; box-shadow: 0 0 .8em #ff5a5a; }
+  .demo .live ol { margin: 0; padding-left: 1.3em; font: 400 1.38em/1.45 var(--body); color: rgba(255,255,255,.9); }
+  .demo .live ol li { margin-bottom: .35em; }
+  .demo .live .out { margin-top: auto; font: 700 1.25em/1.4 var(--body); color: var(--mint); border-top: .1em solid rgba(255,255,255,.12); padding-top: .9em; }
+
+  /* Proof */
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; }
+  .proof .card .num { font-size: 4.6em; }
+  .chain { display: flex; align-items: center; gap: .7em; flex-wrap: wrap; margin-bottom: 2em; }
+  .chain span { font: 700 1.35em/1 var(--body); padding: .7em 1em; border-radius: .4em; background: #f2f2f2; }
+  .chain span.h { background: var(--e-orange); color: #111; }
+  .chain i { font-style: normal; font: 900 1.4em/1 var(--display); color: var(--grey); }
+
+  /* Checklist */
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6em 2.4em; }
+  .checks .q { display: flex; gap: 1em; align-items: flex-start; }
+  .checks .q b { flex: none; width: 2.6em; height: 2.6em; border-radius: 50%; background: var(--e-blue); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 1.4em/1 var(--display); }
+  .checks .q div h3 { margin: .1em 0 .3em; font: 900 1.85em/1.15 var(--display); }
+  .checks .q div p { margin: 0; font: 400 1.35em/1.4 var(--body); color: var(--ink-2); }
+
+  /* Autonomy ladder */
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1em; align-items: end; height: 100%; }
+  .ladder .rung { border-radius: .5em .5em 0 0; padding: 1.3em 1.3em; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+  .ladder .rung .lv { font: 900 1em/1 var(--display); letter-spacing: .18em; opacity: .8; }
+  .ladder .rung h3 { margin: .35em 0 .3em; font: 900 2em/1.1 var(--display); }
+  .ladder .rung p { margin: 0; font: 400 1.3em/1.35 var(--body); opacity: .92; }
+  .ladder .r1 { height: 44%; background: #7aa9b6; } .ladder .r2 { height: 62%; background: var(--e-blue); outline: .3em solid var(--e-orange); outline-offset: .3em; } .ladder .r3 { height: 80%; background: var(--e-green); } .ladder .r4 { height: 100%; background: var(--ink); }
+  .ladder .badge { align-self: flex-start; font: 900 .95em/1 var(--body); background: var(--e-orange); color: #111; padding: .45em .7em; border-radius: 99em; margin-bottom: auto; }
+
+  /* Errors list */
+  .errors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1em; height: 100%; }
+  .errors .card { padding: 1.1em 1.2em; }
+  .errors .card .num { font-size: 2.6em; }
+  .errors .card .num { color: var(--e-red); }
+  .errors .card h3 { font-size: 1.6em; }
+  .errors .card p { font-size: 1.25em; }
+  .errors .card .fix { margin-top: auto; padding-top: .8em; font: 700 1.2em/1.35 var(--body); color: var(--e-green); }
+
+  /* Yes / not yet */
+  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; height: 100%; }
+  .yn ul { margin: 0; padding: 0; list-style: none; }
+  .yn li { font: 400 1.6em/1.35 var(--body); padding: .5em 0; border-bottom: .08em solid #ececec; display: flex; gap: .6em; }
+  .yn li b { flex: none; font-weight: 900; }
+  .yn .y li b { color: var(--e-green); } .yn .n li b { color: var(--e-red); }
+
+  /* Plan */
+  .plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; }
+  .plan .card .num { font-size: 4.2em; }
+  .tools { margin-top: 2em; font: 400 1.45em/1.45 var(--body); color: var(--ink-2); }
+  .tools b { color: var(--ink); }
+
+  /* Resource */
+  .res { display: grid; grid-template-columns: 1fr 22em; gap: 3em; align-items: center; height: 100%; }
+  .res .qr { background: #fff; border: .12em solid #e4e4e4; border-radius: .7em; padding: 1.4em; box-shadow: 0 .5em 1.6em rgba(0,0,0,.06); }
+  .res .qr img { width: 100%; display: block; }
+  .res .qr p { margin: .8em 0 0; text-align: center; font: 700 1.1em/1.3 var(--body); color: var(--ink-2); }
+  .res ul { margin: 1.2em 0 0; padding-left: 1.2em; font: 400 1.6em/1.5 var(--body); }
+  .res .url { font: 900 1.7em/1.2 var(--display); color: var(--e-blue); margin-top: 1em; }
+
+  /* Ask */
+  .ask { position: absolute; left: 6%; right: 6%; top: 30%; }
+  .ask h2 { margin: 0; font: 900 5em/1.06 var(--display); max-width: 15em; }
+  .ask h2 em { font-style: normal; color: var(--e-blue); }
+  .ask p { font: 400 1.9em/1.4 var(--body); color: var(--ink-2); margin: 1em 0 0; max-width: 40em; }
+  .chatbubble { display: inline-flex; align-items: center; gap: .6em; margin-top: 1.4em; background: var(--e-orange); color: #111; font: 900 1.6em/1 var(--display); padding: .7em 1.1em; border-radius: 1em 1em 1em .2em; }
+
+  /* Ensemble closing */
+  .ens-box { position: absolute; left: 5%; top: 50%; width: 46%; background: #fff; padding: 1em 1.4em 1.2em 0; }
+  .ens-box h1 { margin: 0; font: 900 5.6em/1 var(--display); }
+  .ens-box p { margin: .7em 0 0; font: 400 1.6em/1.5 var(--body); color: var(--ink-2); }
+  .ens-box p b { color: var(--ink); }
+
+  /* Who */
+  .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4em; }
+  .who .card h3 { font-size: 1.7em; }
+
+  #notes .cue, .p-notes .cue { color: var(--e-orange); font-weight: 900; }
+  .ov-item { background-size: cover !important; background-position: center !important; }
+
+  #progress {
+    position: fixed; left: 0;
+    bottom: env(safe-area-inset-bottom, 0px);
+    height: 3px; width: 0;
+    background: var(--coral);
+    transition: width .35s ease;
+    z-index: 5;
+  }
+  #counter {
+    position: fixed; right: 16px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    font: 700 13px/1 var(--body);
+    letter-spacing: .08em;
+    font-variant-numeric: tabular-nums;
+    color: var(--cream);
+    opacity: .55;
+    z-index: 5;
+  }
+  #controls {
+    position: fixed; left: 16px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex; gap: 6px;
+    opacity: 0;
+    transition: opacity .3s ease;
+    z-index: 6;
+  }
+  body.show-controls #controls, #controls:focus-within { opacity: 1; }
+  @media (hover: none) { #controls { opacity: .9; } }
+  #controls button, .pill {
+    background: rgba(7, 48, 58, .55);
+    color: var(--cream);
+    border: 1px solid var(--cream-15);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font: 700 13px/1 var(--body);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+  }
+  #controls button:hover { background: rgba(7, 48, 58, .85); }
+
+  /* Notes drawer */
+  #notes {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    max-height: 38vh;
+    overflow: auto;
+    background: var(--ink-92);
+    border-top: 3px solid var(--coral);
+    padding: 16px 24px calc(20px + env(safe-area-inset-bottom, 0px));
+    font: 500 17px/1.55 var(--body);
+    backdrop-filter: blur(10px);
+    z-index: 8;
+  }
+  #notes h2 { margin: 0 0 6px; font: 800 13px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--coral); }
+  #notes p { margin: 0 0 .7em; max-width: 68ch; }
+
+  /* Overlays */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(6, 38, 46, .96);
+    overflow: auto;
+    z-index: 9;
+    padding: 28px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+  }
+  .overlay h2 { margin: 0 0 16px; font: 800 14px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); }
+  #ov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .ov-item {
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: radial-gradient(ellipse 70% 90% at 45% 50%, var(--teal-glow) 0%, var(--teal) 45%, var(--teal-deep) 100%);
+    color: var(--cream);
+    text-align: left;
+    padding: 12px 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer;
+    font: 800 clamp(17px, 1.7vw, 24px)/1.05 var(--display);
+    letter-spacing: -.02em;
+  }
+  .ov-item .n { font: 700 11px/1 var(--body); letter-spacing: .1em; opacity: .6; }
+  .ov-item.current { box-shadow: 0 0 0 3px var(--coral); }
+  .ov-item .c { color: var(--coral); }
+  #help .card {
+    max-width: 520px; margin: 0 auto;
+    background: var(--ink-92);
+    border-radius: 12px;
+    padding: 22px 26px;
+  }
+  #help dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0; font: 500 15px/1.4 var(--body); }
+  #help dt { font-weight: 800; color: var(--coral); white-space: nowrap; }
+  #help dd { margin: 0; }
+  #help p { font: 500 14px/1.5 var(--body); opacity: .8; }
+
+  /* Presenter window */
+  body.presenter { overflow: auto; background: var(--ink); }
+  body.presenter #stage, body.presenter #progress, body.presenter #counter, body.presenter #controls { display: none; }
+  #presenter {
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 18px;
+    padding: 18px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+  }
+  .p-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font: 700 14px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  #p-timer { font-variant-numeric: tabular-nums; cursor: pointer; font-size: 22px; letter-spacing: .04em; text-transform: none; }
+  .p-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; min-height: 0; }
+  .p-now .lbl, .p-next .lbl { font: 800 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--coral); margin-bottom: 8px; }
+  .p-now .big { font: 800 clamp(34px, 6vw, 84px)/.95 var(--display); letter-spacing: -.03em; margin: 0 0 14px; }
+  .p-now .big .c { color: var(--coral); }
+  .p-now .step { font: 700 15px/1.4 var(--body); opacity: .85; }
+  .p-next { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--cream-15); }
+  .p-next .nx { font: 800 clamp(20px, 2.6vw, 34px)/1.1 var(--display); letter-spacing: -.02em; opacity: .75; }
+  .p-notes { overflow: auto; font: 500 clamp(17px, 1.55vw, 23px)/1.55 var(--body); padding-right: 6px; }
+  .p-notes p { margin: 0 0 .8em; }
+  .p-bottom { display: flex; gap: 10px; align-items: center; }
+  .p-bottom .pill { font-size: 15px; padding: 10px 18px; }
+  @media (max-width: 760px) {
+    .p-main { grid-template-columns: 1fr; }
+    #notes { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slide, [data-step], #progress, #controls { transition: none; }
+  }
+
+  /* 16 years, 3 lessons */
+  
+</style>
+</head>
+<body>
+<div id="stage" aria-live="polite">
+  <!-- 01 · Garde EPHEC -->
+  <section class="slide" data-title="EPHEC Formation continue">
+    <img class="tpl" src="images/tpl-garde.jpg" alt="EPHEC, École de formation continue">
+  </section>
+
+  <!-- 02 · Sous-garde EPHEC -->
+  <section class="slide" data-title="Les Agents IA : vos collaborateurs de proximité !">
+    <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
+    <div class="sg-box">
+      <h1>Les Agents IA :<span>vos collaborateurs de proximité !</span></h1>
+      <p>Jeudi 17 décembre 2026 · 12h00 à 13h00 · en ligne<br>Jérémy Corman · Marketing Makers</p>
+    </div>
+  </section>
+
+  <!-- 03 · Cover co-brandée -->
+  <section class="slide mm-slide" data-title="Cover · Vos collaborateurs de proximité">
+    <img class="bg" src="images/il-cover.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cover-txt">
+      <p class="kicker">Session pratique · 60 minutes</p>
+      <h1>Les Agents IA<span>vos collaborateurs de proximité</span></h1>
+      <p class="sub">Ce qu'on peut déjà leur confier aujourd'hui, comment les régler, et comment les garder sous contrôle.</p>
+    </div>
+    <div class="cover-meta">
+      Jérémy Corman<br>EPHEC Formation continue · 17 décembre 2026
+      <div class="lockup"><img src="images/ephec-logo-white.png" alt="EPHEC Formation continue"><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
+    </div>
+  </section>
+
+  <!-- 04 · Qui suis-je -->
+  <section class="slide" data-title="Qui vous parle">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">Qui vous parle</p>
+      <h2 class="t">Jérémy Corman : <em>j'apprends en faisant</em></h2>
+    </div>
+    <div class="body" style="top:36%">
+      <div class="who grid">
+        <div class="card" data-step="1"><span class="dash"></span><h3>Marketing Makers</h3><p>Formations et accompagnement IA pour les PME, les indépendants et les équipes.</p></div>
+        <div class="card" data-step="1"><span class="dash o"></span><h3>Airplan</h3><p>Un SaaS pour les architectes en Wallonie : plus de 8&nbsp;000 dossiers de permis traités.</p></div>
+        <div class="card" data-step="1"><span class="dash r"></span><h3>Café Numérique Liège</h3><p>Une communauté locale pour parler numérique, simplement.</p></div>
+        <div class="card" data-step="1"><span class="dash g"></span><h3>Ex-coach Google</h3><p>Atelier Digital de Google. Aujourd'hui, mes propres agents tournent chaque jour dans mes entreprises.</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 05 · Programme -->
+  <section class="slide" data-title="Le programme des 60 minutes">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash o"></span>
+      <p class="kicker">Notre promesse</p>
+      <h2 class="t">60 minutes, <em>structurées et pratiques</em></h2>
+    </div>
+    <div class="body" style="top:36%">
+      <div class="agenda">
+        <div class="step"><div class="h">12h00</div><h3>Un agent, concrètement</h3><p>La différence avec un chat, et ce qu'il y a dedans.</p></div>
+        <div class="step"><div class="h">12h10</div><h3>Les réglages</h3><p>Les paramètres qui changent tout.</p></div>
+        <div class="step"><div class="h">12h18</div><h3>La tour de contrôle</h3><p>Piloter ses agents depuis un tableau de bord.</p></div>
+        <div class="step"><div class="h">12h25</div><h3>Démos live</h3><p>Trois agents réels, et un construit avec vous.</p></div>
+        <div class="step"><div class="h">12h45</div><h3>Ce qui marche, les erreurs</h3><p>Puis vos questions.</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 06 · Question chat -->
+  <section class="slide" data-title="Question dans le chat">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="ask">
+      <span class="dash r"></span>
+      <h2>Quelle tâche répétitive vous coûte <em>une heure par semaine</em>&nbsp;?</h2>
+      <p>Écrivez-la en une ligne. On en choisira une pour construire un agent en direct, à la fin des démos.</p>
+      <div class="chatbubble">💬 Dans le chat, maintenant</div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 07 · Chapitre 1 -->
+  <section class="slide chap" data-title="01 · Un agent IA, concrètement">
+    <img class="tpl" src="images/tpl-titre.jpg" alt="">
+    <div class="num">01</div>
+    <h2 class="ct">Un agent IA, concrètement</h2>
+    <p class="cs">On ne le prend pas en main. On le recrute, on le forme, on l'évalue.</p>
+    <div class="illu"><img src="images/il-agent.jpg" alt=""></div>
+  </section>
+
+  <!-- 08 · Chat vs agent -->
+  <section class="slide" data-title="Assistant ou agent ?">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">La différence</p>
+      <h2 class="t">Le chat répond. <em>L'agent agit.</em></h2>
+    </div>
+    <div class="body">
+      <div class="vs">
+        <div class="card" data-step="1">
+          <span class="dash k"></span>
+          <h3>L'assistant (le chat)</h3>
+          <p>Vous posez une question, il répond. Vous copiez, vous collez, vous envoyez. <b>C'est vous qui faites la boucle.</b></p>
+          <div class="flowline"><span>Vous</span><span>→ question</span><span>→ réponse</span><span>→ vous refaites</span></div>
+        </div>
+        <div class="mid">vs</div>
+        <div class="card dark" data-step="2">
+          <span class="dash g"></span>
+          <h3>L'agent</h3>
+          <p>Vous lui donnez une mission. Il enchaîne les étapes avec vos outils (mail, agenda, CRM, fichiers) et revient avec un résultat, ou une question. <b>C'est lui qui fait la boucle.</b></p>
+          <div class="flowline"><span>Mission</span><span>→ outils</span><span>→ actions</span><span>→ contrôle</span><span>→ résultat</span></div>
+        </div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 09 · Anatomie -->
+  <section class="slide" data-title="Ce qu'il y a dans un agent">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash o"></span>
+      <p class="kicker">L'anatomie</p>
+      <h2 class="t">Quatre pièces <em>font un agent</em></h2>
+    </div>
+    <div class="body">
+      <div class="formula">
+        <div class="card" data-step="1"><div class="tag">Contexte</div><h3>Ce qu'il sait</h3><p>Votre entreprise, vos clients, votre ton, vos règles.</p></div>
+        <div class="op">+</div>
+        <div class="card" data-step="2"><div class="tag">Procédures</div><h3>Comment on fait ici</h3><p>Les étapes écrites, comme une fiche pour un nouveau collègue.</p></div>
+        <div class="op">+</div>
+        <div class="card" data-step="3"><div class="tag">Prises</div><h3>Ce qu'il peut toucher</h3><p>Les connecteurs : mail, agenda, CRM, drive, Slack…</p></div>
+        <div class="op">+</div>
+        <div class="card" data-step="4"><div class="tag">Poste</div><h3>Où et quand il travaille</h3><p>L'outil qui l'héberge et le déclencheur : une heure, un évènement.</p></div>
+        <div class="op">=</div>
+        <div class="card dark" data-step="5"><h3>Un agent</h3><p>Plusieurs agents qui se passent le travail : une boucle.</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 10 · Test du stagiaire -->
+  <section class="slide" data-title="Le test du stagiaire brillant">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <p class="statement">Si vous ne pouvez pas l'expliquer à <em>un stagiaire brillant</em> en cinq minutes, un agent ne le fera pas mieux.</p>
+    <p class="statement-sub">Un agent est un collaborateur de proximité : il a besoin d'un job clair, de règles et d'un retour sur son travail.</p>
+    <div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img src="images/il-agent.jpg" alt="" style="object-position:78% 50%"></div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 11 · L'établi -->
+  <section class="slide" data-title="L'établi d'un agent : 6 cases">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash g"></span>
+      <p class="kicker">La méthode · l'établi d'un agent</p>
+      <h2 class="t">Six cases pour <em>briefer un agent</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="etabli">
+        <div class="card" data-step="1"><span class="ix">1</span><span class="dash"></span><h3>Mission</h3><p>Le job, en une phrase.</p><div class="q">« Trier les mails entrants de la boîte commerciale. »</div></div>
+        <div class="card" data-step="1"><span class="ix">2</span><span class="dash o"></span><h3>Résultat</h3><p>À quoi ressemble « bien fait ».</p><div class="q">Chaque mail libellé, un brouillon pour ceux qui demandent une réponse.</div></div>
+        <div class="card" data-step="1"><span class="ix">3</span><span class="dash r"></span><h3>Déclencheur</h3><p>Quand il se met au travail.</p><div class="q">Trois fois par jour, en semaine.</div></div>
+        <div class="card" data-step="2"><span class="ix">4</span><span class="dash g"></span><h3>Établi</h3><p>Ses outils et ses accès.</p><div class="q">Gmail en lecture et brouillons, le CRM en lecture.</div></div>
+        <div class="card" data-step="2"><span class="ix">5</span><span class="dash k"></span><h3>Humain</h3><p>Où vous gardez la main.</p><div class="q">Rien ne part sans ma validation.</div></div>
+        <div class="card" data-step="2"><span class="ix">6</span><span class="dash"></span><h3>Boucle</h3><p>Ce qu'il apprend d'un passage à l'autre.</p><div class="q">Mes corrections deviennent des règles.</div></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 12 · Les réglages -->
+  <section class="slide" data-title="Les 5 réglages à comprendre">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash r"></span>
+      <p class="kicker">Les paramètres</p>
+      <h2 class="t">Cinq réglages <em>qui changent tout</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="settings">
+        <div class="card" data-step="1"><span class="dash"></span><h3>Le modèle</h3><p>Rapide pour trier, « qui réfléchit » pour analyser.</p><div class="scale"><span>Rapide</span><span class="on">Raisonnement</span></div></div>
+        <div class="card" data-step="2"><span class="dash o"></span><h3>Les accès</h3><p>Ce qu'il peut lire, et ce qu'il peut modifier.</p><div class="scale"><span class="on">Lecture</span><span>Brouillon</span><span>Écriture</span></div></div>
+        <div class="card" data-step="3"><span class="dash r"></span><h3>L'autonomie</h3><p>Jusqu'où il va sans vous demander.</p><div class="scale"><span>Suggère</span><span class="on">Prépare</span><span>Agit</span></div></div>
+        <div class="card" data-step="4"><span class="dash g"></span><h3>Le déclencheur</h3><p>Quand il se lance.</p><div class="scale"><span>À la demande</span><span class="on">Horaire</span><span>Évènement</span></div></div>
+        <div class="card" data-step="5"><span class="dash k"></span><h3>La mémoire</h3><p>Ce qu'il garde d'une fois à l'autre.</p><div class="scale"><span>Rien</span><span class="on">Règles et historique</span></div></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 13 · Chapitre 2 -->
+  <section class="slide chap" data-title="02 · Piloter ses agents : la tour de contrôle">
+    <img class="tpl" src="images/tpl-titre.jpg" alt="">
+    <div class="num">02</div>
+    <h2 class="ct">La tour de contrôle</h2>
+    <p class="cs">Un agent qu'on ne voit pas travailler est un agent qu'on n'ose pas laisser travailler.</p>
+    <div class="illu"><img src="images/il-tour.jpg" alt="" style="object-position:66% 50%"></div>
+  </section>
+
+  <!-- 14 · Dashboard -->
+  <section class="slide" data-title="Le tableau de bord des agents">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head" style="top:5%">
+      <p class="kicker">La trame de fond · un tableau de bord par entreprise</p>
+      <h2 class="t" style="font-size:3.2em">Chaque matin : qui a tourné, <em>qui attend</em>, qui bloque&nbsp;?</h2>
+    </div>
+    <div class="dash-ui">
+      <aside>
+        <div class="brand">Tour de contrôle<small>Agents · PME exemple</small></div>
+        <a class="cur" href="#/14">Vue d'ensemble <i>9</i></a>
+        <a href="#/14">Marketing <i>3</i></a>
+        <a href="#/14">Ventes <i>3</i></a>
+        <a href="#/14">Finances <i>2</i></a>
+        <a href="#/14">Opérations <i>1</i></a>
+        <a href="#/14">Calendrier</a>
+      </aside>
+      <main>
+        <div class="kpis">
+          <div class="kpi ok"><b>9</b><span>agents actifs</span></div>
+          <div class="kpi ok"><b>23</b><span>passages cette semaine</span></div>
+          <div class="kpi wait"><b>3</b><span>attendent ma validation</span></div>
+          <div class="kpi ko"><b>1</b><span>connecteur en panne</span></div>
+        </div>
+        <table class="agents">
+          <thead><tr><th>Agent</th><th>Mission</th><th>Déclencheur</th><th>Dernier passage</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td class="n">Tri des e-mails</td><td class="m">Libelle la boîte commerciale, prépare les réponses</td><td>3×/jour</td><td>09:00</td><td><span class="pill-s wait">6 brouillons à valider</span></td></tr>
+            <tr><td class="n">Préparation RDV</td><td class="m">Fiche client 1 h avant chaque rendez-vous</td><td>Agenda</td><td>10:30</td><td><span class="pill-s ok">Fait</span></td></tr>
+            <tr><td class="n">Relance devis</td><td class="m">Repère les devis sans réponse, rédige la relance</td><td>Jeudi 8h</td><td>Jeu. 08:00</td><td><span class="pill-s wait">4 relances à valider</span></td></tr>
+            <tr><td class="n">Veille secteur</td><td class="m">Résume l'actualité, propose 3 posts</td><td>Lundi 7h</td><td>Lun. 07:00</td><td><span class="pill-s ok">Fait</span></td></tr>
+            <tr><td class="n">Newsletter</td><td class="m">Premier jet à partir des nouvelles de l'équipe</td><td>Le 1er</td><td>01/12</td><td><span class="pill-s wait">En relecture</span></td></tr>
+            <tr class="hl"><td class="n">Factures → compta</td><td class="m">Classe les factures reçues pour le comptable</td><td>À chaque facture</td><td>Hier</td><td><span class="pill-s ko">Connecteur déconnecté</span></td></tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+    <p class="dash-note">Trame inspirée de mon tableau de bord réel (agents.marketing-makers.com) · données d'exemple</p>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 15 · Les 3 états -->
+  <section class="slide" data-title="Fait, en attente, bloqué">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">Le nouveau métier de l'humain</p>
+      <h2 class="t">Passer de <em>faire</em> à <em>valider</em></h2>
+    </div>
+    <div class="body states">
+      <div class="grid g3">
+        <div class="card" data-step="1"><h3><span class="ico" style="background:var(--e-green)">✓</span> Fait</h3><p>Je lis le résumé en 30 secondes. Si le résultat est bon trois semaines de suite, je lui donne un peu plus d'autonomie.</p></div>
+        <div class="card" data-step="2"><h3><span class="ico" style="background:var(--e-orange)">⏸</span> En attente</h3><p>Il a préparé, je valide en deux clics. Chaque correction que je fais devient une règle pour la fois suivante.</p></div>
+        <div class="card" data-step="3"><h3><span class="ico" style="background:var(--e-red)">!</span> Bloqué</h3><p>Un connecteur s'est déconnecté, un accès a expiré. Sans tableau de bord, on ne le voit qu'au moment où il manque quelque chose.</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 16 · Chapitre 3 -->
+  <section class="slide chap" data-title="03 · Démos live">
+    <img class="tpl" src="images/tpl-titre.jpg" alt="">
+    <div class="num">03</div>
+    <h2 class="ct">Démos live</h2>
+    <p class="cs">Trois agents qui tournent pour de vrai, puis un quatrième construit avec vous.</p>
+    <div class="illu"><img src="images/il-etabli.jpg" alt=""></div>
+  </section>
+
+  <!-- 17 · Démo 1 -->
+  <section class="slide" data-title="Démo 1 · Le tri des e-mails">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">Démo 1</p>
+      <h2 class="t">Le tri des e-mails, <em>par boîte</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="demo">
+        <div class="spec">
+          <div>Mission</div><div>Libeller chaque e-mail et préparer un brouillon quand une réponse est nécessaire.</div>
+          <div>Déclencheur</div><div>Trois fois par jour, en semaine.</div>
+          <div>Prises</div><div>La boîte mail, un mini CRM construit à partir des 90 derniers jours.</div>
+          <div>Humain</div><div>Brouillons uniquement. Rien ne part sans moi.</div>
+        </div>
+        <div class="live">
+          <div class="lbl">En direct</div>
+          <ol>
+            <li>Les libellés posés ce matin</li>
+            <li>Un brouillon prêt, avec le contexte du client</li>
+            <li>Je corrige une phrase : elle devient une règle</li>
+          </ol>
+          <div class="out">Résultat : je ne trie plus, je relis.</div>
+        </div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 18 · Démo 2 -->
+  <section class="slide" data-title="Démo 2 · La préparation de rendez-vous">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash o"></span>
+      <p class="kicker">Démo 2</p>
+      <h2 class="t">La fiche <em>avant chaque rendez-vous</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="demo">
+        <div class="spec">
+          <div>Mission</div><div>Préparer une fiche d'une page sur la personne et l'entreprise que je vais rencontrer.</div>
+          <div>Déclencheur</div><div>Un rendez-vous dans l'agenda, une heure avant.</div>
+          <div>Prises</div><div>Agenda, historique des e-mails, CRM, site web de l'entreprise.</div>
+          <div>Humain</div><div>Je lis, je pose les questions. L'agent ne contacte personne.</div>
+        </div>
+        <div class="live">
+          <div class="lbl">En direct</div>
+          <ol>
+            <li>Qui est-ce, que fait l'entreprise</li>
+            <li>Nos derniers échanges, en trois lignes</li>
+            <li>Trois questions à poser pendant le rendez-vous</li>
+          </ol>
+          <div class="out">Résultat : 20 minutes de préparation, faites avant que j'y pense.</div>
+        </div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 19 · Démo 3 -->
+  <section class="slide" data-title="Démo 3 · Veille et contenus">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash r"></span>
+      <p class="kicker">Démo 3</p>
+      <h2 class="t">La veille <em>qui devient du contenu</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="demo">
+        <div class="spec">
+          <div>Mission</div><div>Lire mes sources, résumer ce qui compte pour mes clients, proposer trois posts.</div>
+          <div>Déclencheur</div><div>Chaque lundi à 7 heures.</div>
+          <div>Prises</div><div>Sources web, mon ton (exemples de posts), l'outil de programmation des réseaux.</div>
+          <div>Humain</div><div>Les posts restent en brouillon. Je choisis, je réécris, je publie.</div>
+        </div>
+        <div class="live">
+          <div class="lbl">En direct</div>
+          <ol>
+            <li>La synthèse de la semaine</li>
+            <li>Trois idées de posts, dans mon ton</li>
+            <li>Déposées en brouillon, pas publiées</li>
+          </ol>
+          <div class="out">Résultat : une page blanche de moins chaque lundi.</div>
+        </div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 20 · Preuve newsletter -->
+  <section class="slide" data-title="Une boucle qui produit un chiffre">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash g"></span>
+      <p class="kicker">Ce que ça donne · newsletter Airplan</p>
+      <h2 class="t">Ce n'est pas magique : <em>c'est la boucle</em></h2>
+    </div>
+    <div class="body" style="top:33%">
+      <div class="chain">
+        <span>Nouvelles de l'équipe (Slack)</span><i>→</i><span>Agent : premier jet</span><i>→</i><span class="h">Relecture humaine</span><i>→</i><span>Envoi (Brevo)</span>
+      </div>
+      <div class="proof">
+        <div class="card" data-step="1"><div class="num">53,33 %</div><p>d'ouvertures (édition d'août)</p></div>
+        <div class="card" data-step="1"><div class="num">11,04 %</div><p>de clics</p></div>
+        <div class="card" data-step="1"><div class="num">0</div><p>désinscription</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 21 · Démo 4 avec le public -->
+  <section class="slide" data-title="Démo 4 · On construit le vôtre">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash k"></span>
+      <p class="kicker">Démo 4 · avec vous</p>
+      <h2 class="t">Votre tâche du chat, <em>sur l'établi</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="etabli blank">
+        <div class="card"><span class="ix">1</span><h3>Mission</h3><div class="fill"></div></div>
+        <div class="card"><span class="ix">2</span><h3>Résultat</h3><div class="fill"></div></div>
+        <div class="card"><span class="ix">3</span><h3>Déclencheur</h3><div class="fill"></div></div>
+        <div class="card"><span class="ix">4</span><h3>Établi</h3><div class="fill"></div></div>
+        <div class="card"><span class="ix">5</span><h3>Humain</h3><div class="fill"></div></div>
+        <div class="card"><span class="ix">6</span><h3>Boucle</h3><div class="fill"></div></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 22 · Chapitre 4 -->
+  <section class="slide chap" data-title="04 · Ce qui marche, et les erreurs à éviter">
+    <img class="tpl" src="images/tpl-titre.jpg" alt="">
+    <div class="num">04</div>
+    <h2 class="ct">Ce qui marche, et les erreurs 😅</h2>
+    <p class="cs">Avant de vouloir automatiser toute son entreprise.</p>
+    <div class="illu"><img src="images/il-oops.jpg" alt="" style="object-position:58% 50%"></div>
+  </section>
+
+  <!-- 23 · Grille -->
+  <section class="slide" data-title="Repérer une tâche à confier">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">La grille</p>
+      <h2 class="t">Quatre oui, <em>et c'est une candidate</em></h2>
+    </div>
+    <div class="body" style="top:37%">
+      <div class="checks">
+        <div class="q" data-step="1"><b>1</b><div><h3>Elle revient chaque semaine</h3><p>Fréquente et répétitive : le temps gagné se cumule.</p></div></div>
+        <div class="q" data-step="2"><b>2</b><div><h3>Ses règles s'expliquent en 5 minutes</h3><p>Le test du stagiaire brillant.</p></div></div>
+        <div class="q" data-step="3"><b>3</b><div><h3>Les données sont accessibles</h3><p>Dans un mail, un agenda, un CRM, un dossier partagé.</p></div></div>
+        <div class="q" data-step="4"><b>4</b><div><h3>Une erreur se rattrape</h3><p>Un brouillon raté, ça se corrige. Un virement, non.</p></div></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 24 · Échelle d'autonomie -->
+  <section class="slide" data-title="Les niveaux d'autonomie">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash o"></span>
+      <p class="kicker">L'autonomie se mérite</p>
+      <h2 class="t">Commencez <em>au niveau 2</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="ladder">
+        <div class="rung r1"><span class="lv">NIVEAU 1</span><h3>Il suggère</h3><p>Il vous dit quoi faire.</p></div>
+        <div class="rung r2"><span class="badge">Point de départ</span><span class="lv">NIVEAU 2</span><h3>Il prépare</h3><p>Brouillons, fiches, propositions. Vous validez.</p></div>
+        <div class="rung r3"><span class="lv">NIVEAU 3</span><h3>Il agit après validation</h3><p>Un clic de votre part, et il exécute.</p></div>
+        <div class="rung r4"><span class="lv">NIVEAU 4</span><h3>Il agit et rend compte</h3><p>Réservé aux tâches sûres, après des semaines sans faute.</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 25 · Erreurs -->
+  <section class="slide" data-title="Les 5 erreurs à éviter">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash r"></span>
+      <p class="kicker">Les erreurs à éviter</p>
+      <h2 class="t">Cinq façons de <em>rater son premier agent</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="errors">
+        <div class="card" data-step="1"><div class="num">1</div><h3>Automatiser un processus flou</h3><p>Semez flou, vous récolterez du flou multiplié.</p><div class="fix">→ Écrivez d'abord la procédure.</div></div>
+        <div class="card" data-step="2"><div class="num">2</div><h3>Donner les clés trop tôt</h3><p>Envoi, suppression, paiement dès le premier jour.</p><div class="fix">→ Lecture et brouillons d'abord.</div></div>
+        <div class="card" data-step="3"><div class="num">3</div><h3>Travailler sans tableau de bord</h3><p>Un agent en panne qu'on découvre trois semaines plus tard.</p><div class="fix">→ Une tour de contrôle, même simple.</div></div>
+        <div class="card" data-step="4"><div class="num">4</div><h3>Brancher n'importe quelles données</h3><p>Données clients, RH, santé : RGPD et confidentialité.</p><div class="fix">→ Le minimum d'accès nécessaire.</div></div>
+        <div class="card" data-step="5"><div class="num">5</div><h3>Tout automatiser d'un coup 😅</h3><p>Dix agents lancés, zéro qui marche vraiment.</p><div class="fix">→ Une boucle à la fois.</div></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 26 · Ce qui marche aujourd'hui -->
+  <section class="slide" data-title="Aujourd'hui, et pas encore">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash g"></span>
+      <p class="kicker">Ce qui fonctionne vraiment aujourd'hui</p>
+      <h2 class="t">Préparer, <em>oui</em>. Décider seul, <em>pas encore</em>.</h2>
+    </div>
+    <div class="body" style="top:32%">
+      <div class="yn">
+        <ul class="y" data-step="1">
+          <li><b>✓</b> Trier, classer, libeller</li>
+          <li><b>✓</b> Résumer, comparer, extraire</li>
+          <li><b>✓</b> Préparer une réunion, un dossier</li>
+          <li><b>✓</b> Relancer, rappeler, suivre</li>
+          <li><b>✓</b> Rédiger un premier jet</li>
+        </ul>
+        <ul class="n" data-step="2">
+          <li><b>✗</b> Décider à votre place</li>
+          <li><b>✗</b> Négocier, gérer un conflit</li>
+          <li><b>✗</b> Traiter l'exception qu'on n'a jamais écrite</li>
+          <li><b>✗</b> Tout ce qui ne se rattrape pas</li>
+          <li><b>✗</b> Remplacer la relation client</li>
+        </ul>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 27 · Plan pour demain -->
+  <section class="slide" data-title="Votre plan pour demain">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">Dès demain</p>
+      <h2 class="t">Un agent, <em>pas dix</em></h2>
+    </div>
+    <div class="body" style="top:33%">
+      <div class="plan">
+        <div class="card" data-step="1"><div class="num">1</div><h3>tâche</h3><p>Celle du chat, passée dans la grille des quatre oui.</p></div>
+        <div class="card" data-step="2"><div class="num">1</div><h3>établi rempli</h3><p>Les six cases, avant d'ouvrir un outil.</p></div>
+        <div class="card" data-step="3"><div class="num">2</div><h3>semaines en brouillon</h3><p>Niveau 2 : il prépare, vous corrigez, il apprend.</p></div>
+        <div class="card" data-step="4"><div class="num">1</div><h3>revue</h3><p>On garde, on ajuste, ou on arrête.</p></div>
+      </div>
+      <p class="tools" data-step="5">Dans l'outil que vous avez déjà : <b>Microsoft Copilot</b>, <b>ChatGPT</b>, <b>Claude</b> ou <b>Gemini</b> savent tous, aujourd'hui, se brancher à vos outils et travailler à heure fixe.</p>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 28 · Ressource -->
+  <section class="slide" data-title="L'établi d'un agent · canvas gratuit">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash o"></span>
+      <p class="kicker">À emporter</p>
+      <h2 class="t">L'établi d'un agent, <em>en canvas gratuit</em></h2>
+    </div>
+    <div class="body" style="top:30%">
+      <div class="res">
+        <div>
+          <ul>
+            <li>Les six cases pour briefer un agent, en format A3</li>
+            <li>Un exemple rempli : la newsletter Airplan</li>
+            <li>À imprimer, à remplir en équipe</li>
+          </ul>
+          <div class="url">marketing-makers.com/fr/etabli-agent</div>
+        </div>
+        <div class="qr"><img src="images/qr-etabli.svg" alt="QR code vers marketing-makers.com/fr/etabli-agent"><p>Scannez avec votre téléphone</p></div>
+      </div>
+    </div>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 29 · Merci MM -->
+  <section class="slide mm-slide" data-title="Merci · vos questions">
+    <img class="bg" src="images/il-merci.jpg" alt="">
+    <div class="shade"></div>
+    <div class="cover-txt" style="top:20%">
+      <p class="kicker">Vos questions</p>
+      <h1>Merci&nbsp;!<span>À vous la parole.</span></h1>
+      <p class="sub">jeremy@marketing-makers.com<br>marketing-makers.com · LinkedIn : Jérémy Corman</p>
+    </div>
+    <div class="cover-meta">
+      <div class="lockup"><img src="images/ephec-logo-white.png" alt="EPHEC Formation continue"><span class="x">×</span><span class="mm">MARKETING MAKERS</span></div>
+    </div>
+  </section>
+
+  <!-- 30 · Clôture EPHEC -->
+  <section class="slide" data-title="EPHEC · ensemble, se réaliser">
+    <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
+    <div class="ens-box">
+      <h1>Merci&nbsp;!</h1>
+      <p><b>EPHEC Formation continue</b> · Les Agents IA : vos collaborateurs de proximité<br>Slides : deck.marketing-makers.com/ephec-agents</p>
+    </div>
+  </section>
+
+</div>
+
+
+</div>
+
+<div id="progress"></div>
+<div id="counter">01 / 30</div>
+<div id="controls">
+  <button type="button" data-act="prev" aria-label="Previous slide">‹</button>
+  <button type="button" data-act="next" aria-label="Next slide">›</button>
+  <button type="button" data-act="fullscreen" aria-label="Full screen">⛶</button>
+  <button type="button" data-act="overview">Slides</button>
+  <button type="button" data-act="help" aria-label="Help">?</button>
+</div>
+
+<aside id="notes" hidden>
+  <h2 id="notes-title">Notes</h2>
+  <div id="notes-body"></div>
+</aside>
+
+<div id="overview" class="overlay" hidden>
+  <h2>Les Agents IA · EPHEC · 30 slides</h2>
+  <div id="ov-grid"></div>
+</div>
+
+<div id="help" class="overlay" hidden>
+  <div class="card">
+    <h2>Shortcuts</h2>
+    <dl>
+      <dt>→ · space</dt><dd>next step or slide</dd>
+      <dt>←</dt><dd>previous step or slide</dd>
+      <dt>click</dt><dd>right side of the screen: next, left side: previous</dd>
+      <dt>F</dt><dd>full screen</dd>
+      <dt>Esc</dt><dd>slide overview</dd>
+      <dt>Home · End</dt><dd>first · last slide</dd>
+      <dt>N</dt><dd>speaker notes</dd>
+      <dt>P</dt><dd>presenter window</dd>
+      <dt>?</dt><dd>this help</dd>
+    </dl>
+    <p>Every slide has its own address: add #/7 to the URL to open slide 7.</p>
+  </div>
+</div>
+
+<div id="presenter" hidden>
+  <div class="p-top">
+    <span id="p-count">Slide 1 / 16</span>
+    <span id="p-timer" title="Click to reset">00:00</span>
+  </div>
+  <div class="p-main">
+    <div>
+      <div class="p-now">
+        <div class="lbl">Now</div>
+        <div class="big" id="p-title"></div>
+        <div class="step" id="p-step"></div>
+      </div>
+      <div class="p-next">
+        <div class="lbl">Next click</div>
+        <div class="nx" id="p-next"></div>
+      </div>
+    </div>
+    <div class="p-notes" id="p-notes"></div>
+  </div>
+  <div class="p-bottom">
+    <button type="button" class="pill" data-act="prev">‹ Previous</button>
+    <button type="button" class="pill" data-act="next">Next ›</button>
+    <button type="button" class="pill" data-act="timer">Timer: start / pause</button>
+  </div>
+</div>
+
+
+<script>
+(function () {
+  'use strict';
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var n = slides.length;
+  var stage = document.getElementById('stage');
+  var progress = document.getElementById('progress');
+  var counter = document.getElementById('counter');
+  var notesEl = document.getElementById('notes');
+  var notesTitle = document.getElementById('notes-title');
+  var notesBody = document.getElementById('notes-body');
+  var overview = document.getElementById('overview');
+  var help = document.getElementById('help');
+  var presenterEl = document.getElementById('presenter');
+  var isPresenter = /[?&]presenter=1/.test(location.search);
+  var cur = 0, step = 0;
+
+  function maxStep(i) {
+    var m = 0;
+    slides[i].querySelectorAll('[data-step]').forEach(function (el) {
+      m = Math.max(m, parseInt(el.getAttribute('data-step'), 10) || 0);
+    });
+    return m;
+  }
+  function titleHtml(i) {
+    var t = slides[i].querySelector('.title');
+    return t ? t.innerHTML.replace(/<span class="(\w)">/g, function (m, c) { return c === 'c' ? '<span class="c">' : '<span>'; }).replace(/<\/span>/g, '</span> ') : slides[i].getAttribute('data-title');
+  }
+  function titleText(i) { return slides[i].getAttribute('data-title'); }
+  function notesHtml(i) { var nb = slides[i].querySelector('.notes'); return nb ? nb.innerHTML : ''; }
+
+  /* Channel between deck and presenter window */
+  var bc = null;
+  try { bc = new BroadcastChannel('mm-ephec-agents'); } catch (e) { bc = null; }
+  function send(msg) {
+    if (bc) { bc.postMessage(msg); return; }
+    try { localStorage.setItem('mm-deck-msg', JSON.stringify(Object.assign({ t: Date.now() }, msg))); } catch (e) {}
+  }
+  function listen(fn) {
+    if (bc) { bc.onmessage = function (e) { fn(e.data); }; return; }
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'mm-deck-msg' && e.newValue) { try { fn(JSON.parse(e.newValue)); } catch (err) {} }
+    });
+  }
+
+  /* Layout: letterboxed 16:9 slide, 1em = 1% of slide width */
+  function layout() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+    var left = (W - w) / 2, top = (H - h) / 2;
+    slides.forEach(function (s) {
+      s.style.width = w + 'px'; s.style.height = h + 'px';
+      s.style.left = left + 'px'; s.style.top = top + 'px';
+      s.style.fontSize = (w / 100) + 'px';
+    });
+    fitTitles(w / 100);
+  }
+  function fitTitles(unit) {
+    slides.forEach(function (s) {
+      var t = s.querySelector('.title');
+      if (!t) return;
+      var center = s.classList.contains('center'), photo = s.classList.contains('has-photo');
+      var size = center ? 26 : (photo ? 11 : 14), maxW = (center ? 88 : (photo ? 46 : 62)) * unit;
+      t.style.fontSize = (size * unit) + 'px';
+      var guard = 0;
+      while (t.scrollWidth > maxW && size > 5 && guard++ < 40) {
+        size -= 0.5;
+        t.style.fontSize = (size * unit) + 'px';
+      }
+    });
+  }
+
+  function applySteps(i) {
+    slides[i].querySelectorAll('[data-step]').forEach(function (el) {
+      var k = parseInt(el.getAttribute('data-step'), 10) || 0;
+      var out = parseInt(el.getAttribute('data-step-out'), 10) || 0;
+      el.classList.toggle('on', k <= step && !(out && step >= out));
+      el.classList.toggle('off', !!out && step >= out);
+    });
+  }
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+
+  function render() {
+    slides.forEach(function (s, k) {
+      var on = k === cur;
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    applySteps(cur);
+    progress.style.width = (n > 1 ? (cur / (n - 1)) * 100 : 100) + '%';
+    counter.textContent = pad(cur + 1) + ' / ' + pad(n);
+    notesTitle.textContent = 'Notes · ' + pad(cur + 1) + ' · ' + titleText(cur);
+    notesBody.innerHTML = notesHtml(cur);
+    var want = '#/' + (cur + 1);
+    if (location.hash !== want) { try { history.replaceState(null, '', want); } catch (e) { try { location.hash = want; } catch (e2) {} } }
+    var items = overview.querySelectorAll('.ov-item');
+    items.forEach(function (b, k) { b.classList.toggle('current', k === cur); });
+    if (isPresenter) renderPresenter();
+  }
+
+  function goTo(i, s, silent) {
+    cur = Math.max(0, Math.min(n - 1, i));
+    step = Math.max(0, Math.min(maxStep(cur), s || 0));
+    render();
+    if (!silent) send({ type: 'state', i: cur, s: step });
+  }
+  function next() {
+    if (step < maxStep(cur)) goTo(cur, step + 1);
+    else if (cur < n - 1) goTo(cur + 1, 0);
+  }
+  function prev() {
+    if (step > 0) goTo(cur, step - 1);
+    else if (cur > 0) goTo(cur - 1, maxStep(cur - 1));
+  }
+
+  function toggleFullscreen() {
+    var d = document;
+    if (!d.fullscreenElement) { (d.documentElement.requestFullscreen || function () {}).call(d.documentElement); }
+    else if (d.exitFullscreen) { d.exitFullscreen(); }
+  }
+  function toggle(el) { el.hidden = !el.hidden; }
+  function closeOverlays() { overview.hidden = true; help.hidden = true; }
+  function openPresenter() {
+    var url = location.pathname + '?presenter=1' + '#/' + (cur + 1);
+    var w = window.open(url, 'mm-presenter', 'width=1100,height=720');
+    if (!w) { help.hidden = false; }
+  }
+
+  /* Overview grid */
+  var grid = document.getElementById('ov-grid');
+  slides.forEach(function (s, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'ov-item';
+    b.innerHTML = '<span class="n">' + pad(k + 1) + '</span><span>' + titleHtml(k) + '</span>';
+    var bg = s.querySelector('.bg');
+    if (bg) b.style.backgroundImage = 'linear-gradient(rgba(7,48,58,.35), rgba(7,48,58,.6)), url("' + bg.getAttribute('src') + '")';
+    b.addEventListener('click', function () { closeOverlays(); goTo(k, 0); });
+    grid.appendChild(b);
+  });
+
+  /* Presenter view */
+  var timerStart = null, timerElapsed = 0, timerTick = null;
+  function fmt(ms) { var s = Math.floor(ms / 1000); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+  function timerToggle() {
+    if (timerStart) { timerElapsed += Date.now() - timerStart; timerStart = null; clearInterval(timerTick); timerTick = null; }
+    else { timerStart = Date.now(); timerTick = setInterval(drawTimer, 500); }
+    drawTimer();
+  }
+  function timerReset() { timerElapsed = 0; if (timerStart) timerStart = Date.now(); drawTimer(); }
+  function drawTimer() {
+    var t = timerElapsed + (timerStart ? Date.now() - timerStart : 0);
+    document.getElementById('p-timer').textContent = fmt(t);
+  }
+  function renderPresenter() {
+    document.getElementById('p-count').textContent = 'Slide ' + (cur + 1) + ' / ' + n;
+    document.getElementById('p-title').innerHTML = titleHtml(cur);
+    var ms = maxStep(cur);
+    document.getElementById('p-step').textContent = ms ? 'Step ' + step + ' / ' + ms + (step < ms ? ' · click to reveal more' : ' · everything shown') : 'No steps on this slide';
+    var nx = step < ms ? 'Reveal step ' + (step + 1) + ' / ' + ms : (cur < n - 1 ? 'Slide ' + (cur + 2) + ' · ' + titleText(cur + 1) : 'End of deck');
+    document.getElementById('p-next').textContent = nx;
+    document.getElementById('p-notes').innerHTML = notesHtml(cur);
+  }
+
+  /* Input */
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { goTo(0, 0); }
+    else if (k === 'End') { goTo(n - 1, maxStep(n - 1)); }
+    else if (k === 'f' || k === 'F') { toggleFullscreen(); }
+    else if (k === 'Escape') { help.hidden = true; toggle(overview); }
+    else if (k === '?' || k === 'h' || k === 'H') { overview.hidden = true; toggle(help); }
+    else if (k === 't' || k === 'T') { if (isPresenter) timerToggle(); }
+    else if (k === 'n' || k === 'N') { notesEl.hidden = !notesEl.hidden; }
+    else if (k === 'p' || k === 'P') { if (!isPresenter) openPresenter(); }
+  });
+  stage.addEventListener('click', function (e) {
+    if (e.target.closest('button')) return;
+    var x = e.clientX / window.innerWidth;
+    if (x < 0.25) prev(); else next();
+  });
+  var tx = null;
+  stage.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) { if (dx < 0) next(); else prev(); }
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var a = b.getAttribute('data-act');
+    if (a === 'prev') prev();
+    else if (a === 'next') next();
+    else if (a === 'fullscreen') toggleFullscreen();
+    else if (a === 'overview') { help.hidden = true; toggle(overview); }
+    else if (a === 'help') { overview.hidden = true; toggle(help); }
+    else if (a === 'timer') timerToggle();
+  });
+  document.getElementById('p-timer').addEventListener('click', timerReset);
+  var hideTimer = null;
+  document.addEventListener('mousemove', function () {
+    document.body.classList.add('show-controls');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { document.body.classList.remove('show-controls'); }, 2500);
+  });
+  window.addEventListener('hashchange', function () {
+    var m = location.hash.match(/^#\/(\d+)/);
+    if (m) { var i = parseInt(m[1], 10) - 1; if (i !== cur) goTo(i, 0); }
+  });
+  window.addEventListener('resize', layout);
+
+  /* Sync */
+  listen(function (m) {
+    if (!m || !m.type) return;
+    if (isPresenter) { if (m.type === 'state') goTo(m.i, m.s, true); }
+    else {
+      if (m.type === 'goto') goTo(m.i, m.s, true);
+      if (m.type === 'hello') send({ type: 'state', i: cur, s: step });
+    }
+  });
+  if (isPresenter) {
+    document.body.classList.add('presenter');
+    presenterEl.hidden = false;
+    var _goTo = goTo;
+    goTo = function (i, s, silent) { _goTo(i, s, true); if (!silent) send({ type: 'goto', i: cur, s: step }); };
+    send({ type: 'hello' });
+    timerToggle();
+  }
+
+  /* Boot */
+  var m0 = location.hash.match(/^#\/(\d+)/);
+  layout();
+  goTo(m0 ? parseInt(m0[1], 10) - 1 : 0, 0, true);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(layout); }
+  window.addEventListener('load', layout);
+})();
+</script>
+
+<script>
+/* Vidéos : un clic dessus ne change pas de slide ; elles se mettent en pause quand on quitte la slide. */
+(function () {
+  document.querySelectorAll('.slide .vid').forEach(function (v) {
+    ['touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function (ev) {
+      v.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    v.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.offsetY < v.clientHeight - 48) { e.preventDefault(); if (v.paused) v.play(); else v.pause(); }
+    });
+  });
+  document.querySelectorAll('.slide .lien').forEach(function (a) {
+    ['click', 'touchstart', 'touchend', 'mousedown', 'pointerdown'].forEach(function (ev) {
+      a.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+  });
+  new MutationObserver(function () {
+    document.querySelectorAll('.slide:not(.active) .vid').forEach(function (v) { if (!v.paused) v.pause(); });
+  }).observe(document.getElementById('stage'), { attributes: true, subtree: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
