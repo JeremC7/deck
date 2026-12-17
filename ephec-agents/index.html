@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Les Agents IA : vos collaborateurs de proximité · EPHEC</title>
+<title>Les Agents IA : vos prochains partenaires · EPHEC</title>
 <meta name="description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
 <meta name="claude:search" content="Diaporama de formation sur les agents IA en entreprise, co-brandé EPHEC Formation continue et Marketing Makers. On le parcourt au clavier, slide par slide, avec des illustrations caricaturales, un tableau de bord d’agents, des démos et une grille de méthode. Présentation, slides, webinaire.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Les Agents IA : vos collaborateurs de proximité · EPHEC">
+<meta property="og:title" content="Les Agents IA : vos prochains partenaires · EPHEC">
 <meta property="og:description" content="Session EPHEC Formation continue du 17 décembre 2026 par Jérémy Corman (Marketing Makers) : agents IA, réglages, tableau de bord, démos.">
 <meta property="og:image" content="https://deck.marketing-makers.com/ephec-agents/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,8 +114,8 @@
   .cover-meta .lockup { margin-top: 1.6em; color: #fff; }
 
   /* Sous-garde */
-  .sg-box { position: absolute; left: 5%; top: 46%; width: 56%; background: #fff; padding: 1.2em 1.4em 1.4em 0; }
-  .sg-box h1 { margin: 0; font: 900 4.8em/1.02 var(--display); letter-spacing: -.015em; }
+  .sg-box { position: absolute; left: 5%; top: 46%; width: 60%; background: #fff; padding: 1.2em 1.4em 1.4em 0; }
+  .sg-box h1 { margin: 0; font: 900 4.5em/1.04 var(--display); letter-spacing: -.015em; }
   .sg-box h1 span { display: block; color: var(--e-blue); }
   .sg-box p { margin: .8em 0 0; font: 400 1.7em/1.4 var(--body); color: var(--ink-2); }
 
@@ -280,6 +280,23 @@
   #notes .cue, .p-notes .cue { color: var(--e-orange); font-weight: 900; }
   .ov-item { background-size: cover !important; background-position: center !important; }
 
+  /* Newsletter case */
+  .nlflow { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2.4em; align-items: start; }
+  .nlsteps { display: flex; flex-direction: column; gap: .7em; }
+  .nls { display: flex; gap: 1em; align-items: center; padding: .55em .9em; border-radius: .5em; background: #f5f5f5; }
+  .nls b { flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--e-blue); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 1.25em/1 var(--display); }
+  .nls h3 { margin: 0; font: 900 1.5em/1.15 var(--display); }
+  .nls p { margin: .15em 0 0; font: 400 1.25em/1.35 var(--body); color: var(--ink-2); }
+  .nls.h { background: #fff4dc; } .nls.h b { background: var(--e-orange); color: #111; }
+  .shot { margin: 0; border-radius: .6em; overflow: hidden; border: .12em solid #e4e4e4; box-shadow: 0 .8em 2em rgba(0,0,0,.1); background: #fff; }
+  .shot img { width: 100%; display: block; }
+  .nlstats { display: grid; grid-template-columns: 1.55fr 1fr; gap: 2.2em; align-items: start; }
+  .nlkpi { display: flex; flex-direction: column; gap: 1em; }
+  .nlkpi div { display: flex; align-items: baseline; gap: .7em; border-bottom: .1em solid #ececec; padding-bottom: .5em; }
+  .nlkpi b { font: 900 3.3em/1 var(--display); color: var(--e-blue); min-width: 3.1em; }
+  .nlkpi span { font: 700 1.35em/1.3 var(--body); }
+  .nlkpi i { font-style: normal; font-weight: 400; color: var(--ink-2); font-size: .9em; }
+
   #progress {
     position: fixed; left: 0;
     bottom: env(safe-area-inset-bottom, 0px);
@@ -423,21 +440,21 @@
   </section>
 
   <!-- 02 · Sous-garde EPHEC -->
-  <section class="slide" data-title="Les Agents IA : vos collaborateurs de proximité !">
+  <section class="slide" data-title="Les Agents IA : vos prochains partenaires !">
     <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
     <div class="sg-box">
-      <h1>Les Agents IA :<span>vos collaborateurs de proximité !</span></h1>
+      <h1>Les Agents IA :<span>vos prochains partenaires&nbsp;!</span></h1>
       <p>Jeudi 17 décembre 2026 · 12h00 à 13h00 · en ligne<br>Jérémy Corman · Marketing Makers</p>
     </div>
   </section>
 
   <!-- 03 · Cover co-brandée -->
-  <section class="slide mm-slide" data-title="Cover · Vos collaborateurs de proximité">
+  <section class="slide mm-slide" data-title="Cover · Vos prochains partenaires">
     <img class="bg" src="images/il-cover.jpg" alt="">
     <div class="shade"></div>
     <div class="cover-txt">
       <p class="kicker">Session pratique · 60 minutes</p>
-      <h1>Les Agents IA<span>vos collaborateurs de proximité</span></h1>
+      <h1>Les Agents IA<span>vos prochains partenaires</span></h1>
       <p class="sub">Ce qu'on peut déjà leur confier aujourd'hui, comment les régler, et comment les garder sous contrôle.</p>
     </div>
     <div class="cover-meta">
@@ -562,7 +579,7 @@
   <section class="slide" data-title="Le test du stagiaire brillant">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <p class="statement">Si vous ne pouvez pas l'expliquer à <em>un stagiaire brillant</em> en cinq minutes, un agent ne le fera pas mieux.</p>
-    <p class="statement-sub">Un agent est un collaborateur de proximité : il a besoin d'un job clair, de règles et d'un retour sur son travail.</p>
+    <p class="statement-sub">Un agent est un partenaire de travail : il a besoin d'un job clair, de règles et d'un retour sur son travail.</p>
     <div class="illu" style="right:4%; top:18%; width:24%; height:62%"><img src="images/il-agent.jpg" alt="" style="object-position:78% 50%"></div>
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
@@ -803,28 +820,52 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 22 · Preuve newsletter -->
-  <section class="slide" data-title="Une boucle qui produit un chiffre">
+  <!-- 22 · Newsletter : la chaîne -->
+  <section class="slide" data-title="La newsletter Airplan : 5 étapes, 2 humains">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
       <span class="dash g"></span>
-      <p class="kicker">Ce que ça donne · newsletter Airplan</p>
-      <h2 class="t">Ce n'est pas magique : <em>c'est la boucle</em></h2>
+      <p class="kicker">Q2 · un cas réel · newsletter Airplan, août 2026</p>
+      <h2 class="t">Cinq étapes, <em>deux humains</em>, une mémoire</h2>
     </div>
-    <div class="body" style="top:33%">
-      <div class="chain">
-        <span>Nouvelles de l'équipe (Slack)</span><i>→</i><span>Agent : premier jet</span><i>→</i><span class="h">Relecture humaine</span><i>→</i><span>Envoi (Brevo)</span>
-      </div>
-      <div class="proof">
-        <div class="card" data-step="1"><div class="num">53,33 %</div><p>d'ouvertures (édition d'août)</p></div>
-        <div class="card" data-step="1"><div class="num">11,04 %</div><p>de clics</p></div>
-        <div class="card" data-step="1"><div class="num">0</div><p>désinscription</p></div>
+    <div class="body" style="top:32%">
+      <div class="nlflow">
+        <div class="nlsteps">
+          <div class="nls" data-step="1"><b>1</b><div><h3>Curation</h3><p>Claude parcourt Slack, le changelog et LinkedIn.</p></div></div>
+          <div class="nls" data-step="2"><b>2</b><div><h3>Rédaction</h3><p>Claude écrit, en vérifiant qu'on n'a pas déjà traité ces sujets.</p></div></div>
+          <div class="nls h" data-step="3"><b>3</b><div><h3>Relecture</h3><p>Adeline et Fred relisent. Les humains sont dans la boucle.</p></div></div>
+          <div class="nls" data-step="4"><b>4</b><div><h3>Illustration</h3><p>ChatGPT fait l'image.</p></div></div>
+          <div class="nls" data-step="5"><b>5</b><div><h3>Montage dans Brevo</h3><p>Claude monte la campagne. J'appuie sur « envoyer ».</p></div></div>
+        </div>
+        <figure class="shot"><img src="images/nl-slack.jpg" alt="Échange Slack : Top la NL, et les cinq étapes de la newsletter"></figure>
       </div>
     </div>
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 23 · chapitre -->
+  <!-- 23 · Newsletter : les chiffres -->
+  <section class="slide" data-title="Les chiffres, une semaine après">
+    <img class="tpl" src="images/tpl-contenu.jpg" alt="">
+    <div class="head">
+      <span class="dash"></span>
+      <p class="kicker">Q2 · les chiffres, une semaine après (Brevo)</p>
+      <h2 class="t">L'édition IA <em>face aux précédentes</em></h2>
+    </div>
+    <div class="body" style="top:31%">
+      <div class="nlstats">
+        <figure class="shot"><img src="images/nl-brevo.jpg" alt="Statistiques Brevo des newsletters Airplan d'avril à août 2026"></figure>
+        <div class="nlkpi">
+          <div data-step="1"><b>53,33 %</b><span>d'ouvertures<br><i>avant : 48,77 à 51,33 %</i></span></div>
+          <div data-step="2"><b>11,04 %</b><span>de clics<br><i>avant : 2,22 à 3,66 %</i></span></div>
+          <div data-step="3"><b>0</b><span>désinscrit<br><i>avant : 1 à 6</i></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="punch" data-step="4" style="bottom:9.5%; left:19%">Ce n'est pas magique : la mémoire et la relecture humaine sont dans la boucle. <b>C'est la boucle qui produit le chiffre.</b></p>
+    <span class="mm-mark">MARKETING MAKERS</span>
+  </section>
+
+  <!-- 24 · chapitre -->
   <section class="slide chap" data-title="Q3 · Quels pièges éviter ?">
     <img class="tpl" src="images/tpl-titre.jpg" alt="">
     <div class="num">04</div>
@@ -833,7 +874,7 @@
     <div class="illu"><img src="images/il-oops.jpg" alt="" style="object-position:58% 50%"></div>
   </section>
 
-  <!-- 24 · Tour de contrôle -->
+  <!-- 25 · Tour de contrôle -->
   <section class="slide" data-title="Piège n°1 : piloter à l'aveugle">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <p class="statement">Un agent qu'on ne voit pas travailler est un agent <em>qu'on n'ose pas laisser travailler</em>.</p>
@@ -842,7 +883,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 25 · Dashboard -->
+  <!-- 26 · Dashboard -->
   <section class="slide" data-title="Le tableau de bord des agents">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head" style="top:5%">
@@ -883,7 +924,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 26 · Erreurs -->
+  <!-- 27 · Erreurs -->
   <section class="slide" data-title="Les 5 erreurs à éviter">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -903,7 +944,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 27 · Échelle d'autonomie -->
+  <!-- 28 · Échelle d'autonomie -->
   <section class="slide" data-title="Les niveaux d'autonomie">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -922,7 +963,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 28 · chapitre -->
+  <!-- 29 · chapitre -->
   <section class="slide chap" data-title="Q4 · Un avantage concurrentiel ?">
     <img class="tpl" src="images/tpl-titre.jpg" alt="">
     <div class="num">05</div>
@@ -931,7 +972,7 @@
     <div class="illu"><img src="images/il-podium.jpg" alt="" style="object-position:70% 50%"></div>
   </section>
 
-  <!-- 29 · Avantage -->
+  <!-- 30 · Avantage -->
   <section class="slide" data-title="L'outil est le même pour tous">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -953,7 +994,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 30 · Question 90 jours -->
+  <!-- 31 · Question 90 jours -->
   <section class="slide" data-title="La question des 90 jours">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <p class="statement" style="right:30%">Dans 90 jours, qu'est-ce que votre entreprise possédera qu'un concurrent <em>ne peut pas obtenir en ouvrant ChatGPT</em>&nbsp;?</p>
@@ -962,7 +1003,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 31 · Plan pour demain -->
+  <!-- 32 · Plan pour demain -->
   <section class="slide" data-title="Votre plan pour demain">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -982,7 +1023,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 32 · Récap -->
+  <!-- 33 · Récap -->
   <section class="slide" data-title="Les 4 questions, cochées">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1001,7 +1042,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 33 · Ressource -->
+  <!-- 34 · Ressource -->
   <section class="slide" data-title="L'établi d'un agent · canvas gratuit">
     <img class="tpl" src="images/tpl-contenu.jpg" alt="">
     <div class="head">
@@ -1025,7 +1066,7 @@
     <span class="mm-mark">MARKETING MAKERS</span>
   </section>
 
-  <!-- 34 · Merci MM -->
+  <!-- 35 · Merci MM -->
   <section class="slide mm-slide" data-title="Merci · vos questions">
     <img class="bg" src="images/il-merci.jpg" alt="">
     <div class="shade"></div>
@@ -1039,12 +1080,12 @@
     </div>
   </section>
 
-  <!-- 35 · Clôture EPHEC -->
+  <!-- 36 · Clôture EPHEC -->
   <section class="slide" data-title="EPHEC · ensemble, se réaliser">
     <img class="tpl" src="images/tpl-ensemble.jpg" alt="">
     <div class="ens-box">
       <h1>Merci&nbsp;!</h1>
-      <p><b>EPHEC Formation continue</b> · Les Agents IA : vos collaborateurs de proximité<br>Slides : deck.marketing-makers.com/ephec-agents</p>
+      <p><b>EPHEC Formation continue</b> · Les Agents IA : vos prochains partenaires<br>Slides : deck.marketing-makers.com/ephec-agents</p>
     </div>
   </section>
 
@@ -1054,7 +1095,7 @@
 </div>
 
 <div id="progress"></div>
-<div id="counter">01 / 35</div>
+<div id="counter">01 / 36</div>
 <div id="controls">
   <button type="button" data-act="prev" aria-label="Previous slide">‹</button>
   <button type="button" data-act="next" aria-label="Next slide">›</button>
@@ -1069,7 +1110,7 @@
 </aside>
 
 <div id="overview" class="overlay" hidden>
-  <h2>Les Agents IA · EPHEC · 35 slides</h2>
+  <h2>Les Agents IA · EPHEC · 36 slides</h2>
   <div id="ov-grid"></div>
 </div>
 
